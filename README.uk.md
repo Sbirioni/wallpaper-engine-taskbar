@@ -13,6 +13,9 @@
   <img src="docs/badges/languages.svg" alt="15 languages">
   <a href="LICENSE"><img src="docs/badges/license.svg" alt="MIT license"></a>
   <a href="https://discord.com/users/629764813584728087"><img src="docs/badges/discord.svg" alt="Discord: sbirioni"></a>
+  <br>
+  <a href="https://github.com/Sbirioni/wallpaper-engine-taskbar/stargazers"><img src="https://img.shields.io/github/stars/Sbirioni/wallpaper-engine-taskbar?style=for-the-badge&amp;color=7a4df0&amp;labelColor=10141c" alt="Зірки"></a>
+  <a href="https://github.com/Sbirioni/wallpaper-engine-taskbar/releases"><img src="https://img.shields.io/github/downloads/Sbirioni/wallpaper-engine-taskbar/total?style=for-the-badge&amp;color=7a4df0&amp;labelColor=10141c" alt="Завантаження"></a>
 </p>
 
 <p align="center">
