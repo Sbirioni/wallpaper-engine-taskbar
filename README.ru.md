@@ -1,5 +1,9 @@
 <p align="center">
-  <img src="docs/banner.png" alt="Wallpaper Engine Taskbar: мини-плеер для обоев прямо на панели задач Windows 11">
+  <a href="README.md">English</a> · <b>Русский</b> · <a href="README.uk.md">Українська</a>
+</p>
+
+<p align="center">
+  <img src="docs/banner-ru.jpg" alt="Wallpaper Engine Taskbar: мини-плеер для обоев прямо на панели задач Windows 11">
 </p>
 
 <p align="center">
@@ -8,6 +12,7 @@
   <img src="https://img.shields.io/badge/C%23-WPF-1f8f7d?labelColor=1b1c20" alt="C# WPF">
   <img src="https://img.shields.io/badge/languages-EN_|_RU_|_UK-1f8f7d?labelColor=1b1c20" alt="English, Russian, Ukrainian">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-1f8f7d?labelColor=1b1c20" alt="MIT license"></a>
+  <a href="https://discord.com/users/629764813584728087"><img src="https://img.shields.io/badge/Discord-sbirioni-5865F2?labelColor=1b1c20&logo=discord&logoColor=white" alt="Discord: sbirioni"></a>
 </p>
 
 <p align="center">
@@ -15,7 +20,7 @@
 </p>
 
 <p align="center">
-  <a href="#возможности">Возможности</a> · <a href="#установка">Установка</a> · <a href="#категории">Категории</a> · <a href="#ограничения">Ограничения</a> · <a href="#участие">Участие</a> · <a href="README.md">English</a>
+  <a href="#возможности">Возможности</a> · <a href="#установка">Установка</a> · <a href="#категории">Категории</a> · <a href="#ограничения">Ограничения</a> · <a href="#участие">Участие</a>
 </p>
 
 Смотри, какие обои стоят, переключай их, ставь на паузу и выбирай категорию, не открывая [Wallpaper Engine](https://store.steampowered.com/app/431960/).
@@ -33,7 +38,7 @@
 | 📏 **Компактный режим** | Только обложка и кнопки. Виджет можно двигать вдоль панели |
 
 <p align="center">
-  <img src="docs/menus.png" alt="Главное меню, фильтр категорий и меню разметки обоев">
+  <img src="docs/menus-ru.jpg" alt="Главное меню, фильтр категорий и меню разметки обоев">
 </p>
 
 ## Установка
@@ -52,7 +57,7 @@
 
 ### Анимация при смене (по желанию)
 
-Если стоит мод Windhawk [Fast Wallpaper Switcher](https://windhawk.net/mods/fast-wallpaper-switcher) в режиме Wallpaper Engine, клик по обложке открывает его карусель, а обои меняются с его анимацией.
+Если стоит мод Windhawk [Fast Wallpaper Switcher](https://windhawk.net/mods/fast-wallpaper-switcher) в режиме Wallpaper Engine, клик по обложке открывает его карусель, а обои меняются с его анимацией. Включить или выключить её можно в меню виджета, пункт **Анимация…**.
 
 ## Категории
 
@@ -104,10 +109,10 @@ powershell -ExecutionPolicy Bypass -File build.ps1
 
 ## Участие
 
-Форки, идеи и pull request приветствуются. Больше всего помогут поддержка нескольких мониторов и новые языки. Начни с [CONTRIBUTING.md](CONTRIBUTING.md), там можно писать и по-русски.
+Форки, идеи и pull request приветствуются. Больше всего помогут поддержка нескольких мониторов и новые языки. Начни с [CONTRIBUTING.md](CONTRIBUTING.md), писать можно и по-русски.
 
-[Сообщить об ошибке или предложить идею](https://github.com/Sbirioni/wallpaper-engine-taskbar/issues/new/choose) · [Сделать форк](https://github.com/Sbirioni/wallpaper-engine-taskbar/fork)
+[Сообщить об ошибке или предложить идею](https://github.com/Sbirioni/wallpaper-engine-taskbar/issues/new/choose) · [Сделать форк](https://github.com/Sbirioni/wallpaper-engine-taskbar/fork) · [Написать мне в Discord: **sbirioni**](https://discord.com/users/629764813584728087)
 
 ## Лицензия
 
-[MIT](LICENSE): можно пользоваться, менять и распространять, сохранив текст лицензии. Проект не связан с Wallpaper Engine и Valve. Картинки выше собраны из настоящего виджета, обои на них нарисованы для этой страницы.
+[MIT](LICENSE): можно пользоваться, менять и распространять, сохранив текст лицензии. Проект не связан с Wallpaper Engine и Valve. Картинки выше собраны из настоящего виджета, обои на них взяты из Мастерской Steam и принадлежат их авторам: [Fujiyama - Japan](https://steamcommunity.com/sharedfiles/filedetails/?id=1913713371), [RED TOKYO](https://steamcommunity.com/sharedfiles/filedetails/?id=1931774782), [Retro Porsche in rain](https://steamcommunity.com/sharedfiles/filedetails/?id=1163613995), [China town](https://steamcommunity.com/sharedfiles/filedetails/?id=1858623984), [Snowy BRZ](https://steamcommunity.com/sharedfiles/filedetails/?id=1903471023).

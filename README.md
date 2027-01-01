@@ -1,5 +1,9 @@
 <p align="center">
-  <img src="docs/banner.png" alt="Wallpaper Engine Taskbar: a mini player for your wallpapers, right on the Windows 11 taskbar">
+  <b>English</b> · <a href="README.ru.md">Русский</a> · <a href="README.uk.md">Українська</a>
+</p>
+
+<p align="center">
+  <img src="docs/banner-en.jpg" alt="Wallpaper Engine Taskbar: a mini player for your wallpapers, right on the Windows 11 taskbar">
 </p>
 
 <p align="center">
@@ -8,6 +12,7 @@
   <img src="https://img.shields.io/badge/C%23-WPF-1f8f7d?labelColor=1b1c20" alt="C# WPF">
   <img src="https://img.shields.io/badge/languages-EN_|_RU_|_UK-1f8f7d?labelColor=1b1c20" alt="English, Russian, Ukrainian">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-1f8f7d?labelColor=1b1c20" alt="MIT license"></a>
+  <a href="https://discord.com/users/629764813584728087"><img src="https://img.shields.io/badge/Discord-sbirioni-5865F2?labelColor=1b1c20&logo=discord&logoColor=white" alt="Discord: sbirioni"></a>
 </p>
 
 <p align="center">
@@ -15,7 +20,7 @@
 </p>
 
 <p align="center">
-  <a href="#features">Features</a> · <a href="#install">Install</a> · <a href="#categories">Categories</a> · <a href="#limitations">Limitations</a> · <a href="#contributing">Contributing</a> · <a href="README.ru.md">Русский</a>
+  <a href="#features">Features</a> · <a href="#install">Install</a> · <a href="#categories">Categories</a> · <a href="#limitations">Limitations</a> · <a href="#contributing">Contributing</a>
 </p>
 
 See what is playing, go to the previous or next wallpaper, pause it or filter by category, all without opening [Wallpaper Engine](https://store.steampowered.com/app/431960/).
@@ -33,7 +38,7 @@ See what is playing, go to the previous or next wallpaper, pause it or filter by
 | 📏 **Compact mode** | Cover and buttons only. The widget can be moved along the taskbar |
 
 <p align="center">
-  <img src="docs/menus.png" alt="The main menu, the category filter and the menu for tagging a wallpaper">
+  <img src="docs/menus-en.jpg" alt="The main menu, the category filter and the menu for tagging a wallpaper">
 </p>
 
 ## Install
@@ -52,7 +57,7 @@ You need **Windows 11** and **Wallpaper Engine from Steam**.
 
 ### Animated switching (optional)
 
-With the Windhawk mod [Fast Wallpaper Switcher](https://windhawk.net/mods/fast-wallpaper-switcher), set to its Wallpaper Engine mode, a click on the cover opens the mod's picker, and wallpapers change with its animations.
+With the Windhawk mod [Fast Wallpaper Switcher](https://windhawk.net/mods/fast-wallpaper-switcher), set to its Wallpaper Engine mode, a click on the cover opens the mod's picker, and wallpapers change with its animations. Turn this on or off under **Animation…** in the widget menu.
 
 ## Categories
 
@@ -106,8 +111,8 @@ It then runs a self-check (`0` means OK), which needs Wallpaper Engine with a Wo
 
 Forks, ideas and pull requests are welcome. Support for several monitors and new languages would help the most. Start with [CONTRIBUTING.md](CONTRIBUTING.md).
 
-[Report a bug or suggest an idea](https://github.com/Sbirioni/wallpaper-engine-taskbar/issues/new/choose) · [Fork the project](https://github.com/Sbirioni/wallpaper-engine-taskbar/fork)
+[Report a bug or suggest an idea](https://github.com/Sbirioni/wallpaper-engine-taskbar/issues/new/choose) · [Fork the project](https://github.com/Sbirioni/wallpaper-engine-taskbar/fork) · [Write to me on Discord: **sbirioni**](https://discord.com/users/629764813584728087)
 
 ## License
 
-[MIT](LICENSE): use it, change it and share it, just keep the license notice. Not affiliated with Wallpaper Engine or Valve. The pictures above are composed from the real widget; the wallpapers in them were drawn for this page.
+[MIT](LICENSE): use it, change it and share it, just keep the license notice. Not affiliated with Wallpaper Engine or Valve. The pictures above are composed from the real widget; the wallpapers in them are from the Steam Workshop and belong to their authors: [Fujiyama - Japan](https://steamcommunity.com/sharedfiles/filedetails/?id=1913713371), [RED TOKYO](https://steamcommunity.com/sharedfiles/filedetails/?id=1931774782), [Retro Porsche in rain](https://steamcommunity.com/sharedfiles/filedetails/?id=1163613995), [China town](https://steamcommunity.com/sharedfiles/filedetails/?id=1858623984), [Snowy BRZ](https://steamcommunity.com/sharedfiles/filedetails/?id=1903471023).
