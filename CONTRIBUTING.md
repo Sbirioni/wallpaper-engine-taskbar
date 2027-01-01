@@ -13,7 +13,9 @@ For a large change, open an issue first so we can agree on it.
 
 ## Add a language
 
-All texts are in the `Text` class at the top of the source file. Add your language code to `Languages`, a translation to every line of `All`, and choose its column in `T`.
+All texts are in the `Text` class at the top of the source file. Copy one language block in `All`, change its code and translate the texts. Keep their order: it is the order of the `English` list. The self-check fails with `7` if a text is missing.
+
+Only the English, Russian and Ukrainian texts are in everyday use so far. If something sounds wrong in your language, please correct it.
 
 ## Good first tasks
 

@@ -10,7 +10,7 @@
   <img src="docs/badges/windows.svg" alt="Windows 10 и 11">
   <a href="https://store.steampowered.com/app/431960/"><img src="docs/badges/steam.svg" alt="Wallpaper Engine, Steam"></a>
   <img src="docs/badges/csharp.svg" alt="C#, WPF">
-  <img src="docs/badges/languages.svg" alt="English, Russian, Ukrainian">
+  <img src="docs/badges/languages.svg" alt="15 languages">
   <a href="LICENSE"><img src="docs/badges/license.svg" alt="MIT license"></a>
   <a href="https://discord.com/users/629764813584728087"><img src="docs/badges/discord.svg" alt="Discord: sbirioni"></a>
 </p>
@@ -42,6 +42,7 @@
 - **Быстрые действия**: случайные обои, перезагрузка зависших, звук, страница в Мастерской и папка обоев
 - **Всегда на месте**: не пропадает при клике по панели и при открытом «Пуске», прячется в полноэкранных играх
 - **Компактный режим**: только обложка и кнопки. Виджет можно двигать вдоль панели
+- **15 языков**: английский, немецкий, испанский, французский, итальянский, польский, португальский, турецкий, чешский, русский, украинский, китайский (упрощённый и традиционный), японский и корейский. Виджет берёт язык Windows, другой можно выбрать в меню **Язык…**
 
 <p align="center">
   <img src="docs/menus-ru.jpg" alt="Главное меню, фильтр категорий и меню разметки обоев">
@@ -119,7 +120,7 @@ powershell -ExecutionPolicy Bypass -File build.ps1
 
 ## Участие
 
-Форки, идеи и pull request приветствуются. Больше всего помогут поддержка нескольких мониторов и новые языки. Начни с [CONTRIBUTING.md](CONTRIBUTING.md), писать можно и по-русски.
+Форки, идеи и pull request приветствуются. Больше всего помогут поддержка нескольких мониторов, новые языки и исправления в переводах. Начни с [CONTRIBUTING.md](CONTRIBUTING.md), писать можно и по-русски.
 
 [Сообщить об ошибке или предложить идею](https://github.com/Sbirioni/wallpaper-engine-taskbar/issues/new/choose) · [Сделать форк](https://github.com/Sbirioni/wallpaper-engine-taskbar/fork) · [Написать мне в Discord: **sbirioni**](https://discord.com/users/629764813584728087)
 

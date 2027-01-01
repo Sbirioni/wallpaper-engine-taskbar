@@ -10,7 +10,7 @@
   <img src="docs/badges/windows.svg" alt="Windows 10 and 11">
   <a href="https://store.steampowered.com/app/431960/"><img src="docs/badges/steam.svg" alt="Wallpaper Engine, Steam"></a>
   <img src="docs/badges/csharp.svg" alt="C#, WPF">
-  <img src="docs/badges/languages.svg" alt="English, Russian, Ukrainian">
+  <img src="docs/badges/languages.svg" alt="15 languages">
   <a href="LICENSE"><img src="docs/badges/license.svg" alt="MIT license"></a>
   <a href="https://discord.com/users/629764813584728087"><img src="docs/badges/discord.svg" alt="Discord: sbirioni"></a>
 </p>
@@ -42,6 +42,7 @@ See what is playing, go to the previous or next wallpaper, pause it or filter by
 - **Quick actions**: random wallpaper, reload a stuck one, mute, open its Workshop page or folder
 - **Stays in place**: does not vanish when you click the taskbar or open Start, and hides in full-screen games
 - **Compact mode**: cover and buttons only. The widget can be moved along the taskbar
+- **15 languages**: English, German, Spanish, French, Italian, Polish, Portuguese, Turkish, Czech, Russian, Ukrainian, Chinese (simplified and traditional), Japanese and Korean. The widget follows Windows, or choose one under **Language…**
 
 <p align="center">
   <img src="docs/menus-en.jpg" alt="The main menu, the category filter and the menu for tagging a wallpaper">
@@ -119,7 +120,7 @@ It then runs a self-check (`0` means OK), which needs Wallpaper Engine with a Wo
 
 ## Contributing
 
-Forks, ideas and pull requests are welcome. Support for several monitors and new languages would help the most. Start with [CONTRIBUTING.md](CONTRIBUTING.md).
+Forks, ideas and pull requests are welcome. Support for several monitors, new languages and corrections to the translations would help the most. Start with [CONTRIBUTING.md](CONTRIBUTING.md).
 
 [Report a bug or suggest an idea](https://github.com/Sbirioni/wallpaper-engine-taskbar/issues/new/choose) · [Fork the project](https://github.com/Sbirioni/wallpaper-engine-taskbar/fork) · [Write to me on Discord: **sbirioni**](https://discord.com/users/629764813584728087)
 

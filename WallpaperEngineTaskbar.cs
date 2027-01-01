@@ -29,76 +29,186 @@ using Microsoft.Win32;
 
 static class Text
 {
-    public static readonly string[] Languages = { "en", "ru", "uk" };
-    public static readonly string Language = Pick();
+    // Every language below keeps the order of this list.
+    static readonly string[] English =
+    {
+        "Wallpaper Engine is not installed", "Cannot read this file. Fix or delete it:", "Cannot save this file:",
+        "Choose a wallpaper", "Next wallpaper", "Previous wallpaper", "Pause", "Resume", "Random wallpaper", "Category",
+        "Tag this wallpaper…", "New category…", "Category name", "Reload wallpaper", "Mute", "Workshop page", "Wallpaper folder",
+        "Open Wallpaper Engine", "Animation…", "No animation", "As in the mod",
+        "Fade", "Circle", "Slide", "Zoom", "Ink", "Slash", "Whip",
+        "Glitch", "Hyperspace", "Burn", "Freeze", "Dust", "Anime", "Breathe", "Random animation",
+        "Compact mode", "Preview on hover", "Start with Windows", "Move left", "Move right",
+        "Language…", "Same as Windows", "Restart widget", "Close widget",
+        "All", "No category", "Any", "Ordinary", "Suggestive", "Explicit"
+    };
 
-    // English text -> Russian, Ukrainian
     static readonly Dictionary<string, string[]> All = new Dictionary<string, string[]>
     {
-        { "Wallpaper Engine is not installed", new[] { "Wallpaper Engine не найден", "Wallpaper Engine не знайдено" } },
-        { "Cannot read this file. Fix or delete it:", new[] { "Не удалось прочитать файл. Исправь или удали его:", "Не вдалося прочитати файл. Виправ або видали його:" } },
-        { "Cannot save this file:", new[] { "Не удалось сохранить файл:", "Не вдалося зберегти файл:" } },
-        { "Choose a wallpaper", new[] { "Выбрать обои", "Вибрати шпалери" } },
-        { "Next wallpaper", new[] { "Следующие обои", "Наступні шпалери" } },
-        { "Previous wallpaper", new[] { "Предыдущие обои", "Попередні шпалери" } },
-        { "Pause", new[] { "Пауза", "Пауза" } },
-        { "Resume", new[] { "Продолжить", "Продовжити" } },
-        { "Random wallpaper", new[] { "Случайные обои", "Випадкові шпалери" } },
-        { "Category", new[] { "Категория", "Категорія" } },
-        { "Tag this wallpaper…", new[] { "Разметить эти обои…", "Позначити ці шпалери…" } },
-        { "New category…", new[] { "Новая категория…", "Нова категорія…" } },
-        { "Category name", new[] { "Название категории", "Назва категорії" } },
-        { "Reload wallpaper", new[] { "Перезагрузить обои", "Перезавантажити шпалери" } },
-        { "Mute", new[] { "Без звука", "Без звуку" } },
-        { "Workshop page", new[] { "Страница в Мастерской", "Сторінка в Майстерні" } },
-        { "Wallpaper folder", new[] { "Папка обоев", "Папка шпалер" } },
-        { "Open Wallpaper Engine", new[] { "Открыть Wallpaper Engine", "Відкрити Wallpaper Engine" } },
-        { "Animation…", new[] { "Анимация…", "Анімація…" } },
-        { "No animation", new[] { "Без анимации", "Без анімації" } },
-        { "As in the mod", new[] { "Как в моде", "Як у моді" } },
-        { "Fade", new[] { "Растворение", "Розчинення" } },
-        { "Circle", new[] { "Круг", "Коло" } },
-        { "Slide", new[] { "Сдвиг", "Зсув" } },
-        { "Zoom", new[] { "Приближение", "Наближення" } },
-        { "Ink", new[] { "Чернила", "Чорнило" } },
-        { "Slash", new[] { "Разрез", "Розріз" } },
-        { "Whip", new[] { "Вращение", "Обертання" } },
-        { "Glitch", new[] { "Глитч", "Глітч" } },
-        { "Hyperspace", new[] { "Гиперпространство", "Гіперпростір" } },
-        { "Burn", new[] { "Огонь", "Вогонь" } },
-        { "Freeze", new[] { "Мороз", "Мороз" } },
-        { "Dust", new[] { "Пыль", "Пил" } },
-        { "Anime", new[] { "Аниме", "Аніме" } },
-        { "Breathe", new[] { "Дыхание", "Дихання" } },
-        { "Random animation", new[] { "Случайная анимация", "Випадкова анімація" } },
-        { "Compact mode", new[] { "Компактный режим", "Компактний режим" } },
-        { "Preview on hover", new[] { "Предпросмотр при наведении", "Перегляд при наведенні" } },
-        { "Start with Windows", new[] { "Запускать с Windows", "Запускати з Windows" } },
-        { "Move left", new[] { "Сдвинуть влево", "Посунути ліворуч" } },
-        { "Move right", new[] { "Сдвинуть вправо", "Посунути праворуч" } },
-        { "Language…", new[] { "Язык…", "Мова…" } },
-        { "Same as Windows", new[] { "Как в Windows", "Як у Windows" } },
-        { "Restart widget", new[] { "Перезапустить виджет", "Перезапустити віджет" } },
-        { "Close widget", new[] { "Закрыть виджет", "Закрити віджет" } },
-        { "All", new[] { "Все", "Усі" } },
-        { "No category", new[] { "Без категории", "Без категорії" } },
-        { "Any", new[] { "Любые", "Будь-які" } },
-        { "Ordinary", new[] { "Обычные", "Звичайні" } },
-        { "Suggestive", new[] { "Сексуальные", "Сексуальні" } },
-        { "Explicit", new[] { "Откровенные", "Відверті" } },
+        { "de", new[] {
+            "Wallpaper Engine ist nicht installiert", "Diese Datei kann nicht gelesen werden. Korrigiere oder lösche sie:", "Diese Datei kann nicht gespeichert werden:",
+            "Hintergrund auswählen", "Nächster Hintergrund", "Vorheriger Hintergrund", "Pause", "Fortsetzen", "Zufälliger Hintergrund", "Kategorie",
+            "Hintergrund einordnen…", "Neue Kategorie…", "Name der Kategorie", "Hintergrund neu laden", "Stumm schalten", "Workshop-Seite", "Ordner des Hintergrunds",
+            "Wallpaper Engine öffnen", "Animation…", "Keine Animation", "Wie im Mod",
+            "Überblenden", "Kreis", "Schieben", "Zoom", "Tinte", "Schnitt", "Wirbel",
+            "Glitch", "Hyperraum", "Verbrennen", "Vereisen", "Staub", "Anime", "Atmen", "Zufällige Animation",
+            "Kompakter Modus", "Vorschau beim Daraufzeigen", "Mit Windows starten", "Nach links verschieben", "Nach rechts verschieben",
+            "Sprache…", "Wie Windows", "Widget neu starten", "Widget schließen",
+            "Alle", "Ohne Kategorie", "Beliebig", "Normal", "Freizügig", "Explizit" } },
+        { "es", new[] {
+            "Wallpaper Engine no está instalado", "No se puede leer este archivo. Corrígelo o elimínalo:", "No se puede guardar este archivo:",
+            "Elegir fondo", "Fondo siguiente", "Fondo anterior", "Pausar", "Reanudar", "Fondo aleatorio", "Categoría",
+            "Etiquetar este fondo…", "Nueva categoría…", "Nombre de la categoría", "Recargar fondo", "Silenciar", "Página de Workshop", "Carpeta del fondo",
+            "Abrir Wallpaper Engine", "Animación…", "Sin animación", "Como en el mod",
+            "Fundido", "Círculo", "Deslizamiento", "Zoom", "Tinta", "Corte", "Giro",
+            "Glitch", "Hiperespacio", "Fuego", "Hielo", "Polvo", "Anime", "Respiración", "Animación aleatoria",
+            "Modo compacto", "Vista previa al pasar el cursor", "Iniciar con Windows", "Mover a la izquierda", "Mover a la derecha",
+            "Idioma…", "Igual que Windows", "Reiniciar widget", "Cerrar widget",
+            "Todos", "Sin categoría", "Cualquiera", "Normales", "Sugerentes", "Explícitos" } },
+        { "fr", new[] {
+            "Wallpaper Engine n'est pas installé", "Impossible de lire ce fichier. Corrige-le ou supprime-le :", "Impossible d'enregistrer ce fichier :",
+            "Choisir un fond d'écran", "Fond d'écran suivant", "Fond d'écran précédent", "Pause", "Reprendre", "Fond d'écran aléatoire", "Catégorie",
+            "Classer ce fond d'écran…", "Nouvelle catégorie…", "Nom de la catégorie", "Recharger le fond d'écran", "Couper le son", "Page du Workshop", "Dossier du fond d'écran",
+            "Ouvrir Wallpaper Engine", "Animation…", "Aucune animation", "Comme dans le mod",
+            "Fondu", "Cercle", "Glissement", "Zoom", "Encre", "Entaille", "Tourbillon",
+            "Glitch", "Hyperespace", "Combustion", "Givre", "Poussière", "Anime", "Respiration", "Animation aléatoire",
+            "Mode compact", "Aperçu au survol", "Lancer au démarrage de Windows", "Déplacer vers la gauche", "Déplacer vers la droite",
+            "Langue…", "Comme Windows", "Redémarrer le widget", "Fermer le widget",
+            "Tous", "Sans catégorie", "Peu importe", "Tout public", "Suggestifs", "Explicites" } },
+        { "it", new[] {
+            "Wallpaper Engine non è installato", "Impossibile leggere questo file. Correggilo o eliminalo:", "Impossibile salvare questo file:",
+            "Scegli uno sfondo", "Sfondo successivo", "Sfondo precedente", "Pausa", "Riprendi", "Sfondo casuale", "Categoria",
+            "Classifica questo sfondo…", "Nuova categoria…", "Nome della categoria", "Ricarica sfondo", "Disattiva audio", "Pagina del Workshop", "Cartella dello sfondo",
+            "Apri Wallpaper Engine", "Animazione…", "Nessuna animazione", "Come nella mod",
+            "Dissolvenza", "Cerchio", "Scorrimento", "Zoom", "Inchiostro", "Taglio", "Rotazione",
+            "Glitch", "Iperspazio", "Fuoco", "Ghiaccio", "Polvere", "Anime", "Respiro", "Animazione casuale",
+            "Modalità compatta", "Anteprima al passaggio del mouse", "Avvia con Windows", "Sposta a sinistra", "Sposta a destra",
+            "Lingua…", "Come Windows", "Riavvia widget", "Chiudi widget",
+            "Tutti", "Senza categoria", "Qualsiasi", "Normali", "Provocanti", "Espliciti" } },
+        { "pl", new[] {
+            "Wallpaper Engine nie jest zainstalowany", "Nie można odczytać tego pliku. Napraw go lub usuń:", "Nie można zapisać tego pliku:",
+            "Wybierz tapetę", "Następna tapeta", "Poprzednia tapeta", "Wstrzymaj", "Wznów", "Losowa tapeta", "Kategoria",
+            "Oznacz tę tapetę…", "Nowa kategoria…", "Nazwa kategorii", "Załaduj tapetę ponownie", "Wycisz", "Strona w Warsztacie", "Folder tapety",
+            "Otwórz Wallpaper Engine", "Animacja…", "Bez animacji", "Jak w modyfikacji",
+            "Przenikanie", "Okrąg", "Przesunięcie", "Przybliżenie", "Atrament", "Cięcie", "Wirowanie",
+            "Glitch", "Hiperprzestrzeń", "Spalanie", "Zamarzanie", "Pył", "Anime", "Oddech", "Losowa animacja",
+            "Tryb kompaktowy", "Podgląd po najechaniu", "Uruchamiaj z systemem Windows", "Przesuń w lewo", "Przesuń w prawo",
+            "Język…", "Jak w systemie Windows", "Uruchom widżet ponownie", "Zamknij widżet",
+            "Wszystkie", "Bez kategorii", "Dowolne", "Zwykłe", "Zmysłowe", "Dla dorosłych" } },
+        { "pt", new[] {
+            "O Wallpaper Engine não está instalado", "Não é possível ler este arquivo. Corrija ou exclua:", "Não é possível salvar este arquivo:",
+            "Escolher papel de parede", "Próximo papel de parede", "Papel de parede anterior", "Pausar", "Retomar", "Papel de parede aleatório", "Categoria",
+            "Classificar este papel de parede…", "Nova categoria…", "Nome da categoria", "Recarregar papel de parede", "Silenciar", "Página da Oficina", "Pasta do papel de parede",
+            "Abrir o Wallpaper Engine", "Animação…", "Sem animação", "Como no mod",
+            "Esmaecer", "Círculo", "Deslizar", "Zoom", "Tinta", "Corte", "Giro",
+            "Glitch", "Hiperespaço", "Fogo", "Gelo", "Poeira", "Anime", "Respiração", "Animação aleatória",
+            "Modo compacto", "Prévia ao passar o mouse", "Iniciar com o Windows", "Mover para a esquerda", "Mover para a direita",
+            "Idioma…", "Igual ao Windows", "Reiniciar widget", "Fechar widget",
+            "Todos", "Sem categoria", "Qualquer um", "Comuns", "Sugestivos", "Explícitos" } },
+        { "tr", new[] {
+            "Wallpaper Engine yüklü değil", "Bu dosya okunamıyor. Düzelt veya sil:", "Bu dosya kaydedilemiyor:",
+            "Duvar kağıdı seç", "Sonraki duvar kağıdı", "Önceki duvar kağıdı", "Duraklat", "Devam et", "Rastgele duvar kağıdı", "Kategori",
+            "Bu duvar kağıdını etiketle…", "Yeni kategori…", "Kategori adı", "Duvar kağıdını yeniden yükle", "Sesi kapat", "Atölye sayfası", "Duvar kağıdı klasörü",
+            "Wallpaper Engine'i aç", "Animasyon…", "Animasyon yok", "Moddaki gibi",
+            "Solma", "Daire", "Kayma", "Yakınlaştırma", "Mürekkep", "Kesik", "Dönüş",
+            "Glitch", "Hiperuzay", "Yanma", "Donma", "Toz", "Anime", "Nefes", "Rastgele animasyon",
+            "Kompakt mod", "Üzerine gelince önizleme", "Windows ile başlat", "Sola taşı", "Sağa taşı",
+            "Dil…", "Windows ile aynı", "Widget'ı yeniden başlat", "Widget'ı kapat",
+            "Tümü", "Kategorisiz", "Herhangi biri", "Normal", "Cinsel imalı", "Müstehcen" } },
+        { "cs", new[] {
+            "Wallpaper Engine není nainstalován", "Tento soubor nelze přečíst. Oprav ho nebo odstraň:", "Tento soubor nelze uložit:",
+            "Vybrat pozadí", "Další pozadí", "Předchozí pozadí", "Pozastavit", "Pokračovat", "Náhodné pozadí", "Kategorie",
+            "Zařadit toto pozadí…", "Nová kategorie…", "Název kategorie", "Znovu načíst pozadí", "Ztlumit", "Stránka ve Workshopu", "Složka pozadí",
+            "Otevřít Wallpaper Engine", "Animace…", "Bez animace", "Jako v modu",
+            "Prolnutí", "Kruh", "Posunutí", "Přiblížení", "Inkoust", "Seknutí", "Roztočení",
+            "Glitch", "Hyperprostor", "Spálení", "Zamrznutí", "Prach", "Anime", "Dýchání", "Náhodná animace",
+            "Kompaktní režim", "Náhled při najetí myší", "Spouštět s Windows", "Posunout doleva", "Posunout doprava",
+            "Jazyk…", "Podle Windows", "Restartovat widget", "Zavřít widget",
+            "Všechna", "Bez kategorie", "Libovolná", "Běžná", "Smyslná", "Explicitní" } },
+        { "ru", new[] {
+            "Wallpaper Engine не найден", "Не удалось прочитать файл. Исправь или удали его:", "Не удалось сохранить файл:",
+            "Выбрать обои", "Следующие обои", "Предыдущие обои", "Пауза", "Продолжить", "Случайные обои", "Категория",
+            "Разметить эти обои…", "Новая категория…", "Название категории", "Перезагрузить обои", "Без звука", "Страница в Мастерской", "Папка обоев",
+            "Открыть Wallpaper Engine", "Анимация…", "Без анимации", "Как в моде",
+            "Растворение", "Круг", "Сдвиг", "Приближение", "Чернила", "Разрез", "Вращение",
+            "Глитч", "Гиперпространство", "Огонь", "Мороз", "Пыль", "Аниме", "Дыхание", "Случайная анимация",
+            "Компактный режим", "Предпросмотр при наведении", "Запускать с Windows", "Сдвинуть влево", "Сдвинуть вправо",
+            "Язык…", "Как в Windows", "Перезапустить виджет", "Закрыть виджет",
+            "Все", "Без категории", "Любые", "Обычные", "Сексуальные", "Откровенные" } },
+        { "uk", new[] {
+            "Wallpaper Engine не знайдено", "Не вдалося прочитати файл. Виправ або видали його:", "Не вдалося зберегти файл:",
+            "Вибрати шпалери", "Наступні шпалери", "Попередні шпалери", "Пауза", "Продовжити", "Випадкові шпалери", "Категорія",
+            "Позначити ці шпалери…", "Нова категорія…", "Назва категорії", "Перезавантажити шпалери", "Без звуку", "Сторінка в Майстерні", "Папка шпалер",
+            "Відкрити Wallpaper Engine", "Анімація…", "Без анімації", "Як у моді",
+            "Розчинення", "Коло", "Зсув", "Наближення", "Чорнило", "Розріз", "Обертання",
+            "Глітч", "Гіперпростір", "Вогонь", "Мороз", "Пил", "Аніме", "Дихання", "Випадкова анімація",
+            "Компактний режим", "Перегляд при наведенні", "Запускати з Windows", "Посунути ліворуч", "Посунути праворуч",
+            "Мова…", "Як у Windows", "Перезапустити віджет", "Закрити віджет",
+            "Усі", "Без категорії", "Будь-які", "Звичайні", "Сексуальні", "Відверті" } },
+        { "zh-Hans", new[] {
+            "未安装 Wallpaper Engine", "无法读取此文件，请修复或删除：", "无法保存此文件：",
+            "选择壁纸", "下一张壁纸", "上一张壁纸", "暂停", "继续", "随机壁纸", "类别",
+            "为此壁纸分类…", "新建类别…", "类别名称", "重新加载壁纸", "静音", "创意工坊页面", "壁纸文件夹",
+            "打开 Wallpaper Engine", "动画…", "无动画", "与模组一致",
+            "淡入淡出", "圆形", "滑动", "缩放", "水墨", "斩击", "旋转",
+            "故障", "超空间", "燃烧", "冰冻", "尘埃", "动漫", "呼吸", "随机动画",
+            "紧凑模式", "悬停时预览", "开机时启动", "左移", "右移",
+            "语言…", "与 Windows 相同", "重启小组件", "关闭小组件",
+            "全部", "无类别", "不限", "普通", "性暗示", "露骨" } },
+        { "zh-Hant", new[] {
+            "未安裝 Wallpaper Engine", "無法讀取此檔案，請修復或刪除：", "無法儲存此檔案：",
+            "選擇桌布", "下一張桌布", "上一張桌布", "暫停", "繼續", "隨機桌布", "類別",
+            "為此桌布分類…", "新增類別…", "類別名稱", "重新載入桌布", "靜音", "工作坊頁面", "桌布資料夾",
+            "開啟 Wallpaper Engine", "動畫…", "無動畫", "與模組相同",
+            "淡入淡出", "圓形", "滑動", "縮放", "水墨", "斬擊", "旋轉",
+            "故障", "超空間", "燃燒", "冰凍", "塵埃", "動漫", "呼吸", "隨機動畫",
+            "精簡模式", "滑鼠停留時預覽", "開機時啟動", "向左移", "向右移",
+            "語言…", "與 Windows 相同", "重新啟動小工具", "關閉小工具",
+            "全部", "無類別", "不限", "一般", "性暗示", "露骨" } },
+        { "ja", new[] {
+            "Wallpaper Engine がインストールされていません", "このファイルを読み取れません。修正するか削除してください：", "このファイルを保存できません：",
+            "壁紙を選択", "次の壁紙", "前の壁紙", "一時停止", "再開", "ランダムな壁紙", "カテゴリ",
+            "この壁紙を分類…", "新しいカテゴリ…", "カテゴリ名", "壁紙を再読み込み", "ミュート", "ワークショップページ", "壁紙のフォルダー",
+            "Wallpaper Engine を開く", "アニメーション…", "アニメーションなし", "MOD の設定に従う",
+            "フェード", "サークル", "スライド", "ズーム", "インク", "斬撃", "スピン",
+            "グリッチ", "ハイパースペース", "燃焼", "凍結", "ダスト", "アニメ", "呼吸", "ランダムなアニメーション",
+            "コンパクトモード", "ホバー時にプレビュー", "Windows と同時に起動", "左へ移動", "右へ移動",
+            "言語…", "Windows と同じ", "ウィジェットを再起動", "ウィジェットを閉じる",
+            "すべて", "カテゴリなし", "指定なし", "一般", "性的示唆", "露骨な性的表現" } },
+        { "ko", new[] {
+            "Wallpaper Engine이 설치되어 있지 않습니다", "이 파일을 읽을 수 없습니다. 수정하거나 삭제하세요:", "이 파일을 저장할 수 없습니다:",
+            "배경화면 선택", "다음 배경화면", "이전 배경화면", "일시정지", "재개", "무작위 배경화면", "카테고리",
+            "이 배경화면 분류…", "새 카테고리…", "카테고리 이름", "배경화면 다시 로드", "음소거", "창작마당 페이지", "배경화면 폴더",
+            "Wallpaper Engine 열기", "애니메이션…", "애니메이션 없음", "모드 설정과 동일",
+            "페이드", "원", "슬라이드", "확대", "잉크", "베기", "회전",
+            "글리치", "하이퍼스페이스", "불태우기", "얼리기", "먼지", "아니메", "숨쉬기", "무작위 애니메이션",
+            "컴팩트 모드", "마우스를 올리면 미리 보기", "Windows 시작 시 실행", "왼쪽으로 이동", "오른쪽으로 이동",
+            "언어…", "Windows와 동일", "위젯 다시 시작", "위젯 닫기",
+            "모두", "카테고리 없음", "상관없음", "일반", "선정적", "노골적" } }
     };
+
+    public static readonly string[] Languages = new[] { "en" }.Concat(All.Keys).ToArray();
+    public static readonly string Language = Pick();
+    public static bool Complete { get { return All.Values.All(texts => texts.Length == English.Length); } }
 
     static string Pick()
     {
         var saved = Settings.Get("Language", "");
-        var language = saved != "" ? saved : CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
-        return Languages.Contains(language) ? language : "en";
+        return Languages.Contains(saved) ? saved : Closest(CultureInfo.CurrentUICulture);
+    }
+
+    // zh-TW -> zh-Hant, pt-BR -> pt; English when there is no translation
+    static string Closest(CultureInfo culture)
+    {
+        for (; culture.Name != ""; culture = culture.Parent)
+            if (Languages.Contains(culture.Name)) return culture.Name;
+        return "en";
     }
 
     public static string T(string english)
     {
-        string[] other;
-        return Language == "en" || !All.TryGetValue(english, out other) ? english : other[Language == "ru" ? 0 : 1];
+        var i = Language == "en" ? -1 : Array.IndexOf(English, english);
+        return i < 0 ? english : All[Language][i];
     }
 }
 
@@ -707,6 +817,7 @@ class Widget : Window
         ShowActivated = false;
         Topmost = true;
         FontFamily = new FontFamily("Segoe UI");
+        Language = XmlLanguage.GetLanguage(Text.Language); // picks the right shapes of Chinese, Japanese and Korean characters
         UseLayoutRounding = true;
         Width = WidthPx;
         Height = 50;
@@ -880,6 +991,7 @@ class Widget : Window
     {
         HidePreview();
         menu = (ContextMenu)XamlReader.Parse(MenuXaml);
+        menu.Language = Language;
     }
 
     void PopUp()
@@ -1255,6 +1367,7 @@ class Widget : Window
         // every wallpaper has exactly one level, and "no category" is exactly what the categories miss
         if (Categories.Ratings.Sum(n => all.Count(w => Categories.Match(w.Id, "", n))) != all.Count) return 4;
         if (all.Count(w => Categories.Match(w.Id, Categories.None, "")) != all.Count(w => !Categories.Names.Any(n => Categories.Match(w.Id, n, "")))) return 5;
+        if (!Text.Complete) return 7;
         return 0;
     }
 

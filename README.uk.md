@@ -10,7 +10,7 @@
   <img src="docs/badges/windows.svg" alt="Windows 10 і 11">
   <a href="https://store.steampowered.com/app/431960/"><img src="docs/badges/steam.svg" alt="Wallpaper Engine, Steam"></a>
   <img src="docs/badges/csharp.svg" alt="C#, WPF">
-  <img src="docs/badges/languages.svg" alt="English, Russian, Ukrainian">
+  <img src="docs/badges/languages.svg" alt="15 languages">
   <a href="LICENSE"><img src="docs/badges/license.svg" alt="MIT license"></a>
   <a href="https://discord.com/users/629764813584728087"><img src="docs/badges/discord.svg" alt="Discord: sbirioni"></a>
 </p>
@@ -42,6 +42,7 @@
 - **Швидкі дії**: випадкові шпалери, перезавантаження завислих, звук, сторінка в Майстерні й папка шпалер
 - **Завжди на місці**: не зникає після кліку по панелі та з відкритим «Пуском», ховається в повноекранних іграх
 - **Компактний режим**: лише обкладинка й кнопки. Віджет можна рухати вздовж панелі
+- **15 мов**: англійська, німецька, іспанська, французька, італійська, польська, португальська, турецька, чеська, російська, українська, китайська (спрощена й традиційна), японська та корейська. Віджет бере мову Windows, іншу можна вибрати в меню **Мова…**
 
 <p align="center">
   <img src="docs/menus-uk.jpg" alt="Головне меню, фільтр категорій і меню позначення шпалер">
@@ -119,7 +120,7 @@ powershell -ExecutionPolicy Bypass -File build.ps1
 
 ## Участь
 
-Форки, ідеї та pull request вітаються. Найбільше допоможуть підтримка кількох моніторів і нові мови. Почни з [CONTRIBUTING.md](CONTRIBUTING.md), писати можна й українською.
+Форки, ідеї та pull request вітаються. Найбільше допоможуть підтримка кількох моніторів, нові мови та виправлення в перекладах. Почни з [CONTRIBUTING.md](CONTRIBUTING.md), писати можна й українською.
 
 [Повідомити про помилку або запропонувати ідею](https://github.com/Sbirioni/wallpaper-engine-taskbar/issues/new/choose) · [Зробити форк](https://github.com/Sbirioni/wallpaper-engine-taskbar/fork) · [Написати мені в Discord: **sbirioni**](https://discord.com/users/629764813584728087)
 
