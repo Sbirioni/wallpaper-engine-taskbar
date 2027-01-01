@@ -27,19 +27,26 @@ See what is playing, go to the previous or next wallpaper, pause it or filter by
 
 ## Features
 
-| | |
-|---|---|
-| ⏯️ **Mini player** | Title, cover, previous, pause and next on the taskbar. No playlist needed |
-| 🗂️ **Your categories** | Make your own, put a wallpaper in several, and switch only within the one you choose |
-| 🔞 **Three levels** | Ordinary, suggestive and explicit, to keep some wallpapers out of the rotation |
-| 🖼️ **Preview on hover** | A large picture of the current wallpaper |
-| 🎲 **Quick actions** | Random wallpaper, reload a stuck one, mute, open its Workshop page or folder |
-| 📌 **Stays in place** | Does not vanish when you click the taskbar or open Start, and hides in full-screen games |
-| 📏 **Compact mode** | Cover and buttons only. The widget can be moved along the taskbar |
+<p align="center">
+  <img src="docs/features-en.webp" alt="Feature tiles: mini player, preview on hover, your categories, three levels, quick actions, stays in place, compact mode">
+</p>
+
+<details>
+<summary>All features as text, and the menus</summary>
+
+- **Mini player**: title, cover, previous, pause and next on the taskbar. No playlist needed
+- **Your categories**: make your own, put a wallpaper in several, and switch only within the one you choose
+- **Three levels**: ordinary, suggestive and explicit, to keep some wallpapers out of the rotation
+- **Preview on hover**: a large picture of the current wallpaper
+- **Quick actions**: random wallpaper, reload a stuck one, mute, open its Workshop page or folder
+- **Stays in place**: does not vanish when you click the taskbar or open Start, and hides in full-screen games
+- **Compact mode**: cover and buttons only. The widget can be moved along the taskbar
 
 <p align="center">
   <img src="docs/menus-en.jpg" alt="The main menu, the category filter and the menu for tagging a wallpaper">
 </p>
+
+</details>
 
 ## Install
 
