@@ -7,16 +7,16 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Windows-11-1f8f7d?labelColor=1b1c20" alt="Windows 11">
-  <img src="https://img.shields.io/badge/Wallpaper_Engine-Steam-1f8f7d?labelColor=1b1c20&logo=steam&logoColor=white" alt="Wallpaper Engine on Steam">
-  <img src="https://img.shields.io/badge/C%23-WPF-1f8f7d?labelColor=1b1c20" alt="C# WPF">
-  <img src="https://img.shields.io/badge/languages-EN_|_RU_|_UK-1f8f7d?labelColor=1b1c20" alt="English, Russian, Ukrainian">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-1f8f7d?labelColor=1b1c20" alt="MIT license"></a>
-  <a href="https://discord.com/users/629764813584728087"><img src="https://img.shields.io/badge/Discord-sbirioni-5865F2?labelColor=1b1c20&logo=discord&logoColor=white" alt="Discord: sbirioni"></a>
+  <img src="docs/badges/windows.svg" alt="Windows 11">
+  <a href="https://store.steampowered.com/app/431960/"><img src="docs/badges/steam.svg" alt="Wallpaper Engine, Steam"></a>
+  <img src="docs/badges/csharp.svg" alt="C#, WPF">
+  <img src="docs/badges/languages.svg" alt="English, Russian, Ukrainian">
+  <a href="LICENSE"><img src="docs/badges/license.svg" alt="MIT license"></a>
+  <a href="https://discord.com/users/629764813584728087"><img src="docs/badges/discord.svg" alt="Discord: sbirioni"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/Sbirioni/wallpaper-engine-taskbar/releases/latest/download/WallpaperEngineTaskbar.exe"><img src="https://img.shields.io/badge/%E2%AC%87_Download_for_Windows_11-1f8f7d?style=for-the-badge" alt="Download for Windows 11"></a>
+  <a href="https://github.com/Sbirioni/wallpaper-engine-taskbar/releases/latest/download/WallpaperEngineTaskbar.exe"><img src="docs/badges/download-en.svg" alt="Download for Windows 11"></a>
 </p>
 
 <p align="center">
@@ -115,4 +115,4 @@ Forks, ideas and pull requests are welcome. Support for several monitors and new
 
 ## License
 
-[MIT](LICENSE): use it, change it and share it, just keep the license notice. Not affiliated with Wallpaper Engine or Valve. The pictures above are composed from the real widget; the wallpapers in them are from the Steam Workshop and belong to their authors: [Fujiyama - Japan](https://steamcommunity.com/sharedfiles/filedetails/?id=1913713371), [RED TOKYO](https://steamcommunity.com/sharedfiles/filedetails/?id=1931774782), [Retro Porsche in rain](https://steamcommunity.com/sharedfiles/filedetails/?id=1163613995), [China town](https://steamcommunity.com/sharedfiles/filedetails/?id=1858623984), [Snowy BRZ](https://steamcommunity.com/sharedfiles/filedetails/?id=1903471023).
+[MIT](LICENSE): use it, change it and share it, just keep the license notice. Not affiliated with Wallpaper Engine or Valve. The pictures above are composed from the real widget; the wallpapers in them are from the Steam Workshop and belong to their authors: [Fujiyama - Japan](https://steamcommunity.com/sharedfiles/filedetails/?id=1913713371), [Desert at night](https://steamcommunity.com/sharedfiles/filedetails/?id=1960765686), [Mountain Sunset with Lake](https://steamcommunity.com/sharedfiles/filedetails/?id=2190054449), [Sakura blossom](https://steamcommunity.com/sharedfiles/filedetails/?id=941854714), [Sunset](https://steamcommunity.com/sharedfiles/filedetails/?id=1224671303). Their colours are slightly tinted in the banner.
