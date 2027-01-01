@@ -1157,6 +1157,55 @@ static class Flags
     }
 }
 
+// One background under the widget and a dock that has none: behind the taskbar, over everything else.
+class Shelf : Window
+{
+    readonly Border glass = new Border { CornerRadius = new CornerRadius(22), BorderThickness = new Thickness(1), Margin = new Thickness(0, 3, 0, 3) };
+    IntPtr hwnd;
+    bool whole;
+    double widget, all;
+
+    public Shelf()
+    {
+        WindowStyle = WindowStyle.None;
+        ResizeMode = ResizeMode.NoResize;
+        AllowsTransparency = true;
+        Background = null;
+        ShowInTaskbar = ShowActivated = IsHitTestVisible = false;
+        Topmost = true;
+        Left = Top = -10000;
+        Content = glass;
+        SourceInitialized += (s, e) => { hwnd = new WindowInteropHelper(this).Handle; SetWindowLong(hwnd, -20, GetWindowLong(hwnd, -20) | 0x080000A0); }; // no focus, not in Alt+Tab, clicks go through
+    }
+
+    // the colours of Mac Island & Dock, less see-through: there is text on it
+    public static Brush Glass(bool light) { return new SolidColorBrush(light ? Color.FromArgb(0xC0, 255, 255, 255) : Color.FromArgb(0xB8, 30, 30, 36)); }
+    public static Brush Edge(bool light) { return new SolidColorBrush(Color.FromArgb(light ? (byte)0xB3 : (byte)0x21, 255, 255, 255)); }
+
+    public void Place(IntPtr bar, int left, int top, int right, int bottom, double scale, double part, bool first, bool light)
+    {
+        if (!IsVisible) Show();
+        if (Tag == null || (bool)Tag != light) { Tag = light; glass.Background = Glass(light); glass.BorderBrush = Edge(light); }
+        glass.HorizontalAlignment = first ? HorizontalAlignment.Left : HorizontalAlignment.Right;
+        widget = part;
+        if (all != (right - left) / scale) { all = (right - left) / scale; glass.BeginAnimation(WidthProperty, null); glass.Width = all; whole = true; }
+        Join(true);
+        SetWindowPos(hwnd, bar, left, top, right - left, bottom - top, 0x10);
+    }
+
+    // The dock is there, or it has gone and only the widget stays.
+    public void Join(bool now)
+    {
+        if (now == whole) return;
+        whole = now;
+        glass.BeginAnimation(WidthProperty, new DoubleAnimation(now ? all : widget, TimeSpan.FromMilliseconds(220)) { EasingFunction = new CubicEase() });
+    }
+
+    [DllImport("user32.dll")] static extern int GetWindowLong(IntPtr h, int i);
+    [DllImport("user32.dll")] static extern int SetWindowLong(IntPtr h, int i, int v);
+    [DllImport("user32.dll")] static extern bool SetWindowPos(IntPtr h, IntPtr after, int x, int y, int w, int t, uint flags);
+}
+
 class Widget : Window
 {
     static string T(string english) { return Text.T(english); }
@@ -1172,12 +1221,12 @@ class Widget : Window
     readonly Stopwatch noBar = new Stopwatch(), noDock = new Stopwatch();
     double barWidth = SystemParameters.PrimaryScreenWidth;
     static bool light; // the taskbar is light
-    int WidthPx { get { return compact ? 140 : 258; } }
+    int WidthPx { get { return !compact ? 258 : HasPlate ? 146 : 140; } }
 
     readonly TextBlock title = new TextBlock { Foreground = Brushes.White, FontSize = 12, FontWeight = FontWeights.SemiBold, TextTrimming = TextTrimming.CharacterEllipsis };
     readonly TextBlock kind = new TextBlock { Foreground = Gray(0x98), FontSize = 11, TextTrimming = TextTrimming.CharacterEllipsis };
     readonly Border cover = new Border { Width = 38, Height = 38, CornerRadius = new CornerRadius(4), Background = Gray(0x30) };
-    readonly Border plate = new Border { CornerRadius = new CornerRadius(16), BorderThickness = new Thickness(1) };
+    readonly Border plate = new Border { CornerRadius = new CornerRadius(22), BorderThickness = new Thickness(1) };
     readonly DockPanel root = new DockPanel { Margin = new Thickness(7, -1, 5, -1) };
     readonly Button pause, open, filter;
     string category = Settings.Get("Category", ""), rating = Settings.Get("Rating", "");
@@ -1199,10 +1248,11 @@ class Widget : Window
     public Widget()
     {
         Title = "Wallpaper Engine Taskbar";
+        shelf = new Shelf();
         WindowStyle = WindowStyle.None;
         ResizeMode = ResizeMode.NoResize;
         AllowsTransparency = true;
-        Background = new SolidColorBrush(Color.FromArgb(1, 0, 0, 0)); // alpha 1 keeps the area clickable
+        Background = Clickable;
         ShowInTaskbar = false;
         ShowActivated = false;
         Topmost = true;
@@ -1236,10 +1286,11 @@ class Widget : Window
         plate.Child = root;
         Content = plate;
 
-        hover.PlacementTarget = this;
+        hover.PlacementTarget = plate;
         hoverDelay.Tick += (s, e) => { hoverDelay.Stop(); if (preview && CursorInside() && (menu == null || !menu.IsOpen)) ShowPreview(); };
         MouseEnter += (s, e) => { if (preview) hoverDelay.Start(); };
         MouseLeave += (s, e) => HidePreview();
+        MouseMove += (s, e) => StartMoving();
         ApplySettings();
         // a restart of the widget keeps what it knew about pause and sound
         var args = Environment.GetCommandLineArgs();
@@ -1279,11 +1330,12 @@ class Widget : Window
             // Alt+Tab and the like cover the screen for a moment: only the timer hides the widget for a full-screen window, or it would blink.
             onEvent = (k, ev, h, obj, child, thread, time) => { if (ev == 3 || h == hooked && obj == 0) Dispatcher.BeginInvoke(new Action(() => { if (IsVisible && (ev != 3 || !FullScreenApp())) Sync(); })); };
             var front = SetWinEventHook(3, 3, IntPtr.Zero, onEvent, 0, 0, 0);
-            Closed += (s2, e2) => { timer.Stop(); UnhookWinEvent(front); UnhookWinEvent(barHook); };
+            Closed += (s2, e2) => { timer.Stop(); UnhookWinEvent(front); UnhookWinEvent(barHook); shelf.Close(); };
             Sync();
         };
     }
 
+    static readonly Brush Clickable = new SolidColorBrush(Color.FromArgb(1, 0, 0, 0)); // alpha 0 would let clicks through
     static SolidColorBrush Gray(byte v) { return new SolidColorBrush(Color.FromRgb(v, v, v)); }
     static Brush Ink { get { return light ? Brushes.Black : Brushes.White; } }
     static Brush Dim { get { return Gray(light ? (byte)0x40 : (byte)0xC8); } }
@@ -1419,7 +1471,7 @@ class Widget : Window
 
     void PopUp()
     {
-        menu.PlacementTarget = this;
+        menu.PlacementTarget = plate;
         menu.Placement = PlacementMode.Top;
         SetForegroundWindow(hwnd); // otherwise a click elsewhere does not close the menu
         menu.IsOpen = true;
@@ -1479,10 +1531,15 @@ class Widget : Window
     {
         bool now;
         using (var k = Registry.CurrentUser.OpenSubKey(ThemeKey)) now = k != null && (k.GetValue("SystemUsesLightTheme") as int? ?? 0) != 0;
-        if (now == light && HasPlate == (plate.Background != null)) return;
+        var look = now + " " + HasPlate + " " + joined + " " + (room > 0);
+        if (look == looked) return;
+        looked = look;
         light = now;
-        plate.Background = !HasPlate ? null : new SolidColorBrush(light ? Color.FromArgb(0xF2, 0xF3, 0xF3, 0xF3) : Color.FromArgb(0xF2, 0x20, 0x20, 0x20));
-        plate.BorderBrush = !HasPlate ? null : new SolidColorBrush(light ? Color.FromArgb(0x30, 0, 0, 0) : Color.FromArgb(0x30, 0xFF, 0xFF, 0xFF));
+        Background = room > 0 ? null : Clickable; // the room above a dock lets the mouse through
+        plate.Background = joined ? Clickable : !HasPlate ? null : Shelf.Glass(light);
+        plate.BorderBrush = joined || !HasPlate ? null : Shelf.Edge(light);
+        cover.CornerRadius = new CornerRadius(HasPlate ? 9 : 4);
+        root.Margin = HasPlate ? new Thickness(12, -1, 8, -1) : new Thickness(7, -1, 5, -1); // clear of the round ends
         title.Foreground = Ink;
         kind.Foreground = HasPlate ? Dim : Gray(light ? (byte)0x58 : (byte)0x98);
         foreach (var b in root.Children.OfType<Button>()) b.Foreground = (Brush)b.Tag ?? Dim;
@@ -1493,8 +1550,7 @@ class Widget : Window
         RECT r;
         if (free) { if (GetWindowRect(hwnd, out r)) MoveTo(r.Left + by, r.Top); }
         else if (!Docked) offset = Fit(shownAt + by);
-        else if (Fit(shownAt + by) == shownAt) return; // at the end of the bar
-        else if (BesideDock(Fit(shownAt + by)) != shownAt) dockOffset = BesideDock(Fit(shownAt + by));
+        else if (BesideDock(shownAt + by) != shownAt) dockOffset = BesideDock(shownAt + by);
         else dockOffset = by > 0 ? (int)Math.Ceiling(dock.Right / scale) + Gap : (int)(dock.Left / scale) - Gap - WidthPx; // over to its other side
         SavePlace();
         Sync();
@@ -1534,11 +1590,11 @@ class Widget : Window
         if (GetWindowRgnBox(bar, out cut) > 1 && cut.Right > cut.Left && cut.Right - cut.Left < width * 9 / 10)
         {
             noDock.Reset();
-            dockHidden = cut.Bottom - cut.Top < 12 * scale && (b.Top < screen.Top || b.Bottom > screen.Bottom);
+            dockHidden = cut.Bottom - cut.Top < 12 * scale && (b.Top < 0 || b.Bottom > GetSystemMetrics(1));
             dock.Left = cut.Left;
             dock.Right = cut.Right;
             // its height can only be seen while the bar is not sliding
-            if (b.Top >= screen.Top && b.Bottom <= screen.Bottom && cut.Bottom - cut.Top >= 24) { dock.Top = cut.Top; dock.Bottom = cut.Bottom; }
+            if (b.Top >= 0 && b.Bottom <= GetSystemMetrics(1) && cut.Bottom - cut.Top >= 24) { dock.Top = cut.Top; dock.Bottom = cut.Bottom; }
             else if (dock.Bottom == 0) dock.Bottom = b.Bottom - b.Top;
             return;
         }
@@ -1603,7 +1659,7 @@ class Widget : Window
         Check(T("Anywhere: drag it"), place == "free", true, () =>
         {
             RECT r;
-            if (GetWindowRect(hwnd, out r)) { freeX = r.Left; freeY = r.Top; } // from where it stands now
+            if (GetWindowRect(hwnd, out r)) { freeX = r.Left; freeY = r.Top + room; } // from where it stands now
             SetPlace("free");
         });
         Line();
@@ -1762,10 +1818,11 @@ class Widget : Window
     {
         index = i;
         var w = list[i];
+        if (shownId != null && shownId != w.Id) { jumping.Restart(); StartMoving(); }
         shownId = w.Id;
         title.Text = w.Title;
         kind.Text = w.Type;
-        cover.Background = LoadPreview(w.Preview, 76);
+        cover.Background = LoadPreview(w.Preview, 110);
         if (hover.IsOpen) ShowPreview();
     }
 
@@ -1874,45 +1931,104 @@ class Widget : Window
         // Another dock that hides the taskbar for good would take the widget and its menu with it.
         free = place == "free" || place == "" && noBar.ElapsedMilliseconds > 5000;
         if (free) Own(hwnd, IntPtr.Zero); else if (windows && bar != IntPtr.Zero) AttachTo(bar);
-        if (!free && !usable || FullScreenApp()) { HidePreview(); ShowWindow(hwnd, SW_HIDE); return; }
+        if (!free && !usable || FullScreenApp()) { HidePreview(); ShowWindow(hwnd, SW_HIDE); shelf.Hide(); return; }
         scale = PresentationSource.FromVisual(this).CompositionTarget.TransformToDevice.M11;
         RECT now;
-        if (!free) screen = ScreenOf(r);
         // The bar hides itself, but the widget waits while it is in use: some docks go as soon as the mouse is on it.
-        if (!free && (r.Top < screen.Top || r.Bottom > screen.Bottom + 2) && (MenuOpen || dragging || CursorInside()) && IsWindowVisible(hwnd) && GetWindowRect(hwnd, out now) && now.Top >= screen.Top && now.Bottom <= screen.Bottom + 2) return;
+        if (!free && (r.Top < 0 || r.Bottom > GetSystemMetrics(1) + 2) && (MenuOpen || dragging || CursorInside()) && IsWindowVisible(hwnd) && GetWindowRect(hwnd, out now) && now.Top >= 0 && now.Bottom <= GetSystemMetrics(1) + 2)
+        {
+            shelf.Join(false);
+            return;
+        }
         if (!free) { barAt = r; FindDock(bar, r); }
         if (free) r = Floating();
         else if (Docked) { r.Bottom = r.Top + dock.Bottom; r.Top += dock.Top; }
         // what is left of a hidden bar
-        if (!free && (dockHidden || Math.Min(r.Bottom, screen.Bottom) - Math.Max(r.Top, screen.Top) < 12 * scale)) { HidePreview(); ShowWindow(hwnd, SW_HIDE); return; }
-        FollowTheme();
+        if (!free && (dockHidden || Math.Min(r.Bottom, GetSystemMetrics(1)) - Math.Max(r.Top, 0) < 12 * scale)) { HidePreview(); ShowWindow(hwnd, SW_HIDE); shelf.Hide(); return; }
+        room = Docked && !free ? (int)(24 * scale) : 0; // for the icons to grow into, as in the dock
         // 48 on Windows 11, 40 on Windows 10, 30 there with small buttons
-        plate.Margin = new Thickness(0, Docked && !free ? 3 : 0, 0, Docked && !free ? 3 : 0); // docks leave a gap to the edge of the screen
-        var height = (r.Bottom - r.Top) / scale - plate.Margin.Top * 2;
-        cover.Width = cover.Height = Math.Max(16, Math.Min(38, height - 6));
+        var gap = room > 0 ? 3 : 0; // docks leave one to the edge of the screen
+        plate.Margin = new Thickness(0, gap + room / scale, 0, gap);
+        var height = (r.Bottom - r.Top) / scale - gap * 2;
+        cover.Width = cover.Height = Math.Max(16, Math.Min(HasPlate ? 34 : 38, height - 6));
         kind.Visibility = height < 36 ? Visibility.Collapsed : Visibility.Visible;
+        var bare = r;
         if (!free)
         {
             barWidth = (r.Right - r.Left) / scale;
             shownAt = Docked ? BesideDock(dockOffset) : Fit(offset < 0 ? BesideClock(bar, r, scale) : offset);
             r.Left += (int)(shownAt * scale);
         }
+        int wide = (int)(WidthPx * scale), near = (int)((Gap + 2) * scale);
+        bare.Right = bare.Left + dock.Right;
+        bare.Left += dock.Left;
+        var before = r.Left + wide <= bare.Left;
+        joined = room > 0 && plateChoice != "off" && DockBare && (before ? bare.Left - r.Left - wide <= near : r.Left >= bare.Right && r.Left - bare.Right <= near);
+        FollowTheme();
+        if (joined) shelf.Place(bar, before ? r.Left : bare.Left, r.Top, before ? bare.Right : r.Left + wide, r.Bottom, scale, wide / scale, before, light); else shelf.Hide();
         uint flags = SWP_NOACTIVATE | SWP_SHOWWINDOW;
         if (!(free ? Covered() : IsAbove(bar))) flags |= SWP_NOZORDER;
-        SetWindowPos(hwnd, HWND_TOPMOST, r.Left, r.Top, (int)(WidthPx * scale), r.Bottom - r.Top, flags);
+        SetWindowPos(hwnd, HWND_TOPMOST, r.Left, r.Top - room, wide, r.Bottom - r.Top + room, flags);
     }
 
-    // A hidden bar lies mostly on the screen below it, so its own one is the last that held it whole.
-    System.Drawing.Rectangle ScreenOf(RECT b)
+    readonly Shelf shelf; // made after the widget, which has to be the main window
+    int room; // above the plate, in pixels
+    bool joined;
+    string looked;
+
+    // The dock of Mac Island & Dock with its own background turned off: the widget and the dock share one.
+    const string DockKey = @"HKEY_LOCAL_MACHINE\SOFTWARE\Windhawk\Engine\Mods\mac-island-dock\Settings";
+    static bool DockBare { get { return (Registry.GetValue(DockKey, "dock.background", 1) as int? ?? 1) == 0; } }
+
+    // ---- the icons grow under the mouse and the cover jumps with a new wallpaper, by the numbers of that dock
+    class Lens { public FrameworkElement Icon; public double Most, Range, Now = 1; public ScaleTransform Size = new ScaleTransform(); }
+    List<Lens> lenses;
+    readonly TranslateTransform jump = new TranslateTransform(), aside = new TranslateTransform();
+    readonly Stopwatch jumping = new Stopwatch(), frame = new Stopwatch();
+    bool moving;
+
+    void StartMoving()
     {
-        var all = screens();
-        var at = Array.FindIndex(all, s => s.Contains(System.Drawing.Rectangle.FromLTRB(b.Left, b.Top, b.Right, b.Bottom)));
-        if (at >= 0) barOn = at;
-        return barOn >= 0 && barOn < all.Length ? all[barOn] : System.Windows.Forms.Screen.PrimaryScreen.Bounds;
+        if (room == 0 || moving || !SystemParameters.ClientAreaAnimation) return;
+        if (lenses == null)
+        {
+            lenses = new[] { filter, pause }.Concat(root.Children.OfType<Button>().Where(b => b != open && b != filter && b != pause)).Select(b => new Lens { Icon = (FrameworkElement)b.Content, Most = 1.7, Range = 50 }).ToList();
+            lenses.Add(new Lens { Icon = cover, Most = 1.4, Range = 150 });
+            foreach (var l in lenses) { l.Icon.RenderTransformOrigin = new Point(l.Icon == cover ? .35 : .5, l.Icon == cover ? 1 : .7); l.Icon.RenderTransform = l.Size; }
+            cover.RenderTransform = new TransformGroup { Children = { lenses.Last().Size, jump } };
+            text.RenderTransform = aside;
+        }
+        moving = true;
+        frame.Restart();
+        CompositionTarget.Rendering += Step;
     }
-    static Func<System.Drawing.Rectangle[]> screens = () => System.Windows.Forms.Screen.AllScreens.Select(s => s.Bounds).ToArray();
-    int barOn = -1;
-    System.Drawing.Rectangle screen;
+
+    void Step(object sender, EventArgs e)
+    {
+        var dt = Math.Min(.05, frame.Elapsed.TotalSeconds);
+        if (dt == 0) return;
+        frame.Restart();
+        POINT p;
+        var over = room > 0 && !dragging && CursorInside() && GetCursorPos(out p);
+        var mouse = over ? Mouse.GetPosition(root).X : 0;
+        var busy = over;
+        foreach (var l in lenses)
+        {
+            var far = Math.Abs(mouse - l.Icon.TranslatePoint(new Point(l.Icon.ActualWidth * l.Icon.RenderTransformOrigin.X, 0), root).X) / l.Range;
+            var to = over && far < 1 ? 1 + (l.Most - 1) * (.5 + .5 * Math.Cos(Math.PI * far)) : 1;
+            l.Now += (to - l.Now) * (1 - Math.Exp(-dt * 14));
+            if (Math.Abs(to - l.Now) < .002) l.Now = to; else busy = true;
+            l.Size.ScaleX = l.Size.ScaleY = l.Now;
+        }
+        aside.X = 15 * (lenses.Last().Now - 1);
+        // three jumps of 0.42 s, each a little lower
+        var t = jumping.Elapsed.TotalSeconds / .42;
+        if (!jumping.IsRunning || t >= 3) { jumping.Reset(); jump.Y = 0; }
+        else { busy = true; var part = t - Math.Floor(t); jump.Y = -Math.Min(.55 * cover.Height, 24 + (cover.Height * (1.4 - lenses.Last().Now))) * (1 - .18 * Math.Floor(t)) * 4 * part * (1 - part); }
+        if (busy) return;
+        moving = false;
+        CompositionTarget.Rendering -= Step;
+    }
 
     // On its own, without the taskbar; always whole on one of the screens.
     RECT Floating()
@@ -1934,21 +2050,15 @@ class Widget : Window
         var cls = new StringBuilder(64);
         GetWindowRect(hwnd, out r);
         for (var h = GetWindow(hwnd, GW_HWNDPREV); h != IntPtr.Zero; h = GetWindow(h, GW_HWNDPREV))
-        {
-            if (!IsWindowVisible(h)) continue;
-            if (GetClassName(h, cls, 64) > 0 && Taskbars.Contains(cls.ToString()) && GetWindowRect(h, out o) && o.Left < r.Right && o.Right > r.Left && o.Top < r.Bottom && o.Bottom > r.Top) return true; // lower than the widget, so never over all of it
-            if (GetWindowThreadProcessId(h, out its) != 0 && its != used && GetClassName(h, cls, 64) > 0 && !ShellWindows.Contains(cls.ToString()) && DwmGetWindowAttribute(h, 14, out cloaked, 4) == 0 && cloaked == 0 && GetWindowRect(h, out o) && o.Left <= r.Left && o.Right >= r.Right && o.Top <= r.Top && o.Bottom >= r.Bottom) return true;
-        }
+            if (IsWindowVisible(h) && GetWindowThreadProcessId(h, out its) != 0 && its != used && GetClassName(h, cls, 64) > 0 && !ShellWindows.Contains(cls.ToString()) && DwmGetWindowAttribute(h, 14, out cloaked, 4) == 0 && cloaked == 0 && GetWindowRect(h, out o) && o.Left <= r.Left && o.Right >= r.Right && o.Top <= r.Top && o.Bottom >= r.Bottom) return true;
         return false;
     }
-
-    static readonly string[] Taskbars = { "Shell_TrayWnd", "Shell_SecondaryTrayWnd" };
 
     bool CursorInside()
     {
         POINT p;
         RECT r;
-        return GetCursorPos(out p) && GetWindowRect(hwnd, out r) && p.X >= r.Left && p.X < r.Right && p.Y >= r.Top && p.Y < r.Bottom;
+        return GetCursorPos(out p) && GetWindowRect(hwnd, out r) && p.X >= r.Left && p.X < r.Right && p.Y >= r.Top + room && p.Y < r.Bottom;
     }
 
     // Windows lifts its bar over every other window on a click and while Start is open.
