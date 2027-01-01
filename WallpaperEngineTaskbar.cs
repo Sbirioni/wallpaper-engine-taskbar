@@ -6,6 +6,7 @@ using System.Diagnostics;
 using System.Drawing.Imaging;
 using System.Globalization;
 using System.IO;
+using System.IO.MemoryMappedFiles;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text;
@@ -50,6 +51,24 @@ static class Text
         { "Workshop page", new[] { "Страница в Мастерской", "Сторінка в Майстерні" } },
         { "Wallpaper folder", new[] { "Папка обоев", "Папка шпалер" } },
         { "Open Wallpaper Engine", new[] { "Открыть Wallpaper Engine", "Відкрити Wallpaper Engine" } },
+        { "Animation…", new[] { "Анимация…", "Анімація…" } },
+        { "No animation", new[] { "Без анимации", "Без анімації" } },
+        { "As in the mod", new[] { "Как в моде", "Як у моді" } },
+        { "Fade", new[] { "Растворение", "Розчинення" } },
+        { "Circle", new[] { "Круг", "Коло" } },
+        { "Slide", new[] { "Сдвиг", "Зсув" } },
+        { "Zoom", new[] { "Приближение", "Наближення" } },
+        { "Ink", new[] { "Чернила", "Чорнило" } },
+        { "Slash", new[] { "Разрез", "Розріз" } },
+        { "Whip", new[] { "Вращение", "Обертання" } },
+        { "Glitch", new[] { "Глитч", "Глітч" } },
+        { "Hyperspace", new[] { "Гиперпространство", "Гіперпростір" } },
+        { "Burn", new[] { "Огонь", "Вогонь" } },
+        { "Freeze", new[] { "Мороз", "Мороз" } },
+        { "Dust", new[] { "Пыль", "Пил" } },
+        { "Anime", new[] { "Аниме", "Аніме" } },
+        { "Breathe", new[] { "Дыхание", "Дихання" } },
+        { "Random animation", new[] { "Случайная анимация", "Випадкова анімація" } },
         { "Compact mode", new[] { "Компактный режим", "Компактний режим" } },
         { "Preview on hover", new[] { "Предпросмотр при наведении", "Перегляд при наведенні" } },
         { "Start with Windows", new[] { "Запускать с Windows", "Запускати з Windows" } },
@@ -185,12 +204,37 @@ static class Engine
         Process.Start(new ProcessStartInfo(Exe, "-control " + args) { UseShellExecute = false }).Dispose();
     }
 
+    static string ModName(string action) { return @"Local\FastWallpaper." + action; }
+
     // Runs an action of the Windhawk mod; false when the mod is off.
     public static bool Mod(string action)
     {
         EventWaitHandle e;
-        if (!EventWaitHandle.TryOpenExisting(@"Local\FastWallpaper." + action, out e)) return false;
+        if (!EventWaitHandle.TryOpenExisting(ModName(action), out e)) return false;
         using (e) return e.Set();
+    }
+
+    public static bool ModHas(string action)
+    {
+        EventWaitHandle e;
+        if (!EventWaitHandle.TryOpenExisting(ModName(action), out e)) return false;
+        e.Dispose();
+        return true;
+    }
+
+    // Animations in the order of the mod's own list; its number 12 is "none".
+    public static readonly string[] Animations = { "Fade", "Circle", "Slide", "Zoom", "Ink", "Slash", "Whip", "Glitch", "Hyperspace", "Burn", "Freeze", "Dust", null, "Anime", "Breathe", "Random animation" };
+    static MemoryMappedFile request; // stays open, the mod reads it a moment later
+
+    // Opens this wallpaper with an animation. Needs a mod that has the Open action; false without it.
+    public static bool ModOpen(Wallpaper w, string animation)
+    {
+        if (!ModHas("Open")) return false;
+        var text = Encoding.Unicode.GetBytes(Array.IndexOf(Animations, animation) + "\n" + w.Project + "\0");
+        if (text.Length > 4096) return false;
+        if (request == null) request = MemoryMappedFile.CreateOrOpen(ModName("Request"), 4096);
+        using (var view = request.CreateViewAccessor()) view.WriteArray(0, text, 0, text.Length);
+        return Mod("Open");
     }
 
     public static void OpenPicker()
@@ -284,6 +328,7 @@ class Widget : Window
     readonly StackPanel text = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(9, 0, 4, 0) };
     readonly Popup hover = new Popup { Placement = PlacementMode.Top, AllowsTransparency = true, PopupAnimation = PopupAnimation.Fade, IsHitTestVisible = false };
     readonly DispatcherTimer hoverDelay = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(350) };
+    string animation = Settings.Get("Animation", "mod"); // "none", "mod" or a name from Engine.Animations
     bool compact = Settings.Get("Compact", false), preview = Settings.Get("Preview", true);
     readonly DispatcherTimer apply = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(250) };
     List<Wallpaper> list = Engine.List();
@@ -344,7 +389,8 @@ class Widget : Window
         apply.Tick += (s, e) =>
         {
             apply.Stop();
-            Open(list[index]);
+            if (animation == "none" || !Engine.ModOpen(list[index], animation)) Open(list[index]);
+            else if (paused) TogglePause();
         };
 
         SourceInitialized += (s, e) =>
@@ -382,8 +428,8 @@ class Widget : Window
     void Move(int delta)
     {
         // The mod animates the change; Sync() then picks up the new title.
-        // It cannot step through a category, so there the widget switches itself.
-        if (!Filtered && Engine.Mod(delta > 0 ? "Next" : "Prev"))
+        // It cannot step through a category, so there the widget chooses the next one.
+        if (!Filtered && animation == "mod" && Engine.Mod(delta > 0 ? "Next" : "Prev"))
         {
             if (paused) TogglePause();
             return;
@@ -419,7 +465,7 @@ class Widget : Window
 
     void PickRandom()
     {
-        if (!Filtered && Engine.Mod("Random")) { if (paused) TogglePause(); return; }
+        if (!Filtered && animation == "mod" && Engine.Mod("Random")) { if (paused) TogglePause(); return; }
         list = Engine.List();
         var pool = Pool();
         pool.RemoveAll(w => w.Id == shownId);
@@ -493,6 +539,7 @@ class Widget : Window
         Add("\uE838", T("Wallpaper folder"), current != null, () => Process.Start(Path.GetDirectoryName(current.Project)));
         Add("\uE713", T("Open Wallpaper Engine"), true, Engine.OpenApp);
         Line();
+        Add("\uE8B2", T("Animation…"), true, OpenAnimations);
         Check(T("Compact mode"), compact, true, () => { compact = !compact; Settings.Save("Compact", compact); ApplySettings(); });
         Check(T("Preview on hover"), preview, true, () => { preview = !preview; Settings.Save("Preview", preview); ApplySettings(); });
         Check(T("Start with Windows"), AutoStart, true, () => AutoStart = !AutoStart);
@@ -514,6 +561,20 @@ class Widget : Window
     }
 
     void Restart() { Process.Start(Self, "--restart"); Close(); }
+
+    void OpenAnimations()
+    {
+        NewMenu();
+        Action<string, string, bool> pick = (text, name, enabled) => Check(T(text), animation == name, enabled, () => { animation = name; Settings.Save("Animation", name); });
+        pick("No animation", "none", true);
+        pick("As in the mod", "mod", Engine.ModHas("Next"));
+        if (Engine.ModHas("Open"))
+        {
+            Line();
+            foreach (var name in Engine.Animations) if (name != null) pick(name, name, true);
+        }
+        PopUp();
+    }
 
     void OpenLanguages()
     {

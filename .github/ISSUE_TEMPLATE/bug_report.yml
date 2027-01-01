@@ -1,0 +1,29 @@
+name: Bug report
+description: Something does not work
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected and what you saw. A screenshot of the taskbar helps.
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      description: Press Win+R and run winver
+      placeholder: Windows 11 24H2
+    validations:
+      required: true
+  - type: input
+    id: screens
+    attributes:
+      label: Monitors and display scale
+      placeholder: 2 monitors, 125%
+  - type: input
+    id: extras
+    attributes:
+      label: Taskbar tools
+      description: Windhawk mods, ExplorerPatcher and so on
