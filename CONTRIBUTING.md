@@ -20,4 +20,3 @@ Only the English, Ukrainian and Russian texts are in everyday use so far. If som
 ## Good first tasks
 
 - Several monitors: only `Monitor0` is read now, see `Engine.CurrentId`
-- Wallpapers from your own projects: only the Workshop folder is listed, see `Engine.List`

@@ -40,8 +40,12 @@ See what is playing, go to the previous or next wallpaper, pause it or filter by
 - **Animated switching**: 14 built-in animations or a random one, with any category
 - **Your categories**: make your own, put a wallpaper in several, and switch only within the one you choose
 - **Three levels**: G, PG13 and R. They come from Wallpaper Engine, and you can change any wallpaper's level. Keeps some wallpapers out of the rotation
+- **Changes on its own**: a random wallpaper every 5, 10, 30 or 60 minutes, only from the chosen category and level. Waits while you are in a full-screen game or on pause
+- **Category by time of day**: for example nature in the morning and something darker at night
+- **Mouse wheel and hotkeys**: turn the wheel over the widget to switch. Ctrl+Alt+PgDn, PgUp and Home work everywhere once you turn them on under **Hotkeys…**
 - **Preview on hover**: a large picture of the current wallpaper
 - **Quick actions**: random wallpaper, reload a stuck one, mute, open its Workshop page or folder
+- **Your own projects**: wallpapers you made in the editor are listed next to those from the Workshop
 - **Stays in place**: does not vanish when you click the taskbar or open Start, and hides in full-screen games
 - **Compact mode**: cover and buttons only. The widget can be moved along the taskbar
 - **Fits other taskbars**: stands beside a dock made by a mod, such as Mac Island & Dock, and hides with it. Its icons grow under the mouse like the dock's, and its background with them. Turn off the background in the settings of Mac Island & Dock, and both share one. On a transparent bar it gets its own background. It also works without the taskbar, anywhere on the screen
@@ -80,7 +84,7 @@ You need **Windows 11 or 10** and **Wallpaper Engine from Steam**.
 > The exe is not signed, so Windows may warn about an unknown publisher. You can also [build it yourself](#build): it is one source file.
 
 > [!TIP]
-> The widget starts next to the clock. To move it, drag it with the mouse or use **Move left** and **Move right** in its menu. With a different taskbar or dock, see **Place…** there: automatic, on the taskbar or anywhere on the screen. On a small screen turn on **Compact mode**.
+> The widget starts next to the clock. To move it, drag it with the mouse or open **Place…** in its menu and use **Move left** and **Move right**. With a different taskbar or dock, choose there where it stands: automatic, on the taskbar or anywhere on the screen. On a small screen turn on **Compact mode**. If you cannot find the widget, start it again: its menu opens.
 
 ### Animated switching
 
@@ -101,7 +105,6 @@ Categories are kept in `categories.json` next to the exe. To rename or delete on
 ## Limitations
 
 - Only the first monitor, and only a taskbar at the bottom or the top
-- Only Workshop wallpapers, not your own projects
 - Docks differ from mod to mod. Only Mac Island & Dock was tried for real. If yours does not fit, set the widget up under **Place…**
 - Some docks that hide themselves go as soon as the mouse moves onto the widget. The widget stays until the mouse leaves it
 - Wallpaper Engine does not report pause and mute, so the widget only knows about the changes it made itself
@@ -112,7 +115,7 @@ Categories are kept in `categories.json` next to the exe. To rename or delete on
 
 <br>
 
-The widget makes no network requests of its own. It reads Wallpaper Engine's `config.json` and the Workshop folder, and controls it through its [command line](https://help.wallpaperengine.io/en/functionality/cli.html).
+The widget goes online only when you click **Check for updates**: it then asks GitHub for the number of the latest version and downloads nothing. It reads Wallpaper Engine's `config.json`, the Workshop folder and your own projects, and controls it through its [command line](https://help.wallpaperengine.io/en/functionality/cli.html).
 
 | What | Where |
 |---|---|

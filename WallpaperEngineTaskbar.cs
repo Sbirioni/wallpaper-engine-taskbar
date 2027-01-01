@@ -27,6 +27,8 @@ using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using Microsoft.Win32;
 
+[assembly: System.Reflection.AssemblyVersion("1.6.0")] // the tag of the release, for "Check for updates"
+
 static class Text
 {
     // Every language below keeps the order of this list.
@@ -40,7 +42,8 @@ static class Text
         "Glitch", "Hyperspace", "Burn", "Freeze", "Dust", "Anime", "Breathe", "Random animation",
         "Compact mode", "Preview on hover", "Start with Windows", "Move left", "Move right", "Place…", "Automatic", "On the taskbar", "Anywhere: drag it", "Background",
         "Language…", "Same as Windows", "Restart widget", "Close widget",
-        "All", "No category", "Any", "G - All ages", "PG13 - Parental guidance", "R - Mature"
+        "All", "No category", "Any", "G - All ages", "PG13 - Parental guidance", "R - Mature",
+        "Change automatically…", "Never", "Every {0} min", "Category by time of day:", "Morning", "Day", "Evening", "Night", "Do not change", "Hotkeys…", "Another program uses these keys:", "Check for updates", "This is the latest version:", "There is a new version. Open its page?", "GitHub cannot be reached. Try again later."
     };
 
     static readonly Dictionary<string, string[]> All = new Dictionary<string, string[]>
@@ -54,7 +57,8 @@ static class Text
             "Glitch", "Hyperraum", "Verbrennen", "Vereisen", "Staub", "Anime", "Atmen", "Zufällige Animation",
             "Kompakter Modus", "Vorschau beim Daraufzeigen", "Mit Windows starten", "Nach links verschieben", "Nach rechts verschieben", "Position…", "Automatisch", "Auf der Taskleiste", "Überall: einfach ziehen", "Hintergrundfläche",
             "Sprache…", "Wie Windows", "Widget neu starten", "Widget schließen",
-            "Alle", "Ohne Kategorie", "Beliebig", "Ohne Altersbeschränkung", "12+ / Jugendfrei", "18+ / Nicht jugendfrei" } },
+            "Alle", "Ohne Kategorie", "Beliebig", "Ohne Altersbeschränkung", "12+ / Jugendfrei", "18+ / Nicht jugendfrei",
+            "Automatisch wechseln…", "Nie", "Alle {0} Min.", "Kategorie nach Tageszeit:", "Morgen", "Tag", "Abend", "Nacht", "Nicht ändern", "Tastenkürzel…", "Ein anderes Programm verwendet diese Tasten:", "Nach Updates suchen", "Das ist die neueste Version:", "Es gibt eine neue Version. Seite öffnen?", "GitHub ist nicht erreichbar. Versuche es später erneut." } },
         { "es", new[] {
             "Wallpaper Engine no está instalado", "No se puede leer este archivo. Corrígelo o elimínalo:", "No se puede guardar este archivo:",
             "Elegir fondo", "Fondo siguiente", "Fondo anterior", "Pausar", "Reanudar", "Fondo aleatorio", "Categoría",
@@ -64,7 +68,8 @@ static class Text
             "Glitch", "Hiperespacio", "Fuego", "Hielo", "Polvo", "Anime", "Respiración", "Animación aleatoria",
             "Modo compacto", "Vista previa al pasar el cursor", "Iniciar con Windows", "Mover a la izquierda", "Mover a la derecha", "Posición…", "Automática", "En la barra de tareas", "Donde quieras: arrástralo", "Fondo del widget",
             "Idioma…", "Igual que Windows", "Reiniciar widget", "Cerrar widget",
-            "Todos", "Sin categoría", "Cualquiera", "G - Todas las edades", "PG13 - Guía parental", "R - Para adultos" } },
+            "Todos", "Sin categoría", "Cualquiera", "G - Todas las edades", "PG13 - Guía parental", "R - Para adultos",
+            "Cambiar automáticamente…", "Nunca", "Cada {0} min", "Categoría según la hora:", "Mañana", "Tarde", "Noche", "Madrugada", "No cambiar", "Atajos de teclado…", "Otro programa usa estas teclas:", "Buscar actualizaciones", "Esta es la última versión:", "Hay una versión nueva. ¿Abrir su página?", "No se puede acceder a GitHub. Inténtalo más tarde." } },
         { "fr", new[] {
             "Wallpaper Engine n'est pas installé", "Impossible de lire ce fichier. Corrige-le ou supprime-le :", "Impossible d'enregistrer ce fichier :",
             "Choisir un fond d'écran", "Fond d'écran suivant", "Fond d'écran précédent", "Pause", "Reprendre", "Fond d'écran aléatoire", "Catégorie",
@@ -74,7 +79,8 @@ static class Text
             "Glitch", "Hyperespace", "Combustion", "Givre", "Poussière", "Anime", "Respiration", "Animation aléatoire",
             "Mode compact", "Aperçu au survol", "Lancer au démarrage de Windows", "Déplacer vers la gauche", "Déplacer vers la droite", "Position…", "Automatique", "Sur la barre des tâches", "N'importe où : fais-le glisser", "Arrière-plan du widget",
             "Langue…", "Comme Windows", "Redémarrer le widget", "Fermer le widget",
-            "Tous", "Sans catégorie", "Peu importe", "Pour tout public", "13 ans minimum", "Adulte" } },
+            "Tous", "Sans catégorie", "Peu importe", "Pour tout public", "13 ans minimum", "Adulte",
+            "Changer automatiquement…", "Jamais", "Toutes les {0} min", "Catégorie selon l'heure :", "Matin", "Journée", "Soir", "Nuit", "Ne pas changer", "Raccourcis clavier…", "Un autre programme utilise ces touches :", "Rechercher des mises à jour", "C'est la dernière version :", "Une nouvelle version est disponible. Ouvrir sa page ?", "GitHub est inaccessible. Réessaie plus tard." } },
         { "it", new[] {
             "Wallpaper Engine non è installato", "Impossibile leggere questo file. Correggilo o eliminalo:", "Impossibile salvare questo file:",
             "Scegli uno sfondo", "Sfondo successivo", "Sfondo precedente", "Pausa", "Riprendi", "Sfondo casuale", "Categoria",
@@ -84,7 +90,8 @@ static class Text
             "Glitch", "Iperspazio", "Fuoco", "Ghiaccio", "Polvere", "Anime", "Respiro", "Animazione casuale",
             "Modalità compatta", "Anteprima al passaggio del mouse", "Avvia con Windows", "Sposta a sinistra", "Sposta a destra", "Posizione…", "Automatica", "Sulla barra delle applicazioni", "Ovunque: trascinalo", "Sfondo del widget",
             "Lingua…", "Come Windows", "Riavvia widget", "Chiudi widget",
-            "Tutti", "Senza categoria", "Qualsiasi", "G: tutte le età", "PG13: dai 13 anni", "R: età adulta" } },
+            "Tutti", "Senza categoria", "Qualsiasi", "G: tutte le età", "PG13: dai 13 anni", "R: età adulta",
+            "Cambia automaticamente…", "Mai", "Ogni {0} min", "Categoria in base all'ora:", "Mattina", "Giorno", "Sera", "Notte", "Non cambiare", "Tasti di scelta rapida…", "Un altro programma usa questi tasti:", "Cerca aggiornamenti", "Questa è l'ultima versione:", "È disponibile una nuova versione. Aprire la pagina?", "GitHub non è raggiungibile. Riprova più tardi." } },
         { "pl", new[] {
             "Wallpaper Engine nie jest zainstalowany", "Nie można odczytać tego pliku. Napraw go lub usuń:", "Nie można zapisać tego pliku:",
             "Wybierz tapetę", "Następna tapeta", "Poprzednia tapeta", "Wstrzymaj", "Wznów", "Losowa tapeta", "Kategoria",
@@ -94,7 +101,8 @@ static class Text
             "Glitch", "Hiperprzestrzeń", "Spalanie", "Zamarzanie", "Pył", "Anime", "Oddech", "Losowa animacja",
             "Tryb kompaktowy", "Podgląd po najechaniu", "Uruchamiaj z systemem Windows", "Przesuń w lewo", "Przesuń w prawo", "Położenie…", "Automatyczne", "Na pasku zadań", "Dowolne: przeciągnij", "Tło widżetu",
             "Język…", "Jak w systemie Windows", "Uruchom widżet ponownie", "Zamknij widżet",
-            "Wszystkie", "Bez kategorii", "Dowolne", "G – dla każdego", "PG13 – nadzór rodziców", "R – dla dorosłych" } },
+            "Wszystkie", "Bez kategorii", "Dowolne", "G – dla każdego", "PG13 – nadzór rodziców", "R – dla dorosłych",
+            "Zmieniaj automatycznie…", "Nigdy", "Co {0} min", "Kategoria według pory dnia:", "Rano", "Dzień", "Wieczór", "Noc", "Nie zmieniaj", "Skróty klawiszowe…", "Inny program używa tych klawiszy:", "Sprawdź aktualizacje", "To jest najnowsza wersja:", "Jest nowa wersja. Otworzyć jej stronę?", "Nie można połączyć się z GitHubem. Spróbuj później." } },
         { "pt", new[] {
             "O Wallpaper Engine não está instalado", "Não é possível ler este arquivo. Corrija ou exclua:", "Não é possível salvar este arquivo:",
             "Escolher papel de parede", "Próximo papel de parede", "Papel de parede anterior", "Pausar", "Retomar", "Papel de parede aleatório", "Categoria",
@@ -104,7 +112,8 @@ static class Text
             "Glitch", "Hiperespaço", "Fogo", "Gelo", "Poeira", "Anime", "Respiração", "Animação aleatória",
             "Modo compacto", "Prévia ao passar o mouse", "Iniciar com o Windows", "Mover para a esquerda", "Mover para a direita", "Posição…", "Automática", "Na barra de tarefas", "Em qualquer lugar: arraste", "Fundo do widget",
             "Idioma…", "Igual ao Windows", "Reiniciar widget", "Fechar widget",
-            "Todos", "Sem categoria", "Qualquer um", "Classificação livre", "Recomendado para 13+", "Recomendado para 17+" } },
+            "Todos", "Sem categoria", "Qualquer um", "Classificação livre", "Recomendado para 13+", "Recomendado para 17+",
+            "Trocar automaticamente…", "Nunca", "A cada {0} min", "Categoria por horário:", "Manhã", "Tarde", "Noite", "Madrugada", "Não mudar", "Atalhos de teclado…", "Outro programa usa estas teclas:", "Procurar atualizações", "Esta é a versão mais recente:", "Há uma nova versão. Abrir a página dela?", "Não foi possível acessar o GitHub. Tente mais tarde." } },
         { "tr", new[] {
             "Wallpaper Engine yüklü değil", "Bu dosya okunamıyor. Düzelt veya sil:", "Bu dosya kaydedilemiyor:",
             "Duvar kağıdı seç", "Sonraki duvar kağıdı", "Önceki duvar kağıdı", "Duraklat", "Devam et", "Rastgele duvar kağıdı", "Kategori",
@@ -114,7 +123,8 @@ static class Text
             "Glitch", "Hiperuzay", "Yanma", "Donma", "Toz", "Anime", "Nefes", "Rastgele animasyon",
             "Kompakt mod", "Üzerine gelince önizleme", "Windows ile başlat", "Sola taşı", "Sağa taşı", "Konum…", "Otomatik", "Görev çubuğunda", "Herhangi bir yer: sürükle", "Widget arka planı",
             "Dil…", "Windows ile aynı", "Widget'ı yeniden başlat", "Widget'ı kapat",
-            "Tümü", "Kategorisiz", "Herhangi biri", "G - Tüm yaşlar", "PG13 - Ebeveynle", "R - Yetişkin" } },
+            "Tümü", "Kategorisiz", "Herhangi biri", "G - Tüm yaşlar", "PG13 - Ebeveynle", "R - Yetişkin",
+            "Otomatik değiştir…", "Asla", "Her {0} dk", "Günün saatine göre kategori:", "Sabah", "Gündüz", "Akşam", "Gece", "Değiştirme", "Kısayol tuşları…", "Bu tuşları başka bir program kullanıyor:", "Güncellemeleri denetle", "En son sürüm bu:", "Yeni bir sürüm var. Sayfası açılsın mı?", "GitHub'a ulaşılamıyor. Daha sonra tekrar dene." } },
         { "cs", new[] {
             "Wallpaper Engine není nainstalován", "Tento soubor nelze přečíst. Oprav ho nebo odstraň:", "Tento soubor nelze uložit:",
             "Vybrat pozadí", "Další pozadí", "Předchozí pozadí", "Pozastavit", "Pokračovat", "Náhodné pozadí", "Kategorie",
@@ -124,7 +134,8 @@ static class Text
             "Glitch", "Hyperprostor", "Spálení", "Zamrznutí", "Prach", "Anime", "Dýchání", "Náhodná animace",
             "Kompaktní režim", "Náhled při najetí myší", "Spouštět s Windows", "Posunout doleva", "Posunout doprava", "Umístění…", "Automaticky", "Na hlavním panelu", "Kdekoli: přetáhni ho", "Podklad widgetu",
             "Jazyk…", "Podle Windows", "Restartovat widget", "Zavřít widget",
-            "Všechna", "Bez kategorie", "Libovolná", "G - Vhodné pro všechny", "PG13 - Od 13 let", "R - Pro dospělé" } },
+            "Všechna", "Bez kategorie", "Libovolná", "G - Vhodné pro všechny", "PG13 - Od 13 let", "R - Pro dospělé",
+            "Měnit automaticky…", "Nikdy", "Každých {0} min", "Kategorie podle denní doby:", "Ráno", "Den", "Večer", "Noc", "Neměnit", "Klávesové zkratky…", "Tyto klávesy používá jiný program:", "Zkontrolovat aktualizace", "Toto je nejnovější verze:", "Je k dispozici nová verze. Otevřít její stránku?", "GitHub není dostupný. Zkus to později." } },
         { "uk", new[] {
             "Wallpaper Engine не знайдено", "Не вдалося прочитати файл. Виправ або видали його:", "Не вдалося зберегти файл:",
             "Вибрати шпалери", "Наступні шпалери", "Попередні шпалери", "Пауза", "Продовжити", "Випадкові шпалери", "Категорія",
@@ -134,7 +145,8 @@ static class Text
             "Глітч", "Гіперпростір", "Вогонь", "Мороз", "Пил", "Аніме", "Дихання", "Випадкова анімація",
             "Компактний режим", "Перегляд при наведенні", "Запускати з Windows", "Посунути ліворуч", "Посунути праворуч", "Розташування…", "Автоматично", "На панелі завдань", "Будь-де: перетягни мишкою", "Підкладка",
             "Мова…", "Як у Windows", "Перезапустити віджет", "Закрити віджет",
-            "Усі", "Без категорії", "Будь-які", "G — будь-який вік", "PG13 — нагляд батьків", "R — для дорослих" } },
+            "Усі", "Без категорії", "Будь-які", "G — будь-який вік", "PG13 — нагляд батьків", "R — для дорослих",
+            "Змінювати автоматично…", "Ніколи", "Кожні {0} хв", "Категорія за часом доби:", "Ранок", "День", "Вечір", "Ніч", "Не змінювати", "Гарячі клавіші…", "Ці клавіші використовує інша програма:", "Перевірити оновлення", "Це найновіша версія:", "Є нова версія. Відкрити її сторінку?", "Не вдалося зв'язатися з GitHub. Спробуй пізніше." } },
         { "ru", new[] {
             "Wallpaper Engine не найден", "Не удалось прочитать файл. Исправь или удали его:", "Не удалось сохранить файл:",
             "Выбрать обои", "Следующие обои", "Предыдущие обои", "Пауза", "Продолжить", "Случайные обои", "Категория",
@@ -144,7 +156,8 @@ static class Text
             "Глитч", "Гиперпространство", "Огонь", "Мороз", "Пыль", "Аниме", "Дыхание", "Случайная анимация",
             "Компактный режим", "Предпросмотр при наведении", "Запускать с Windows", "Сдвинуть влево", "Сдвинуть вправо", "Расположение…", "Автоматически", "На панели задач", "Где угодно: перетащи мышью", "Подложка",
             "Язык…", "Как в Windows", "Перезапустить виджет", "Закрыть виджет",
-            "Все", "Без категории", "Любые", "0+ (для всех возрастов)", "12+ (с ограничениями)", "18+ (для взрослых)" } },
+            "Все", "Без категории", "Любые", "0+ (для всех возрастов)", "12+ (с ограничениями)", "18+ (для взрослых)",
+            "Менять автоматически…", "Никогда", "Каждые {0} мин", "Категория по времени суток:", "Утро", "День", "Вечер", "Ночь", "Не менять", "Горячие клавиши…", "Эти клавиши использует другая программа:", "Проверить обновления", "Это самая новая версия:", "Есть новая версия. Открыть её страницу?", "Не удалось связаться с GitHub. Попробуй позже." } },
         { "zh-Hans", new[] {
             "未安装 Wallpaper Engine", "无法读取此文件，请修复或删除：", "无法保存此文件：",
             "选择壁纸", "下一张壁纸", "上一张壁纸", "暂停", "继续", "随机壁纸", "类别",
@@ -154,7 +167,8 @@ static class Text
             "故障", "超空间", "燃烧", "冰冻", "尘埃", "动漫", "呼吸", "随机动画",
             "紧凑模式", "悬停时预览", "开机时启动", "左移", "右移", "位置…", "自动", "在任务栏上", "任意位置：拖动即可", "小组件背景",
             "语言…", "与 Windows 相同", "重启小组件", "关闭小组件",
-            "全部", "无类别", "不限", "大众级（G）", "家长指导级（PG-13）", "限制级/成人级（R-18）" } },
+            "全部", "无类别", "不限", "大众级（G）", "家长指导级（PG-13）", "限制级/成人级（R-18）",
+            "自动更换…", "从不", "每 {0} 分钟", "按时段选择类别：", "早晨", "白天", "晚上", "深夜", "不更改", "快捷键…", "其他程序正在使用这些按键：", "检查更新", "已是最新版本：", "有新版本。要打开其页面吗？", "无法连接 GitHub，请稍后再试。" } },
         { "zh-Hant", new[] {
             "未安裝 Wallpaper Engine", "無法讀取此檔案，請修復或刪除：", "無法儲存此檔案：",
             "選擇桌布", "下一張桌布", "上一張桌布", "暫停", "繼續", "隨機桌布", "類別",
@@ -164,7 +178,8 @@ static class Text
             "故障", "超空間", "燃燒", "冰凍", "塵埃", "動漫", "呼吸", "隨機動畫",
             "精簡模式", "滑鼠停留時預覽", "開機時啟動", "向左移", "向右移", "位置…", "自動", "在工作列上", "任意位置：拖曳即可", "小工具背景",
             "語言…", "與 Windows 相同", "重新啟動小工具", "關閉小工具",
-            "全部", "無類別", "不限", "G - 適合所有年齡層", "PG13 - 家長指導級", "R - 成人分級" } },
+            "全部", "無類別", "不限", "G - 適合所有年齡層", "PG13 - 家長指導級", "R - 成人分級",
+            "自動更換…", "永不", "每 {0} 分鐘", "依時段選擇類別：", "早晨", "白天", "晚上", "深夜", "不變更", "快速鍵…", "其他程式正在使用這些按鍵：", "檢查更新", "已是最新版本：", "有新版本。要開啟其頁面嗎？", "無法連線至 GitHub，請稍後再試。" } },
         { "ja", new[] {
             "Wallpaper Engine がインストールされていません", "このファイルを読み取れません。修正するか削除してください：", "このファイルを保存できません：",
             "壁紙を選択", "次の壁紙", "前の壁紙", "一時停止", "再開", "ランダムな壁紙", "カテゴリ",
@@ -174,7 +189,8 @@ static class Text
             "グリッチ", "ハイパースペース", "燃焼", "凍結", "ダスト", "アニメ", "呼吸", "ランダムなアニメーション",
             "コンパクトモード", "ホバー時にプレビュー", "Windows と同時に起動", "左へ移動", "右へ移動", "位置…", "自動", "タスクバー上", "自由な位置: ドラッグで移動", "ウィジェットの背景",
             "言語…", "Windows と同じ", "ウィジェットを再起動", "ウィジェットを閉じる",
-            "すべて", "カテゴリなし", "指定なし", "G - 全年齢対象", "PG13 - 保護者の指導が必要", "R - 成人向け" } },
+            "すべて", "カテゴリなし", "指定なし", "G - 全年齢対象", "PG13 - 保護者の指導が必要", "R - 成人向け",
+            "自動で切り替え…", "しない", "{0} 分ごと", "時間帯ごとのカテゴリ:", "朝", "昼", "夜", "深夜", "変更しない", "ショートカットキー…", "このキーは別のプログラムが使用しています:", "更新を確認", "最新バージョンです:", "新しいバージョンがあります。ページを開きますか？", "GitHub に接続できません。後でもう一度お試しください。" } },
         { "ko", new[] {
             "Wallpaper Engine이 설치되어 있지 않습니다", "이 파일을 읽을 수 없습니다. 수정하거나 삭제하세요:", "이 파일을 저장할 수 없습니다:",
             "배경화면 선택", "다음 배경화면", "이전 배경화면", "일시정지", "재개", "무작위 배경화면", "카테고리",
@@ -184,7 +200,8 @@ static class Text
             "글리치", "하이퍼스페이스", "불태우기", "얼리기", "먼지", "아니메", "숨쉬기", "무작위 애니메이션",
             "컴팩트 모드", "마우스를 올리면 미리 보기", "Windows 시작 시 실행", "왼쪽으로 이동", "오른쪽으로 이동", "위치…", "자동", "작업 표시줄 위", "원하는 위치: 끌어서 이동", "위젯 배경",
             "언어…", "Windows와 동일", "위젯 다시 시작", "위젯 닫기",
-            "모두", "카테고리 없음", "상관없음", "전체 이용가 - 전 연령", "12세 이용가 - 보호자 동반", "청소년 이용불가 - 성인" } }
+            "모두", "카테고리 없음", "상관없음", "전체 이용가 - 전 연령", "12세 이용가 - 보호자 동반", "청소년 이용불가 - 성인",
+            "자동으로 바꾸기…", "안 함", "{0}분마다", "시간대별 카테고리:", "아침", "낮", "저녁", "밤", "바꾸지 않음", "단축키…", "다른 프로그램이 이 키를 사용 중입니다:", "업데이트 확인", "최신 버전입니다:", "새 버전이 있습니다. 페이지를 열까요?", "GitHub에 연결할 수 없습니다. 나중에 다시 시도하세요." } }
     };
 
     public static readonly string[] Languages = new[] { "en" }.Concat(All.Keys).ToArray();
@@ -231,13 +248,14 @@ static class Settings
     }
 }
 
-class Wallpaper { public string Id, Title, Type, Project, Preview; public DateTime Written; }
+class Wallpaper { public string Id, Title, Type, Project, Preview; public DateTime Written; public bool Own; }
 
 static class Engine
 {
     public static readonly string Dir = FindDir();
     static readonly string Exe = Path.Combine(Dir, "wallpaper64.exe");
     static readonly string Workshop = Path.GetFullPath(Path.Combine(Dir, @"..\..\workshop\content\431960"));
+    static readonly string Own = Path.Combine(Dir, @"projects\myprojects"); // made in the editor or imported by the user
     static readonly JavaScriptSerializer Json = new JavaScriptSerializer { MaxJsonLength = int.MaxValue };
 
     static string FindDir()
@@ -279,8 +297,7 @@ static class Engine
     public static List<Wallpaper> List()
     {
         var list = new List<Wallpaper>();
-        if (!Directory.Exists(Workshop)) return list;
-        foreach (var dir in Directory.GetDirectories(Workshop))
+        foreach (var dir in new[] { Workshop, Own }.Where(Directory.Exists).SelectMany(d => Directory.GetDirectories(d)))
         {
             var project = Path.Combine(dir, "project.json");
             var written = File.GetLastWriteTimeUtc(project); // year 1601 when there is no such file
@@ -297,6 +314,7 @@ static class Engine
                 {
                     Written = written,
                     Id = id,
+                    Own = Path.GetDirectoryName(dir) == Own,
                     Title = title == "" ? id : title,
                     Type = (Str(p, "type") ?? "preset").ToLowerInvariant(),
                     Project = project,
@@ -305,7 +323,8 @@ static class Engine
             }
             catch (Exception) { } // one broken wallpaper must not hide the others
         }
-        return list.OrderBy(w => w.Title, StringComparer.CurrentCultureIgnoreCase).ToList();
+        // the folder name is all the config tells, so of two with the same one the Workshop wallpaper stays
+        return list.GroupBy(w => w.Id).Select(g => g.First()).OrderBy(w => w.Title, StringComparer.CurrentCultureIgnoreCase).ToList();
     }
 
     // Workshop id of the wallpaper on the first monitor; null while the config is being rewritten.
@@ -1322,6 +1341,16 @@ class Widget : Window
         LostMouseCapture += (s, e) => { if (dragging && !IsMouseCaptured) { dragging = pressed = false; SavePlace(); } };
         PreviewMouseLeftButtonUp += (s, e) => { if (dragging) { e.Handled = true; ReleaseMouseCapture(); } };
 
+        var wheel = 0;
+        MouseWheel += (s, e) =>
+        {
+            if (MenuOpen || dragging) return;
+            wheel += e.Delta; // a touchpad sends small parts of a step
+            var steps = wheel / 120;
+            wheel %= 120;
+            if (steps != 0) Move(-steps);
+        };
+
         // Fast clicking only loads the wallpaper you stop on.
         apply.Tick += (s, e) =>
         {
@@ -1335,13 +1364,21 @@ class Widget : Window
             SetWindowLong(hwnd, GWL_EXSTYLE, GetWindowLong(hwnd, GWL_EXSTYLE) | WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW);
             var timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(500) };
             var tick = 0;
-            timer.Tick += (s2, e2) => { Sync(); if (++tick % 3 == 0) CheckReadable(); };
+            timer.Tick += (s2, e2) => { Sync(); if (++tick % 3 == 0) CheckReadable(); Auto(); };
             timer.Start();
             // The timer alone would follow the bar up to half a second late.
             // Alt+Tab and the like cover the screen for a moment: only the timer hides the widget for a full-screen window, or it would blink.
             onEvent = (k, ev, h, obj, child, thread, time) => { if (ev == 3 || h == hooked && obj == 0) Dispatcher.BeginInvoke(new Action(() => { if (IsVisible && (ev != 3 || !FullScreenApp())) Sync(); })); };
             var front = SetWinEventHook(3, 3, IntPtr.Zero, onEvent, 0, 0, 0);
             Closed += (s2, e2) => { timer.Stop(); UnhookWinEvent(front); UnhookWinEvent(barHook); shelf.Close(); };
+            HwndSource.FromHwnd(hwnd).AddHook(OnMessage);
+            for (var i = 0; i < HotNames.Length; i++) if (Settings.Get("Hotkey" + i, false)) SetHotkey(i, true);
+            SessionSwitchEventHandler session = (s2, e2) => { if (e2.Reason == SessionSwitchReason.SessionLock) locked = true; else if (e2.Reason == SessionSwitchReason.SessionUnlock) locked = false; };
+            SystemEvents.SessionSwitch += session;
+            Closed += (s2, e2) => SystemEvents.SessionSwitch -= session; // a static event would keep the widget alive
+            var call = new EventWaitHandle(false, EventResetMode.AutoReset, CallName);
+            var listen = ThreadPool.RegisterWaitForSingleObject(call, (state, late) => Dispatcher.BeginInvoke(new Action(OpenMenu)), null, -1, false);
+            Closed += (s2, e2) => { listen.Unregister(null); call.Dispose(); };
             Sync();
         };
     }
@@ -1443,6 +1480,170 @@ class Widget : Window
         wait.Start();
     }
 
+    // ---- changing on its own
+    static Func<DateTime> clock = () => DateTime.UtcNow;
+    static Func<bool> engineRuns = () => new[] { "wallpaper64", "wallpaper32" }.Any(n => Process.GetProcessesByName(n).Length > 0);
+    bool locked;
+    int waited;
+    int minutes = Settings.Get("Minutes", 0); // 0: never
+    DateTime changedAt = clock();
+    static readonly string[] Parts = { "Morning", "Day", "Evening", "Night" };
+    static readonly int[] Starts = { 6, 12, 18, 23 };
+    string partNow = Settings.Get("PartNow", ""); // the day and its part that were seen last, so a category chosen by hand stays until the next part
+
+    static int PartAt(DateTime local) { return local.Hour < Starts[0] ? 3 : Array.FindLastIndex(Starts, h => h <= local.Hour); }
+
+    void Auto()
+    {
+        // A pause is meant to last, and a game must not stutter while a wallpaper loads.
+        if (paused || locked || MenuOpen || dragging || apply.IsEnabled || Cover.Active || FullScreenApp()) return;
+        var local = clock().ToLocalTime();
+        var part = local.AddHours(-Starts[0]).ToString("yyyyMMdd", CultureInfo.InvariantCulture) + PartAt(local); // the night belongs to the day before
+        if (clock() < changedAt) changedAt = clock(); // the clock was set back
+        if (part != partNow)
+        {
+            if (PartCategory(PartAt(local)) != "" && (waited++ % 10 != 0 || !engineRuns())) return; // a command would start it again; looks every 5 s
+            waited = 0;
+            Settings.Save("PartNow", partNow = part);
+            UsePart(PartAt(local));
+        }
+        else if (minutes > 0 && (clock() - changedAt).TotalMinutes >= minutes)
+        {
+            changedAt = clock(); // also when there is nothing to change to
+            if (engineRuns()) PickRandom();
+        }
+    }
+
+    // "" means no change; a category, which may be "" for all, is saved with "=" before it
+    static string PartCategory(int part) { return Settings.Get("Category" + Parts[part], ""); }
+
+    void UsePart(int part)
+    {
+        var saved = PartCategory(part);
+        if (saved == "" || saved == "=" + category) return;
+        list = Engine.List();
+        if (!list.Any(w => Categories.Match(w.Id, saved.Substring(1), rating))) return; // deleted or empty by now
+        Settings.Save("Category", category = saved.Substring(1));
+        ApplySettings();
+        if (shownId == null || !Categories.Match(shownId, category, rating)) PickRandom();
+    }
+
+    static string CategoryLabel(string name) { return name == "" ? T("All") : name == Categories.None ? T("No category") : name; }
+
+    void OpenAuto()
+    {
+        NewMenu();
+        foreach (var n in new[] { 0, 5, 10, 30, 60 })
+        {
+            var every = n;
+            Check(n == 0 ? T("Never") : string.Format(T("Every {0} min"), n), minutes == n, true, () => { Settings.Save("Minutes", minutes = every); changedAt = clock(); });
+        }
+        Line();
+        Add(null, T("Category by time of day:"), false, () => { });
+        for (var i = 0; i < Parts.Length; i++)
+        {
+            var part = i;
+            var saved = PartCategory(i);
+            Check(T(Parts[i]) + ", " + Starts[i] + ":00 – " + Starts[(i + 1) % Parts.Length] + ":00  ·  " + (saved == "" ? T("Do not change") : CategoryLabel(saved.Substring(1))), saved != "", true, () => OpenPart(part));
+        }
+        PopUp();
+    }
+
+    void OpenPart(int part)
+    {
+        list = Engine.List();
+        NewMenu();
+        var saved = PartCategory(part);
+        Action<string, string> pick = (text, value) => Check(text, saved == value, true, () =>
+        {
+            Settings.Save("Category" + Parts[part], value);
+            if (part == PartAt(clock().ToLocalTime())) UsePart(part);
+        });
+        pick(T("Do not change"), "");
+        Line();
+        foreach (var name in new[] { "" }.Concat(Categories.Names).Concat(new[] { Categories.None }))
+            pick(CategoryLabel(name) + "  ·  " + list.Count(w => Categories.Match(w.Id, name, rating)), "=" + name);
+        PopUp();
+    }
+
+    // ---- hotkeys: off until chosen, because they work in every program
+    static readonly string[] HotNames = { "Next wallpaper", "Previous wallpaper", "Pause" }, HotKeys = { "PgDn", "PgUp", "Home" };
+    static readonly uint[] HotCodes = { 0x22, 0x21, 0x24 };
+    readonly bool[] hot = new bool[3];
+
+    bool SetHotkey(int i, bool on)
+    {
+        UnregisterHotKey(hwnd, i + 1);
+        hot[i] = on && RegisterHotKey(hwnd, i + 1, 0x4003, HotCodes[i]); // Ctrl+Alt, once while it is held down
+        return hot[i] == on;
+    }
+
+    IntPtr OnMessage(IntPtr h, int message, IntPtr id, IntPtr keys, ref bool handled)
+    {
+        if (message != 0x312) return IntPtr.Zero;
+        handled = true;
+        if (MenuOpen || dragging) return IntPtr.Zero; // the menu is about the wallpaper it was opened on
+        if ((int)id == 3) TogglePause(); else Move((int)id == 1 ? 1 : -1);
+        return IntPtr.Zero;
+    }
+
+    void OpenHotkeys()
+    {
+        NewMenu();
+        for (var i = 0; i < HotNames.Length; i++)
+        {
+            var key = i;
+            var text = "Ctrl+Alt+" + HotKeys[i];
+            Check(T(HotNames[i]) + "  ·  " + text, hot[i], true, () =>
+            {
+                var on = !hot[key];
+                if (SetHotkey(key, on)) Settings.Save("Hotkey" + key, on);
+                else MessageBox.Show(T("Another program uses these keys:") + " " + text, Title);
+            });
+        }
+        PopUp();
+    }
+
+    // ---- updates: GitHub is asked only when the user clicks
+    static string latest = "https://github.com/Sbirioni/wallpaper-engine-taskbar/releases/latest";
+
+    void CheckUpdates()
+    {
+        ThreadPool.QueueUserWorkItem(x =>
+        {
+            Version found = null;
+            try
+            {
+                System.Net.ServicePointManager.SecurityProtocol = (System.Net.SecurityProtocolType)3072; // TLS 1.2; older ones are refused
+                // The address it leads to ends with the version. A renamed repository first leads to its new name.
+                var next = new Uri(latest);
+                for (var i = 0; i < 3 && found == null && next.Scheme.StartsWith("http"); i++)
+                {
+                    var ask = (System.Net.HttpWebRequest)System.Net.WebRequest.Create(next);
+                    ask.Method = "HEAD";
+                    ask.AllowAutoRedirect = false;
+                    ask.Timeout = 10000;
+                    using (var answer = ask.GetResponse())
+                    {
+                        var to = answer.Headers["Location"];
+                        if (to == null || !Uri.TryCreate(next, to, out next)) break;
+                        Version.TryParse(next.Segments.Last().TrimStart('v'), out found);
+                    }
+                }
+            }
+            catch (System.Net.WebException) { }
+            Dispatcher.BeginInvoke(new Action(() => TellUpdate(found)));
+        });
+    }
+
+    void TellUpdate(Version found)
+    {
+        var mine = System.Reflection.Assembly.GetExecutingAssembly().GetName().Version.ToString(3);
+        if (found == null) MessageBox.Show(this, T("GitHub cannot be reached. Try again later."), Title);
+        else if (found <= new Version(mine)) MessageBox.Show(this, T("This is the latest version:") + " " + mine, Title);
+        else if (MessageBox.Show(this, T("There is a new version. Open its page?") + "\n\n" + mine + " → " + found, Title, MessageBoxButton.YesNo) == MessageBoxResult.Yes) Engine.Start(new ProcessStartInfo(latest));
+    }
+
     const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run", RunName = "wallpaper-engine-taskbar";
     static readonly string Self = System.Reflection.Assembly.GetExecutingAssembly().Location;
 
@@ -1483,7 +1684,8 @@ class Widget : Window
     void PopUp()
     {
         menu.PlacementTarget = plate;
-        menu.Placement = PlacementMode.Top;
+        // A second start of the program opens the menu also while the widget is hidden.
+        menu.Placement = IsWindowVisible(hwnd) ? PlacementMode.Top : PlacementMode.MousePoint;
         SetForegroundWindow(hwnd); // otherwise a click elsewhere does not close the menu
         menu.IsOpen = true;
     }
@@ -1495,13 +1697,14 @@ class Widget : Window
         Add("\uE8B9", T("Choose a wallpaper") + "…", true, Engine.OpenPicker);
         Add("\uE8B1", T("Random wallpaper"), true, PickRandom);
         Add("\uE71C", T("Category") + "…", true, OpenCategories);
+        Add("\uE823", T("Change automatically…"), true, OpenAuto);
         Add("\uE8EC", T("Tag this wallpaper…"), current != null, () => OpenTags(current));
         Line();
         Add(paused ? "\uE768" : "\uE769", paused ? T("Resume") : T("Pause"), true, TogglePause);
         Add("\uE72C", T("Reload wallpaper"), current != null, () => Reload(current));
         Check(T("Mute"), muted, true, () => { muted = !muted; Engine.Control(muted ? "mute" : "unmute"); });
         Line();
-        Add("\uE8A7", T("Workshop page"), current != null, () => Engine.Start(new ProcessStartInfo("steam://url/CommunityFilePage/" + current.Id)));
+        Add("\uE8A7", T("Workshop page"), current != null && !current.Own, () => Engine.Start(new ProcessStartInfo("steam://url/CommunityFilePage/" + current.Id)));
         Add("\uE838", T("Wallpaper folder"), current != null, () => Engine.Start(new ProcessStartInfo(Path.GetDirectoryName(current.Project))));
         Add("\uE713", T("Open Wallpaper Engine"), true, Engine.OpenApp);
         Line();
@@ -1510,9 +1713,9 @@ class Widget : Window
         Check(T("Preview on hover"), preview, true, () => { preview = !preview; Settings.Save("Preview", preview); ApplySettings(); });
         Check(T("Start with Windows"), AutoStart, true, () => AutoStart = !AutoStart);
         Add("\uE7C2", T("Place…"), true, OpenPlace);
-        Add("\uE76B", T("Move left"), true, () => Shift(-20)).StaysOpenOnClick = true;
-        Add("\uE76C", T("Move right"), true, () => Shift(20)).StaysOpenOnClick = true;
+        Add("\uE765", T("Hotkeys…"), true, OpenHotkeys);
         Add("\uE774", T("Language…"), true, OpenLanguages);
+        Add("\uE896", T("Check for updates"), true, CheckUpdates);
         Add("\uE777", T("Restart widget"), true, Restart);
         Add("\uE711", T("Close widget"), true, Close);
         PopUp();
@@ -1674,6 +1877,9 @@ class Widget : Window
         });
         Line();
         Check(T("Background"), HasPlate, true, () => { plateChoice = HasPlate ? "off" : "on"; SetPlace(place); });
+        Line();
+        Add("\uE76B", T("Move left"), true, () => Shift(-20)).StaysOpenOnClick = true;
+        Add("\uE76C", T("Move right"), true, () => Shift(20)).StaysOpenOnClick = true;
         PopUp();
     }
 
@@ -1767,7 +1973,7 @@ class Widget : Window
       <Setter Property='Template'>
         <Setter.Value>
           <ControlTemplate TargetType='MenuItem'>
-            <Border x:Name='row' Background='Transparent' CornerRadius='4' Height='29' Margin='4,0'>
+            <Border x:Name='row' Background='Transparent' CornerRadius='4' Height='28' Margin='4,0'>
               <Grid>
                 <Grid.ColumnDefinitions><ColumnDefinition Width='30'/><ColumnDefinition Width='Auto'/><ColumnDefinition/></Grid.ColumnDefinitions>
                 <TextBlock x:Name='icon' Text='{TemplateBinding Tag}' FontFamily='Segoe MDL2 Assets' FontSize='12' Foreground='#9A9A9A' HorizontalAlignment='Center' VerticalAlignment='Center'/>
@@ -1863,7 +2069,7 @@ class Widget : Window
         if (!Categories.Ratings.Contains(rating)) rating = "";
         filter.Tag = Filtered ? new SolidColorBrush(Color.FromRgb(0x0A, 0x84, 0xFF)) : null;
         filter.Foreground = (Brush)filter.Tag ?? Dim;
-        filter.ToolTip = T("Category") + ": " + (category == "" ? T("All") : category == Categories.None ? T("No category") : category) + (rating == "" ? "" : ", " + Categories.Label(rating));
+        filter.ToolTip = T("Category") + ": " + CategoryLabel(category) + (rating == "" ? "" : ", " + Categories.Label(rating));
         open.ToolTip = preview ? null : T("Choose a wallpaper"); // the tooltip would cover the preview
         if (hwnd != IntPtr.Zero) Sync();
     }
@@ -1904,6 +2110,7 @@ class Widget : Window
     void ShowPaused(bool now)
     {
         paused = now;
+        changedAt = clock();
         ((TextBlock)pause.Content).Text = paused ? "\uE768" : "\uE769";
         pause.ToolTip = paused ? T("Resume") : T("Pause");
         AutomationProperties.SetName(pause, (string)pause.ToolTip);
@@ -1924,6 +2131,7 @@ class Widget : Window
         if (id != null && id != seenId)
         {
             seenId = loaded = id;
+            changedAt = clock();
             var i = list.FindIndex(w => w.Id == id);
             if (i < 0) { list = Engine.List(); i = list.FindIndex(w => w.Id == id); }
             if (i >= 0) Show(i);
@@ -2231,11 +2439,23 @@ class Widget : Window
         if (args.Contains("--check")) try { return Check(); } catch (Exception) { return 6; }
         using (var one = new Mutex(false, @"Local\wallpaper-engine-taskbar"))
         {
-            try { if (!one.WaitOne(args.Contains("--restart") ? 5000 : 0)) return 0; }
+            try { if (!one.WaitOne(args.Contains("--restart") ? 5000 : 0)) return Call(); }
             catch (AbandonedMutexException) { } // the previous widget was killed; the lock is ours
             try { new Application { ShutdownMode = ShutdownMode.OnMainWindowClose }.Run(new Widget()); return 0; }
             catch (Exception e) { MessageBox.Show(e.GetBaseException().Message, "Wallpaper Engine Taskbar"); return 1; }
         }
+    }
+
+    const string CallName = @"Local\wallpaper-engine-taskbar-menu";
+
+    // Started a second time: the widget that is running shows its menu, in case it cannot be found on the screen.
+    static int Call()
+    {
+        EventWaitHandle call;
+        if (!EventWaitHandle.TryOpenExisting(CallName, out call)) return 0;
+        AllowSetForegroundWindow(-1); // or a click elsewhere would not close the menu
+        using (call) call.Set();
+        return 0;
     }
 
     static int Check()
@@ -2271,6 +2491,9 @@ class Widget : Window
     [DllImport("user32.dll")] static extern bool SetForegroundWindow(IntPtr h);
     [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int GetClassName(IntPtr h, StringBuilder s, int n);
     [DllImport("user32.dll")] static extern int GetSystemMetrics(int i);
+    [DllImport("user32.dll")] static extern bool AllowSetForegroundWindow(int process);
+    [DllImport("user32.dll")] static extern bool RegisterHotKey(IntPtr h, int id, uint with, uint key);
+    [DllImport("user32.dll")] static extern bool UnregisterHotKey(IntPtr h, int id);
     delegate void WinEvent(IntPtr hook, uint ev, IntPtr h, int obj, int child, uint thread, uint time);
     WinEvent onEvent; // kept here, or it is collected while Windows still calls it
     IntPtr barHook, hooked;
