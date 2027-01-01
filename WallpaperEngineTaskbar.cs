@@ -40,7 +40,7 @@ static class Text
         "Glitch", "Hyperspace", "Burn", "Freeze", "Dust", "Anime", "Breathe", "Random animation",
         "Compact mode", "Preview on hover", "Start with Windows", "Move left", "Move right",
         "Language…", "Same as Windows", "Restart widget", "Close widget",
-        "All", "No category", "Any", "Ordinary", "Suggestive", "Explicit"
+        "All", "No category", "Any", "G - All ages", "PG13 - Parental guidance", "R - Mature"
     };
 
     static readonly Dictionary<string, string[]> All = new Dictionary<string, string[]>
@@ -54,7 +54,7 @@ static class Text
             "Glitch", "Hyperraum", "Verbrennen", "Vereisen", "Staub", "Anime", "Atmen", "Zufällige Animation",
             "Kompakter Modus", "Vorschau beim Daraufzeigen", "Mit Windows starten", "Nach links verschieben", "Nach rechts verschieben",
             "Sprache…", "Wie Windows", "Widget neu starten", "Widget schließen",
-            "Alle", "Ohne Kategorie", "Beliebig", "Normal", "Freizügig", "Explizit" } },
+            "Alle", "Ohne Kategorie", "Beliebig", "Ohne Altersbeschränkung", "12+ / Jugendfrei", "18+ / Nicht jugendfrei" } },
         { "es", new[] {
             "Wallpaper Engine no está instalado", "No se puede leer este archivo. Corrígelo o elimínalo:", "No se puede guardar este archivo:",
             "Elegir fondo", "Fondo siguiente", "Fondo anterior", "Pausar", "Reanudar", "Fondo aleatorio", "Categoría",
@@ -64,7 +64,7 @@ static class Text
             "Glitch", "Hiperespacio", "Fuego", "Hielo", "Polvo", "Anime", "Respiración", "Animación aleatoria",
             "Modo compacto", "Vista previa al pasar el cursor", "Iniciar con Windows", "Mover a la izquierda", "Mover a la derecha",
             "Idioma…", "Igual que Windows", "Reiniciar widget", "Cerrar widget",
-            "Todos", "Sin categoría", "Cualquiera", "Normales", "Sugerentes", "Explícitos" } },
+            "Todos", "Sin categoría", "Cualquiera", "G - Todas las edades", "PG13 - Guía parental", "R - Para adultos" } },
         { "fr", new[] {
             "Wallpaper Engine n'est pas installé", "Impossible de lire ce fichier. Corrige-le ou supprime-le :", "Impossible d'enregistrer ce fichier :",
             "Choisir un fond d'écran", "Fond d'écran suivant", "Fond d'écran précédent", "Pause", "Reprendre", "Fond d'écran aléatoire", "Catégorie",
@@ -74,7 +74,7 @@ static class Text
             "Glitch", "Hyperespace", "Combustion", "Givre", "Poussière", "Anime", "Respiration", "Animation aléatoire",
             "Mode compact", "Aperçu au survol", "Lancer au démarrage de Windows", "Déplacer vers la gauche", "Déplacer vers la droite",
             "Langue…", "Comme Windows", "Redémarrer le widget", "Fermer le widget",
-            "Tous", "Sans catégorie", "Peu importe", "Tout public", "Suggestifs", "Explicites" } },
+            "Tous", "Sans catégorie", "Peu importe", "Pour tout public", "13 ans minimum", "Adulte" } },
         { "it", new[] {
             "Wallpaper Engine non è installato", "Impossibile leggere questo file. Correggilo o eliminalo:", "Impossibile salvare questo file:",
             "Scegli uno sfondo", "Sfondo successivo", "Sfondo precedente", "Pausa", "Riprendi", "Sfondo casuale", "Categoria",
@@ -84,7 +84,7 @@ static class Text
             "Glitch", "Iperspazio", "Fuoco", "Ghiaccio", "Polvere", "Anime", "Respiro", "Animazione casuale",
             "Modalità compatta", "Anteprima al passaggio del mouse", "Avvia con Windows", "Sposta a sinistra", "Sposta a destra",
             "Lingua…", "Come Windows", "Riavvia widget", "Chiudi widget",
-            "Tutti", "Senza categoria", "Qualsiasi", "Normali", "Provocanti", "Espliciti" } },
+            "Tutti", "Senza categoria", "Qualsiasi", "G: tutte le età", "PG13: dai 13 anni", "R: età adulta" } },
         { "pl", new[] {
             "Wallpaper Engine nie jest zainstalowany", "Nie można odczytać tego pliku. Napraw go lub usuń:", "Nie można zapisać tego pliku:",
             "Wybierz tapetę", "Następna tapeta", "Poprzednia tapeta", "Wstrzymaj", "Wznów", "Losowa tapeta", "Kategoria",
@@ -94,7 +94,7 @@ static class Text
             "Glitch", "Hiperprzestrzeń", "Spalanie", "Zamarzanie", "Pył", "Anime", "Oddech", "Losowa animacja",
             "Tryb kompaktowy", "Podgląd po najechaniu", "Uruchamiaj z systemem Windows", "Przesuń w lewo", "Przesuń w prawo",
             "Język…", "Jak w systemie Windows", "Uruchom widżet ponownie", "Zamknij widżet",
-            "Wszystkie", "Bez kategorii", "Dowolne", "Zwykłe", "Zmysłowe", "Dla dorosłych" } },
+            "Wszystkie", "Bez kategorii", "Dowolne", "G – dla każdego", "PG13 – nadzór rodziców", "R – dla dorosłych" } },
         { "pt", new[] {
             "O Wallpaper Engine não está instalado", "Não é possível ler este arquivo. Corrija ou exclua:", "Não é possível salvar este arquivo:",
             "Escolher papel de parede", "Próximo papel de parede", "Papel de parede anterior", "Pausar", "Retomar", "Papel de parede aleatório", "Categoria",
@@ -104,7 +104,7 @@ static class Text
             "Glitch", "Hiperespaço", "Fogo", "Gelo", "Poeira", "Anime", "Respiração", "Animação aleatória",
             "Modo compacto", "Prévia ao passar o mouse", "Iniciar com o Windows", "Mover para a esquerda", "Mover para a direita",
             "Idioma…", "Igual ao Windows", "Reiniciar widget", "Fechar widget",
-            "Todos", "Sem categoria", "Qualquer um", "Comuns", "Sugestivos", "Explícitos" } },
+            "Todos", "Sem categoria", "Qualquer um", "Classificação livre", "Recomendado para 13+", "Recomendado para 17+" } },
         { "tr", new[] {
             "Wallpaper Engine yüklü değil", "Bu dosya okunamıyor. Düzelt veya sil:", "Bu dosya kaydedilemiyor:",
             "Duvar kağıdı seç", "Sonraki duvar kağıdı", "Önceki duvar kağıdı", "Duraklat", "Devam et", "Rastgele duvar kağıdı", "Kategori",
@@ -114,7 +114,7 @@ static class Text
             "Glitch", "Hiperuzay", "Yanma", "Donma", "Toz", "Anime", "Nefes", "Rastgele animasyon",
             "Kompakt mod", "Üzerine gelince önizleme", "Windows ile başlat", "Sola taşı", "Sağa taşı",
             "Dil…", "Windows ile aynı", "Widget'ı yeniden başlat", "Widget'ı kapat",
-            "Tümü", "Kategorisiz", "Herhangi biri", "Normal", "Cinsel imalı", "Müstehcen" } },
+            "Tümü", "Kategorisiz", "Herhangi biri", "G - Tüm yaşlar", "PG13 - Ebeveynle", "R - Yetişkin" } },
         { "cs", new[] {
             "Wallpaper Engine není nainstalován", "Tento soubor nelze přečíst. Oprav ho nebo odstraň:", "Tento soubor nelze uložit:",
             "Vybrat pozadí", "Další pozadí", "Předchozí pozadí", "Pozastavit", "Pokračovat", "Náhodné pozadí", "Kategorie",
@@ -124,17 +124,7 @@ static class Text
             "Glitch", "Hyperprostor", "Spálení", "Zamrznutí", "Prach", "Anime", "Dýchání", "Náhodná animace",
             "Kompaktní režim", "Náhled při najetí myší", "Spouštět s Windows", "Posunout doleva", "Posunout doprava",
             "Jazyk…", "Podle Windows", "Restartovat widget", "Zavřít widget",
-            "Všechna", "Bez kategorie", "Libovolná", "Běžná", "Smyslná", "Explicitní" } },
-        { "ru", new[] {
-            "Wallpaper Engine не найден", "Не удалось прочитать файл. Исправь или удали его:", "Не удалось сохранить файл:",
-            "Выбрать обои", "Следующие обои", "Предыдущие обои", "Пауза", "Продолжить", "Случайные обои", "Категория",
-            "Разметить эти обои…", "Новая категория…", "Название категории", "Перезагрузить обои", "Без звука", "Страница в Мастерской", "Папка обоев",
-            "Открыть Wallpaper Engine", "Анимация…", "Без анимации", "Как в моде",
-            "Растворение", "Круг", "Сдвиг", "Приближение", "Чернила", "Разрез", "Вращение",
-            "Глитч", "Гиперпространство", "Огонь", "Мороз", "Пыль", "Аниме", "Дыхание", "Случайная анимация",
-            "Компактный режим", "Предпросмотр при наведении", "Запускать с Windows", "Сдвинуть влево", "Сдвинуть вправо",
-            "Язык…", "Как в Windows", "Перезапустить виджет", "Закрыть виджет",
-            "Все", "Без категории", "Любые", "Обычные", "Сексуальные", "Откровенные" } },
+            "Všechna", "Bez kategorie", "Libovolná", "G - Vhodné pro všechny", "PG13 - Od 13 let", "R - Pro dospělé" } },
         { "uk", new[] {
             "Wallpaper Engine не знайдено", "Не вдалося прочитати файл. Виправ або видали його:", "Не вдалося зберегти файл:",
             "Вибрати шпалери", "Наступні шпалери", "Попередні шпалери", "Пауза", "Продовжити", "Випадкові шпалери", "Категорія",
@@ -144,7 +134,17 @@ static class Text
             "Глітч", "Гіперпростір", "Вогонь", "Мороз", "Пил", "Аніме", "Дихання", "Випадкова анімація",
             "Компактний режим", "Перегляд при наведенні", "Запускати з Windows", "Посунути ліворуч", "Посунути праворуч",
             "Мова…", "Як у Windows", "Перезапустити віджет", "Закрити віджет",
-            "Усі", "Без категорії", "Будь-які", "Звичайні", "Сексуальні", "Відверті" } },
+            "Усі", "Без категорії", "Будь-які", "G — будь-який вік", "PG13 — нагляд батьків", "R — для дорослих" } },
+        { "ru", new[] {
+            "Wallpaper Engine не найден", "Не удалось прочитать файл. Исправь или удали его:", "Не удалось сохранить файл:",
+            "Выбрать обои", "Следующие обои", "Предыдущие обои", "Пауза", "Продолжить", "Случайные обои", "Категория",
+            "Разметить эти обои…", "Новая категория…", "Название категории", "Перезагрузить обои", "Без звука", "Страница в Мастерской", "Папка обоев",
+            "Открыть Wallpaper Engine", "Анимация…", "Без анимации", "Как в моде",
+            "Растворение", "Круг", "Сдвиг", "Приближение", "Чернила", "Разрез", "Вращение",
+            "Глитч", "Гиперпространство", "Огонь", "Мороз", "Пыль", "Аниме", "Дыхание", "Случайная анимация",
+            "Компактный режим", "Предпросмотр при наведении", "Запускать с Windows", "Сдвинуть влево", "Сдвинуть вправо",
+            "Язык…", "Как в Windows", "Перезапустить виджет", "Закрыть виджет",
+            "Все", "Без категории", "Любые", "0+ (для всех возрастов)", "12+ (с ограничениями)", "18+ (для взрослых)" } },
         { "zh-Hans", new[] {
             "未安装 Wallpaper Engine", "无法读取此文件，请修复或删除：", "无法保存此文件：",
             "选择壁纸", "下一张壁纸", "上一张壁纸", "暂停", "继续", "随机壁纸", "类别",
@@ -154,7 +154,7 @@ static class Text
             "故障", "超空间", "燃烧", "冰冻", "尘埃", "动漫", "呼吸", "随机动画",
             "紧凑模式", "悬停时预览", "开机时启动", "左移", "右移",
             "语言…", "与 Windows 相同", "重启小组件", "关闭小组件",
-            "全部", "无类别", "不限", "普通", "性暗示", "露骨" } },
+            "全部", "无类别", "不限", "大众级（G）", "家长指导级（PG-13）", "限制级/成人级（R-18）" } },
         { "zh-Hant", new[] {
             "未安裝 Wallpaper Engine", "無法讀取此檔案，請修復或刪除：", "無法儲存此檔案：",
             "選擇桌布", "下一張桌布", "上一張桌布", "暫停", "繼續", "隨機桌布", "類別",
@@ -164,7 +164,7 @@ static class Text
             "故障", "超空間", "燃燒", "冰凍", "塵埃", "動漫", "呼吸", "隨機動畫",
             "精簡模式", "滑鼠停留時預覽", "開機時啟動", "向左移", "向右移",
             "語言…", "與 Windows 相同", "重新啟動小工具", "關閉小工具",
-            "全部", "無類別", "不限", "一般", "性暗示", "露骨" } },
+            "全部", "無類別", "不限", "G - 適合所有年齡層", "PG13 - 家長指導級", "R - 成人分級" } },
         { "ja", new[] {
             "Wallpaper Engine がインストールされていません", "このファイルを読み取れません。修正するか削除してください：", "このファイルを保存できません：",
             "壁紙を選択", "次の壁紙", "前の壁紙", "一時停止", "再開", "ランダムな壁紙", "カテゴリ",
@@ -174,7 +174,7 @@ static class Text
             "グリッチ", "ハイパースペース", "燃焼", "凍結", "ダスト", "アニメ", "呼吸", "ランダムなアニメーション",
             "コンパクトモード", "ホバー時にプレビュー", "Windows と同時に起動", "左へ移動", "右へ移動",
             "言語…", "Windows と同じ", "ウィジェットを再起動", "ウィジェットを閉じる",
-            "すべて", "カテゴリなし", "指定なし", "一般", "性的示唆", "露骨な性的表現" } },
+            "すべて", "カテゴリなし", "指定なし", "G - 全年齢対象", "PG13 - 保護者の指導が必要", "R - 成人向け" } },
         { "ko", new[] {
             "Wallpaper Engine이 설치되어 있지 않습니다", "이 파일을 읽을 수 없습니다. 수정하거나 삭제하세요:", "이 파일을 저장할 수 없습니다:",
             "배경화면 선택", "다음 배경화면", "이전 배경화면", "일시정지", "재개", "무작위 배경화면", "카테고리",
@@ -184,7 +184,7 @@ static class Text
             "글리치", "하이퍼스페이스", "불태우기", "얼리기", "먼지", "아니메", "숨쉬기", "무작위 애니메이션",
             "컴팩트 모드", "마우스를 올리면 미리 보기", "Windows 시작 시 실행", "왼쪽으로 이동", "오른쪽으로 이동",
             "언어…", "Windows와 동일", "위젯 다시 시작", "위젯 닫기",
-            "모두", "카테고리 없음", "상관없음", "일반", "선정적", "노골적" } }
+            "모두", "카테고리 없음", "상관없음", "전체 이용가 - 전 연령", "12세 이용가 - 보호자 동반", "청소년 이용불가 - 성인" } }
     };
 
     public static readonly string[] Languages = new[] { "en" }.Concat(All.Keys).ToArray();
@@ -231,7 +231,7 @@ static class Settings
     }
 }
 
-class Wallpaper { public string Id, Title, Type, Project, Preview; }
+class Wallpaper { public string Id, Title, Type, Project, Preview; public DateTime Written; }
 
 static class Engine
 {
@@ -264,6 +264,18 @@ static class Engine
         return d.TryGetValue(key, out v) ? v as string : null;
     }
 
+    static readonly Dictionary<string, string> levels = new Dictionary<string, string>();
+
+    // The age rating from Wallpaper Engine; own wallpapers and presets may have none.
+    public static string Level(string id)
+    {
+        string rating;
+        levels.TryGetValue(id, out rating);
+        return rating == "Mature" ? "Explicit" : rating == "Questionable" ? "Suggestive" : Categories.Plain;
+    }
+
+    static readonly Dictionary<string, Wallpaper> read = new Dictionary<string, Wallpaper>();
+
     public static List<Wallpaper> List()
     {
         var list = new List<Wallpaper>();
@@ -271,15 +283,21 @@ static class Engine
         foreach (var dir in Directory.GetDirectories(Workshop))
         {
             var project = Path.Combine(dir, "project.json");
-            if (!File.Exists(project)) continue;
+            var written = File.GetLastWriteTimeUtc(project); // year 1601 when there is no such file
+            if (written.Year < 1602) continue;
+            Wallpaper known;
+            if (read.TryGetValue(project, out known) && known.Written == written) { list.Add(known); continue; } // parsing all of them takes half a second with a thousand subscriptions
             try
             {
                 var p = ReadJson(project);
                 var id = Path.GetFileName(dir);
-                list.Add(new Wallpaper
+                var title = (Str(p, "title") ?? "").Replace('\r', ' ').Replace('\n', ' ').Trim();
+                levels[id] = Str(p, "contentrating");
+                list.Add(read[project] = new Wallpaper
                 {
+                    Written = written,
                     Id = id,
-                    Title = Str(p, "title") ?? id,
+                    Title = title == "" ? id : title,
                     Type = (Str(p, "type") ?? "preset").ToLowerInvariant(),
                     Project = project,
                     Preview = dir + "\\" + (Str(p, "preview") ?? "preview.jpg") // may hold characters that Path.Combine refuses
@@ -292,11 +310,18 @@ static class Engine
 
     // Workshop id of the wallpaper on the first monitor; null while the config is being rewritten.
     // shortcut: only Monitor0 is read, extend when a second monitor appears.
+    static DateTime readAt;
+    static long readSize;
+    static string readId;
+
     public static string CurrentId()
     {
         try
         {
-            foreach (var user in ReadJson(Path.Combine(Dir, "config.json")).Values.OfType<Dictionary<string, object>>())
+            var info = new FileInfo(Path.Combine(Dir, "config.json"));
+            if (readId != null && info.LastWriteTimeUtc == readAt && info.Length == readSize) return readId; // not rewritten since the last look
+            // one entry per Windows user; stable sort, so the others stay as a fallback
+            foreach (var user in ReadJson(info.FullName).OrderBy(u => !string.Equals(u.Key, Environment.UserName, StringComparison.OrdinalIgnoreCase)).Select(u => u.Value).OfType<Dictionary<string, object>>())
             {
                 object o = user;
                 foreach (var key in new[] { "general", "wallpaperconfig", "selectedwallpapers", "Monitor0", "file" })
@@ -304,7 +329,7 @@ static class Engine
                     var d = o as Dictionary<string, object>;
                     if (d == null || !d.TryGetValue(key, out o)) { o = null; break; }
                 }
-                if (o is string) return Path.GetFileName(Path.GetDirectoryName((string)o));
+                if (o is string) { readAt = info.LastWriteTimeUtc; readSize = info.Length; return readId = Path.GetFileName(Path.GetDirectoryName((string)o)); }
             }
         }
         catch (Exception) { }
@@ -313,7 +338,7 @@ static class Engine
 
     public static void Control(string args)
     {
-        Process.Start(new ProcessStartInfo(Exe, "-control " + args) { UseShellExecute = false }).Dispose();
+        Start(new ProcessStartInfo(Exe, "-control " + args) { UseShellExecute = false });
     }
 
     static string ModName(string action) { return @"Local\FastWallpaper." + action; }
@@ -354,7 +379,14 @@ static class Engine
         if (!Mod("Picker")) OpenApp();
     }
 
-    public static void OpenApp() { Process.Start(Exe).Dispose(); }
+    public static void OpenApp() { Start(new ProcessStartInfo(Exe)); }
+
+    // Wallpaper Engine is missing during a Steam update and a folder may be gone: then the click does nothing.
+    public static void Start(ProcessStartInfo what)
+    {
+        try { using (Process.Start(what)) { } }
+        catch (System.ComponentModel.Win32Exception) { }
+    }
 
     public static int Step(int index, int delta, int count) { return ((index + delta) % count + count) % count; }
 }
@@ -363,7 +395,9 @@ static class Engine
 static class Categories
 {
     public const string None = "*", Plain = "Ordinary";
-    public static readonly string[] Ratings = { Plain, "Suggestive", "Explicit" }; // Plain is not stored: it means "in no other level"
+    public static readonly string[] Ratings = { Plain, "Suggestive", "Explicit" }; // stored only where the user disagrees with Wallpaper Engine
+    static readonly string[] Labels = { "G - All ages", "PG13 - Parental guidance", "R - Mature" }; // the names Wallpaper Engine shows
+    public static string Label(string rating) { return Text.T(Labels[Array.IndexOf(Ratings, rating)]); }
     static readonly string File = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "categories.json");
     static readonly Dictionary<string, List<string>> map = Load();
 
@@ -376,7 +410,7 @@ static class Categories
         }
         catch (Exception e) { throw new Exception(Text.T("Cannot read this file. Fix or delete it:") + "\n" + File + "\n\n" + e.Message); }
         m = m ?? new Dictionary<string, List<string>>(); // an empty file
-        foreach (var name in m.Keys.Union(Ratings.Skip(1)).ToList()) if (!m.ContainsKey(name) || m[name] == null) m[name] = new List<string>();
+        foreach (var name in m.Keys.Union(Ratings).ToList()) if (!m.ContainsKey(name) || m[name] == null) m[name] = new List<string>();
         return m;
     }
 
@@ -396,12 +430,12 @@ static class Categories
         Write();
     }
 
-    public static string RatingOf(string id) { return Ratings.Skip(1).LastOrDefault(n => Has(n, id)) ?? Plain; }
+    public static string RatingOf(string id) { return Ratings.LastOrDefault(n => Has(n, id)) ?? Engine.Level(id); }
 
     public static void Rate(string rating, string id)
     {
-        foreach (var name in Ratings.Skip(1)) map[name].Remove(id);
-        if (rating != Plain) map[rating].Add(id);
+        foreach (var name in Ratings) map[name].Remove(id);
+        if (rating != Engine.Level(id)) map[rating].Add(id);
         Write();
     }
 
@@ -439,9 +473,11 @@ class Cover : Window
     // Any other kind means a random one, except "mod": the mod cannot open a given wallpaper, so it gets a fade.
     public static void Play(string kind, Action open, Func<bool> changed)
     {
+        // A cover that still waits holds the last good picture; the desktop under it may show the background of Windows.
+        var old = current != null && current.after.Source == null ? (BitmapSource)current.before.Source : null;
         if (current != null) current.Close();
         var desktop = Desktop();
-        var old = desktop == IntPtr.Zero ? null : Shot(desktop);
+        if (desktop == IntPtr.Zero) old = null; else if (old == null) old = Shot(desktop);
         if (old == null) { open(); return; }
         if (!Kinds.Contains(kind)) kind = kind == "mod" ? "Fade" : Kinds[random.Next(Kinds.Length)];
         current = new Cover(kind, desktop, old, open, changed);
@@ -466,7 +502,8 @@ class Cover : Window
         SourceInitialized += (s, e) =>
         {
             var h = new WindowInteropHelper(this).Handle;
-            SetWindowLong(h, -20, GetWindowLong(h, -20) | 0x08000080); // no focus, not in Alt+Tab
+            SetWindowLong(h, -20, GetWindowLong(h, -20) | 0x080800A0); // no focus, not in Alt+Tab, clicks go through, can be faded
+            SetLayeredWindowAttributes(h, 0, 255, 2);
             SetProp(h, "NonRudeHWND", new IntPtr(1)); // the taskbar must not take it for a full-screen program
             SetWindowPos(h, new IntPtr(1), -32000, -32000, area.Width, area.Height, 0x10);
         };
@@ -474,13 +511,15 @@ class Cover : Window
 
         var clock = new Stopwatch();
         var last = Sample(old);
-        long changedAt = -1;
+        byte[] windows = null;
+        long changedAt = -1, seenAt = 0;
         ContentRendered += (s, e) =>
         {
             // Right above the desktop: "Show desktop" lifts it over other windows, so the bottom is not enough.
             SetWindowPos(new WindowInteropHelper(this).Handle, GetWindow(desktop, 3), area.X, area.Y, area.Width, area.Height, 0x10);
             open();
             if (Blend.Has(kind) && Blend.Shader(kind) == null) kind = "Fade";
+            windows = WindowsBackground(area.Width, area.Height);
             clock.Start();
             poll.Start();
         };
@@ -488,12 +527,11 @@ class Cover : Window
         {
             // The new wallpaper shows as a jump in the picture. If both look alike, trust the config and wait a little.
             var now = Shot(desktop);
-            if (now == null) // one colour for a moment while the new one loads
-            {
-                if (clock.ElapsedMilliseconds >= 3000) Close();
-                return;
-            }
-            var sample = Sample(now);
+            var sample = now == null ? null : Sample(now);
+            // While Wallpaper Engine changes its window, the background of Windows or a single colour shows for up to a second, with a web wallpaper for three.
+            if (now != null) seenAt = clock.ElapsedMilliseconds;
+            if (clock.ElapsedMilliseconds < 6000 && (now == null ? clock.ElapsedMilliseconds - seenAt < 3000 : windows != null && Difference(windows, sample) < 15)) return;
+            if (now == null) { Close(); return; }
             var jump = Difference(last, sample) > 10;
             last = sample;
             if (changedAt < 0 && changed()) changedAt = clock.ElapsedMilliseconds;
@@ -510,7 +548,7 @@ class Cover : Window
         var h = grid.ActualHeight;
         Func<double, double, DoubleAnimation> move = (from, to) => new DoubleAnimation(from, to, TimeSpan.FromMilliseconds(700)) { EasingFunction = new CubicEase { EasingMode = EasingMode.EaseInOut } };
         var main = move(1, 0);
-        main.Completed += (s, e) => Close();
+        main.Completed += (s, e) => Vanish();
         grid.Children.Insert(kind == "Circle" ? 1 : 0, after);
         if (kind == "Circle")
         {
@@ -525,6 +563,7 @@ class Cover : Window
         {
             var left = new TranslateTransform();
             var right = new TranslateTransform(w, 0);
+            RenderOptions.SetEdgeMode(grid, EdgeMode.Aliased); // smoothed edges would show as a dark line between the two pictures
             before.RenderTransform = left;
             after.RenderTransform = right;
             left.BeginAnimation(TranslateTransform.XProperty, move(0, -w));
@@ -535,11 +574,12 @@ class Cover : Window
         {
             var blend = new Blend(kind, after.Source, w / h);
             before.Effect = blend;
-            main.From = 0;
-            main.To = 1;
-            main.Duration = TimeSpan.FromMilliseconds(1200);
-            main.EasingFunction = null;
-            blend.BeginAnimation(Blend.ProgressProperty, main);
+            blend.BeginAnimation(Blend.ProgressProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(Blend.Length(kind))));
+            // Some effects show only the new picture well before their end: melt from there, or the wallpaper seems to hang.
+            var tail = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(Blend.Length(kind) * Blend.Done(kind)) };
+            tail.Tick += (s, e) => { tail.Stop(); Vanish(); };
+            Closed += (s, e) => tail.Stop();
+            tail.Start();
         }
         else
         {
@@ -552,6 +592,22 @@ class Cover : Window
             }
             before.BeginAnimation(OpacityProperty, main);
         }
+    }
+
+    // The picture is a still and the wallpaper under it has moved on, so they melt into each other.
+    void Vanish()
+    {
+        var hwnd = new WindowInteropHelper(this).Handle;
+        var clock = Stopwatch.StartNew();
+        var fade = new DispatcherTimer(DispatcherPriority.Render) { Interval = TimeSpan.FromMilliseconds(10) };
+        fade.Tick += (s, e) =>
+        {
+            var left = 1 - clock.ElapsedMilliseconds / 250.0;
+            if (left > 0) SetLayeredWindowAttributes(hwnd, 0, (byte)(255 * left), 2);
+            else { fade.Stop(); Close(); }
+        };
+        Closed += (s, e) => fade.Stop();
+        fade.Start();
     }
 
     // The desktop window that holds the wallpaper: some child of it belongs to another program, not to Explorer.
@@ -606,6 +662,30 @@ class Cover : Window
         }
     }
 
+    // What Windows itself shows when nothing covers it; null when it is one colour or unknown.
+    // shortcut: assumes the usual "Fill" position; with another one that background may be taken for the new wallpaper.
+    static byte[] WindowsBackground(int w, int h)
+    {
+        try
+        {
+            var path = new StringBuilder(1024);
+            if (!SystemParametersInfo(0x73, path.Capacity, path, 0) || !File.Exists(path.ToString())) return null;
+            using (var file = System.Drawing.Image.FromFile(path.ToString()))
+            using (var fit = new System.Drawing.Bitmap(w, h, System.Drawing.Imaging.PixelFormat.Format32bppRgb))
+            {
+                using (var g = System.Drawing.Graphics.FromImage(fit))
+                {
+                    var k = Math.Max((float)w / file.Width, (float)h / file.Height);
+                    g.DrawImage(file, (w - file.Width * k) / 2, (h - file.Height * k) / 2, file.Width * k, file.Height * k);
+                }
+                var bits = fit.LockBits(new System.Drawing.Rectangle(0, 0, w, h), ImageLockMode.ReadOnly, fit.PixelFormat);
+                try { return Sample(BitmapSource.Create(w, h, 96, 96, PixelFormats.Bgr32, null, bits.Scan0, bits.Stride * h, bits.Stride)); }
+                finally { fit.UnlockBits(bits); }
+            }
+        }
+        catch (Exception e) { if (e is OutOfMemoryException || e is ArgumentException || e is IOException || e is ExternalException) return null; throw; } // not a readable picture
+    }
+
     // 32 x 18 points spread over the picture
     static byte[] Sample(BitmapSource shot)
     {
@@ -634,16 +714,18 @@ class Cover : Window
     [DllImport("user32.dll")] static extern int SetWindowLong(IntPtr h, int i, int v);
     [DllImport("user32.dll")] static extern int GetSystemMetrics(int i);
     [DllImport("user32.dll")] static extern IntPtr GetWindow(IntPtr h, uint which);
+    [DllImport("user32.dll")] static extern bool SetLayeredWindowAttributes(IntPtr h, uint key, byte alpha, uint flags);
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern bool SystemParametersInfo(uint what, int size, StringBuilder value, uint flags);
 }
 
-// Animations drawn by the graphics card: each is a few lines of HLSL that turn picture A into picture B while p goes from 0 to 1.
+// Animations drawn by the graphics card: each is a function draw() in HLSL that turns picture A into picture B while p goes from 0 to 1.
 class Blend : ShaderEffect
 {
     const string Common = @"
 sampler2D a : register(s0); sampler2D b : register(s1); float p : register(c0); float wide : register(c1);
 float3 A(float2 q) { return tex2Dlod(a, float4(1 - abs(1 - abs(q)), 0, 0)).rgb; } // mirrored past the edges
 float3 B(float2 q) { return tex2Dlod(b, float4(1 - abs(1 - abs(q)), 0, 0)).rgb; }
-float hash(float2 q) { float3 h = frac(q.xyx * .1031); h += dot(h, h.yzx + 33.33); return frac((h.x + h.y) * h.z); } // no sin(): its rounding shows as stripes
+float hash(float2 q) { float3 h = frac(q.xyx * .1031 + .37); h += dot(h, h.yzx + 33.33); return frac((h.x + h.y) * h.z); } // no sin(), and not 0 for cell 0: rounding would show as stripes
 float noise(float2 q)
 {
     float2 i = floor(q), f = frac(q); f = f * f * (3 - 2 * f);
@@ -652,81 +734,340 @@ float noise(float2 q)
 float cloud(float2 q) { return noise(q) * .5 + noise(q * 2.1 + 7) * .27 + noise(q * 4.3 + 3) * .15 + noise(q * 8.7) * .08; }
 float3 draw(float2 uv, float2 c, float s);
 float4 main(float2 uv : TEXCOORD) : COLOR { return float4(saturate(draw(uv, (uv - .5) * float2(wide, 1), sin(p * 3.14159))), 1); }
-float3 draw(float2 uv, float2 c, float s) {";
+";
 
     static readonly Dictionary<string, string> Code = new Dictionary<string, string>
     {
         { "Ink", @"
-            float m = p * 1.75 - cloud(c * 3.5 + 20) * .95 - length(c) * .5;
-            float3 wet = A(uv) * (1 - .9 * smoothstep(-.14, 0, m) * s);
-            return lerp(wet, B(uv) * lerp(1, smoothstep(0, .2, m), s), smoothstep(0, .025, m));" },
+// x, y (centred coordinates), start time, size
+static const float4 DROP[5] = { float4(-.38, -.12, 0, 1), float4(.42, .18, .07, .9), float4(.02, .3, .14, .8), float4(.55, -.3, .2, 1), float4(-.6, .32, .26, .9) };
+float3 draw(float2 uv, float2 c, float s)
+{
+    // paper: wide blotches and fine fibres, so the wet edge is uneven and feathery
+    float n1 = cloud(c * 3 + 11), n2 = noise(c * 16 + 3), fib = noise(c * 70) - .5;
+    float e = 0, e2 = 0;
+    for (int i = 0; i < 5; i++)
+    {
+        float2 v = c - DROP[i].xy; float L = length(v) + 1e-4;
+        float f = noise(v / L * 11 + n2 * 1.3 + i * 13 + 20); // fingers that run outwards from the drop; n2 bends and splits them
+        float tt = max(p - DROP[i].z, 0), t = saturate(tt * 4), r = DROP[i].w * (.22 * t * (2 - t) + 1.7 * tt * tt); // a quick blot, then it creeps on
+        float k = saturate(tt * 30), q = r * (.8 + n1 * .4) - L;
+        e += k * exp(45 * (q + r * f * f * f * .45 * smoothstep(.3, .6, n1))); // soft union: the drops flow together
+        e2 += k * exp(45 * q);                  // the same without fingers, for the drying
+    }
+    float m = log(e + 1e-6) / 45 + (n2 - .5) * .04 + smoothstep(.6, .95, p), m2 = log(e2 + 1e-6) / 45 + smoothstep(.6, .95, p); // m > 0 inside the ink
+    // small splashes next to the wet edge
+    float2 g = c * 26, id = floor(g);
+    float sp = step(.82, hash(id + 40)) * smoothstep(-.09, -.05, m) * step(length(frac(g) - .3 - .4 * float2(hash(id), hash(id + 7))), .04 + .1 * hash(id + 19));
+    float wash = smoothstep(-.06, .004, m + fib * .02); wash *= wash; // thin grey ink that runs ahead in the fibres
+    float core = max(smoothstep(-.004, .008, m + fib * .012), sp);
+    float rim = smoothstep(.05, 0, m);                               // pigment gathers at the border
+    float dry = smoothstep(.03, .17, m2 - n2 * .05);                   // the picture comes out where the ink is oldest
+    float3 o = B(uv), old = A(uv), mono = dot(o, float3(.3, .59, .11)) * float3(.8, .85, 1);
+    float3 under = lerp(mono * (.45 + .5 * dry), o, smoothstep(.22, .75, m2 - n1 * .1)); // grey where still damp, colour further inside
+    float3 black = float3(.015, .017, .03) + (float3(.05, .055, .075) + old * .1 * n1) * (1 - rim); // the middle is a little thinner than the border
+    float3 r3 = lerp(old * (1 - wash * .7), lerp(black, under, dry), core);
+    return lerp(r3, o, smoothstep(.88, 1, p));
+}
+" },
         { "Slash", @"
-            float2 n = normalize(float2(.45, 1)), t = float2(n.y, -n.x);
-            float d = dot(c, n), o = 1.15 * pow(saturate((p - .3) / .7), 2.2), side = d < 0 ? -1 : 1;
-            float2 q = (c - n * o * side + t * o * .35 * side) / float2(wide, 1) + .5;
-            float3 r = abs(d) >= o ? A(q) : B(uv) * lerp(.45, 1, smoothstep(.3, .9, p));
-            float cut = step(dot(c, t), p / .22 * 2.4 - 1.2) * (1 - smoothstep(.3, .95, p)) * step(.001, p);
-            return r + float3(1, .97, .9) * cut * (exp(-abs(abs(d) - o) * 260) * 1.6 + exp(-abs(abs(d) - o) * 35) * .45);" },
+// Slash: 6 slanted strips; each lifts to the viewer, flips around its long axis (A front, B back) and settles.
+// One ray per pixel is cut with the rotated plane of the 3 nearest strips; the two nearest hits are layered.
+static const float F = 2.2, SW = .34, LIFT = .22; // eye distance, strip width, lift
+float3 draw(float2 uv, float2 c, float s)
+{
+    float2 n = normalize(float2(1, .32)), ax = float2(-n.y, n.x);
+    float d = dot(c, n), k0 = floor(d / SW), t1 = 1e3, t2 = 1e3, a1 = 0, a2 = 0, sh = 0, s1 = 0;
+    float3 c1 = 0, c2 = 0;
+    for (int i = -1; i < 2; i++)
+    {
+        float k = clamp(k0 + i, -3, 2), dk = (k + .5) * SW, q = saturate((p - (k + 3) * .088) / .56); // staggered local time
+        float e = saturate((q - .12) / .76); e = e * e * e * (e * (e * 6 - 15) + 10);
+        float L = LIFT * smoothstep(0, .4, q) * (1 - smoothstep(.6, 1, q)), m = 1 - L / F, sn, cs; sincos(3.14159265 * e, sn, cs);
+        float den = F * cs - d * sn; den = abs(den) < 1e-4 ? 1e-4 : den;
+        float t = m * (F * cs - dk * sn) / den;                        // ray (c, F) * t from the eye; the strip lifts along its own ray, so it only grows
+        float v = (d * t - dk * m) * cs + (F * (t - 1) + L) * sn, w = .0011 * t * F / abs(den);
+        float al = saturate((SW * .5 - abs(v)) / w + 1) * step(0, t) * smoothstep(0, .05, abs(den)); // one pixel wider than the strip: no seam at rest
+        float2 g = n * (dk + (den > 0 ? v : -v)) + ax * dot(c, ax) * t;
+        g = g / float2(wide, 1) + .5;
+        float3 col = den > 0 ? A(g) : B(g);
+        float edge = smoothstep(SW * .5 - .004 - w, SW * .5, abs(v)) * sn;
+        float gl = exp(-pow(v / SW - cs * .6, 2) * 30) * sn * sn;     // a sheen that runs across the strip as it turns
+        col = col * (.38 + .62 * abs(cs) + .3 * gl) + float3(1, .96, .88) * (edge * .55 + gl * .07);
+        float sd = (1 - smoothstep(-.015, .02 + L * .35, abs(d - dk - L * .2) - SW * .5 * abs(cs))) * smoothstep(0, .05, L);
+        sh = max(sh, sd); s1 = max(s1, sd * (1 - al));                 // s1: shadow that falls beside the strip, on its neighbours
+        t = al > 0 ? t : 1e3;                                          // a miss must not take a layer
+        if (t < t1) { t2 = t1; c2 = c1; a2 = a1; t1 = t; c1 = col; a1 = al; }
+        else if (t < t2) { t2 = t; c2 = col; a2 = al; }
+    }
+    float3 bg = (float3(.035, .045, .075) * (1.3 - dot(c, c)) + float3(.05, .04, .07) * s * exp(-dot(c, c) * 4)) * (1 - .8 * sh);
+    return lerp(lerp(bg, c2, a2), c1, a1) * (1 - .4 * s1 * max(a1, a2));
+}
+" },
         { "Whip", @"
-            float e = p * p * p * (p * (p * 6 - 15) + 10), turn = (e - step(.5, p)) * 3.14159, z = 1 - .35 * s;
-            float3 r = 0;
-            for (int i = 0; i < 16; i++)
-            {
-                float g = turn + (i / 15.0 - .5) * .7 * s * s, x = sin(g), y = cos(g);
-                float2 q = float2(c.x * y - c.y * x, c.x * x + c.y * y) * z / float2(wide, 1) + .5;
-                r += p < .5 ? A(q) : B(q);
-            }
-            return r / 16;" },
+// Whip: the picture, in 5 horizontal slices, pulls back and spins 540 degrees around the vertical axis (A front, B back).
+// One ray per pixel is cut with the rotated plane of each slice; 6 moments in time are averaged for motion blur.
+static const float F = 1.8, NS = 5;
+float spin(float t, float j) { float x = saturate((t - .1 - j * .008) / .72); return 9.424778 * x * x * x * (x * (x * 6 - 15) + 10); }
+// plane turned by g, pushed back by z: xy = point on it, z = ray length (1 = screen), w = facing
+float4 hit(float2 c, float g, float z)
+{
+    float sn, cs; sincos(g, sn, cs);
+    float den = c.x * sn + F * cs; den = abs(den) < 1e-4 ? 1e-4 : den;
+    float t = (F + z) * cs / den;
+    return float4(c.x * t * cs - (F * (t - 1) - z) * sn, c.y * t, t, den);
+}
+// colour (rgb) and cover (a) of slice j for that hit
+float4 slice(float4 h, float j)
+{
+    float w = .0015 * h.z, y = h.y - (j + .5) / NS + .5;
+    float2 q = float2((h.w > 0 ? h.x : -h.x) / wide + .5, h.y + .5);
+    float al = saturate((wide * .5 - abs(h.x)) / w + 1) * saturate((.5 / NS - abs(y)) / w + 1) * step(0, h.z);
+    return float4((h.w > 0 ? A(q) : B(q)) * lerp(.3, 1, saturate(abs(h.w) / F)), al);
+}
+float3 draw(float2 uv, float2 c, float s)
+{
+    float x = saturate((p - .66) / .34), back = 1 + 2.2 * pow(x - 1, 3) + 1.2 * pow(x - 1, 2); // comes forward a bit too far, then settles
+    float z = 1.0 * (smoothstep(0, .3, p) - back * step(.66, p));
+    float jb = clamp(floor((c.y * (F + z) / F + .5) * NS), 0, NS - 1), tb = 1e3, yb = 0;
+    for (int j = 0; j < NS; j++) // the nearest slice that the ray meets now
+    {
+        float4 h = hit(c, spin(p, j), z); float y = h.y - (j + .5) / NS + .5;
+        if (abs(h.x) < wide * .5 && abs(y) < .5 / NS && h.z > 0 && h.z < tb) { tb = h.z; jb = j; yb = y; }
+    }
+    float j2 = clamp(jb + (yb < 0 ? -1 : 1), 0, NS - 1), k = hash(uv * 1024) - 3; // its neighbour; k scatters the moments
+    float g1 = spin(p, jb), d1 = spin(p + .009, jb) - g1, g2 = spin(p, j2), d2 = spin(p + .009, j2) - g2;
+    float3 bg = float3(.03, .04, .07) * (1.25 - dot(c, c)) + float3(.05, .04, .08) * exp(-dot(c, c) * 5) * s, r = 0;
+    for (int i = 0; i < 6; i++)
+    {
+        float f = (i + k) / 6;
+        float4 m = slice(hit(c, g1 + d1 * f, z), jb), o = slice(hit(c, g2 + d2 * f, z), j2);
+        r += lerp(lerp(bg, o.rgb, o.a), m.rgb, m.a);
+    }
+    return r / 6;
+}
+" },
         { "Glitch", @"
-            float t = floor(p * 16), row = floor(uv.y * 22 + hash(t) * 5);
-            float2 cell = floor(uv * float2(14, 22) + hash(t + 5) * 3);
-            float x = (hash(float2(row, t)) - .5) * .3 * step(.55, hash(float2(t, row + 9))) * s, k = .018 * s;
-            float2 q = uv + float2(x, 0);
-            float3 u = float3(A(q + float2(k, 0)).r, A(q).g, A(q - float2(k, 0)).b), v = float3(B(q + float2(k, 0)).r, B(q).g, B(q - float2(k, 0)).b);
-            float3 r = lerp(u, v, step(hash(cell + t * 3.7), smoothstep(.15, .85, p) * 1.01 - .005));
-            return r * (1 - .18 * s * step(.5, frac(uv.y * 180))) + .25 * s * step(.985, hash(cell + t)) * float3(.2, 1, .9);" },
+float3 draw(float2 uv, float2 c, float s)
+{
+    float t = floor(p * 20), pt = (t + .5) / 20, m = saturate(s * 4); // time in steps; m closes the effect at both ends
+    float band = floor(noise(float2(uv.y * 7 + t * 3.7, t)) * 9), hb = hash(float2(band, t)); // bands of uneven height, new every step
+    float f = lerp(-.32, 1.32, pt * (.45 + pt * (1.65 - 1.1 * pt))) + (hb - .5) * .16; // the front, ragged per band
+    float d = uv.x - f, g = m * saturate(1 - abs(d) / .34), far = m * saturate(1 - d / .8) * step(0, d); // g: near the front, far: before it
+    float2 q = uv;
+    // displaced blocks near the front, a slight shake of some bands before it
+    float2 cell = floor(uv * float2(4, 17) + hash(float2(t, 3)) * 2); float hc = hash(cell + t * 1.3);
+    q.x += (hc - .5) * .12 * step(1 - .3 * g, hash(cell + t * 2.1 + 5)) + (hb - .5) * .03 * far * step(.6, hb);
+    // pixel sort: each row holds the colour found at an anchor line and drags it forward; bright colours run further
+    float row = floor(uv.y * 360), w = .1 + .16 * frac(hb * 13), off = frac(hb * 7);
+    float xa = (floor(q.x / w + off) - off) * w, side = step(xa, f); // side: new picture behind the front, old one before it
+    float lum = dot(lerp(A(float2(xa, uv.y)), B(float2(xa, uv.y)), side), float3(.3, .6, .1));
+    float len = m * smoothstep(1 - g, 1.6 - g, lum + .25) * (.25 + .75 * hash(float2(row, t))) * (.4 + .6 * noise(float2(row * .06, t)));
+    float k = (q.x - xa) / w, in_streak = step(k, len) * step(.1, len); // no stubs
+    q.x = lerp(q.x, xa, in_streak); side = step(q.x, f);
+    float e = (.004 + .014 * frac(hb * 23)) * g * (1 - in_streak); // RGB split
+    float2 o = float2(e, 0);
+    float3 r = lerp(float3(A(q + o).r, A(q).g, A(q - o).b), float3(B(q + o).r, B(q).g, B(q - o).b), side);
+    r *= 1 + in_streak * (.18 - .3 * k / max(len, .01)); // streak: bright at the anchor, fading to its tip
+    float line_ = step(.988, hash(float2(floor(uv.y * 270), t + 40))) * max(g, far * .5); // a few thin scan lines
+    return r + line_ * float3(.1, .22, .25);
+}
+" },
         { "Hyperspace", @"
-            float l = length(c), v = s * s, turn = atan2(c.y, c.x) * 28.648; // 180 rays
-            float z = p < .5 ? 1 - .75 * p * p * 4 : 1 + 1.2 * (1 - p) * (1 - p) * 4;
-            float3 r = 0;
-            for (int i = 0; i < 14; i++) { float2 q = .5 + (uv - .5) * z * (1 - .55 * v * i / 14.0); r += p < .5 ? A(q) : B(q); }
-            float ray = hash(float2(floor(turn), 3)), far = frac(ray * 7 + p * 2.2 - l * .35);
-            float star = step(.45, ray) * smoothstep(.55, 1, far) * smoothstep(.5, .1, abs(frac(turn) - .5)) * smoothstep(.03, .5, l);
-            return r / 14 * (1 - .55 * v) + star * v * float3(.75, .88, 1) * 1.3 + exp(-l * 5) * v * v * float3(.7, .85, 1.1) + smoothstep(.1, 0, abs(p - .5)) * .5;" },
+// one star layer: n rays round the centre, each ray carries one streak that runs outward and grows with the speed v
+float3 stars(float ang, float l, float n, float seed, float T, float v)
+{
+    float a = ang * n, id = floor(a), h = hash(float2(id, seed)), r = frac(h + T), head = r * r * 1.3;
+    float tail = head * (1 - .08 - .6 * v);
+    float along = smoothstep(tail, head, l) * smoothstep(head + .004, head, l) * smoothstep(0, .2, r);
+    float d = abs(frac(a) - .5) / n * 6.2832 * l; // distance to the ray in screen units: same thin width at every radius
+    float across = smoothstep(.0014, .0003, d) + .22 * smoothstep(.006, 0, d);
+    return along * across * step(.4, frac(h * 17)) * (.35 + .65 * frac(h * 29)) * smoothstep(.05, .22, l) * lerp(float3(.55, .75, 1), float3(.85, .6, 1), frac(h * 5));
+}
+float3 draw(float2 uv, float2 c, float s)
+{
+    float l = length(c), v = s * s, u = 1 - p, ang = atan2(c.y, c.x) / 6.2832;
+    float ka = saturate(p * 1.9), kb = saturate(u * 1.9); ka *= ka * .92; kb *= kb * .92; // blur length of the old and the new picture
+    float za = 1 - .72 * ka; // old picture flies past
+    float zb = 1 + 2.6 * u * u * u - .014 * sin(3.14159 * saturate(u * 3.5)); // new one comes from far and settles softly
+    float m = smoothstep(.4, .6, p), j = hash(uv * float2(1531, 977)); // j: a different start per pixel hides the copies
+    float3 ra = 0, rb = 0; float sum = 0;
+    for (int i = 0; i < 18; i++)
+    {
+        float t = (i + j) / 18.0, w = 1 - .75 * t;
+        ra += A(.5 + (uv - .5) * za * (1 - ka * t)) * w; rb += B(.5 + (uv - .5) * zb * (1 - kb * t)) * w; sum += w;
+    }
+    float3 r = lerp(ra, rb, m) / sum;
+    r *= 1 - v * (.3 + .35 * smoothstep(.8, .1, l)); // the picture sinks into the dark tunnel, so stars and glow can shine
+    float T = p * p * (3 - 2 * p) * 1.4;
+    float3 st = stars(ang, l, 70, 1, T, v) + stars(ang, l, 120, 2, T * 1.7 + .3, v) * .8 + stars(ang, l, 190, 3, T * 2.6 + .6, v) * .6;
+    float glow = exp(-l * 7) * v * 1.1 + v * v * v * exp(-l * 2.2) * .7;
+    float3 g = saturate(st * v * 1.8 + glow * float3(.72, .84, 1.1));
+    return r + g * (1 - r * .8); // screen-like blend: bright parts of the picture do not burn out
+}
+" },
         { "Burn", @"
-            float f = cloud(c * 4 + 3) * .75 + (1 - uv.y) * .7, m = p * 1.6 - f, on = saturate(p * 8) * saturate((1 - p) * 8);
-            float flick = .75 + .5 * noise(float2(c.x * 14, uv.y * 10 + p * 22));
-            float3 r = m > 0 ? B(uv) * (1 - .55 * on * exp(-m * 9)) : A(uv) * (1 - .93 * on * smoothstep(-.13, -.01, m));
-            return r + on * flick * (float3(1, .36, .05) * exp(-abs(m) * 30) * 1.3 + float3(1, .85, .4) * exp(-abs(m) * 130) + float3(.8, .16, .02) * exp(-abs(m) * 9) * .35);" },
+// burn time of a point: distance to the nearest of four ignition points plus ragged noise
+float field(float2 q)
+{
+    float d = min(min(length(q - float2(-.5, .3)), length(q - float2(.52, .36))), min(length(q - float2(.1, -.22)), length(q - float2(-.7, -.34))));
+    q += float2(2, 1); // keep noise cells away from id 0, where the hash rounds badly
+    return d + noise(q * 3.1) * .34 + noise(q * 9.3) * .12 + noise(q * 29) * .035;
+}
+float3 draw(float2 uv, float2 c, float s)
+{
+    float2 k = c + float2(2, 1), kr = float2(k.x * .8 + k.y * .6, k.y * .8 - k.x * .6 + 3) * 44, ei = floor(kr);
+    float t = p * (.9 + .4 * p) + .08, tt = p * 13, on = saturate(p * 10) * saturate((1 - p) * 5);
+    float m = t - field(c);
+    // flames: look down by a flickering height; fire is where the front lies between here and there
+    float h = noise(float2(k.x * 11, k.y * 5 + tt * 1.3)) * noise(float2(k.x * 31, k.y * 11 + tt * 2.2));
+    float mf = t - field(c + float2((noise(float2(k.x * 7, k.y * 7 + tt)) - .5) * .05, h * .3 + .004));
+    float fl = saturate(mf * 22) * smoothstep(.012, -.012, m);
+    // old picture: sepia, then char towards the edge
+    float3 a = A(uv), bb = B(uv);
+    a = lerp(a, dot(a, .333) * float3(.8, .5, .24), smoothstep(-.2, -.06, m)) * (1 - .96 * smoothstep(-.09, -.008, m));
+    a += .09 * smoothstep(-.45, -.15, m) * smoothstep(-.05, -.15, m) * noise(float2(k.x * 5, k.y * 4 + tt * .6)); // thin smoke
+    // new picture: sooty near the edge, embers that die out
+    float em = smoothstep(.34, 0, length(frac(kr) - .5 - (float2(hash(ei), hash(ei + 5)) - .5) * .6)) * saturate(hash(ei + 11) * 2.5 - 1) * (.35 + noise(k * 13 + tt * .7));
+    em *= em * exp(-m * (2.5 + 7 * hash(ei + 3)));
+    bb = bb * (1 - .6 * exp(-m * 8)) + float3(1, .27, .03) * em * 3 + float3(.8, .2, .02) * noise(k * 21) * exp(-m * 9) * .5 + float3(.5, .06, 0) * exp(-m * 14) * .5;
+    float3 r = m > 0 ? bb : a;
+    float flick = .75 + .5 * noise(float2(k.x * 14, k.y * 10 + tt * 1.7)), g = abs(m);
+    r += flick * (float3(1, .36, .05) * exp(-g * 34) * 1.3 + float3(1, .9, .55) * exp(-g * 150) + float3(.8, .14, .02) * exp(-g * 12) * .22);
+    r += fl * lerp(float3(.9, .12, 0), float3(1, .8, .3), saturate(mf * 9)) * 1.5;
+    // sparks: rising cells, a few lit, near the front only
+    float2 sg = float2(k.x * 26 + tt * .5 + sin(c.y * 9 + tt) * .4, k.y * 26 + tt * 2.6), id = floor(sg);
+    float sd = length(frac(sg) - .5 - (float2(hash(id), hash(id + 19)) - .5) * .7);
+    r += float3(1, .6, .2) * smoothstep(.1, .02, sd) * step(.72, hash(id + 7)) * exp(-abs(m + .1) * 11) * 2;
+    return lerp(m > 0 ? B(uv) : A(uv), r, on);
+}
+" },
         { "Freeze", @"
-            float2 g = c * 9, i = floor(g), f = frac(g), best = 9, id = 0;
-            for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++)
-            {
-                float2 o = float2(x, y), h = float2(hash(i + o), hash(i + o + 31)); float d = length(o + h - f);
-                if (d < best.x) { best = float2(d, best.x); id = h; } else best.y = min(best.y, d);
-            }
-            float edge = min(min(uv.x, 1 - uv.x) * wide, min(uv.y, 1 - uv.y)), k = smoothstep(0, .42, p) * smoothstep(1, .58, p);
-            float ice = smoothstep(0, .18, k * .95 - edge - (id.x - .5) * .25 - .05) * saturate(k * 6);
-            float2 q = uv + (id - .5) * .07 * ice;
-            float3 r = lerp(A(q), B(q), smoothstep(.42, .58, p)); float crack = smoothstep(.09, 0, best.y - best.x);
-            return lerp(r, dot(r, .333) * .55 + float3(.3, .44, .56) + id.y * .12, ice * .62) + ice * (crack * .5 + pow(noise(c * 70), 6) * .5) * float3(.8, .93, 1);" },
+// one fan of frost feathers. d = offset from the apex of the fan (off screen), n = stems per radian.
+// angle and log(radius) make a map that keeps angles: stems are the rays, barbs rise from them at 60 degrees and taper, short side barbs on those.
+// x = the crystal lines, y = the soft body of the feather
+float2 fern(float2 d, float n)
+{
+    float2 q = float2(atan2(d.y, d.x), log(length(d))) * n + 40;
+    float lane = floor(q.x), hl = hash(float2(lane, 9)), u = abs(frac(q.x) - .5 - (hl - .5) * .3), w = (q.y + hl * 7 - u * .6) * 9, hb = hash(float2(lane, floor(w)));
+    float wf = abs(frac(w) - .5), len = (.16 + .3 * noise(float2(lane * 3.7, floor(w) * .09))) * (.55 + .45 * hb) * smoothstep(.0, .25, hl);
+    float t = saturate(1 - u / len), ts = smoothstep(0, .45, t), f2 = abs(frac((u * 9 - wf * .58) * 3.5) - .5);
+    return float2(max(smoothstep(.015, 0, u) * smoothstep(.55, .9, hl) * saturate(len * 12 - 1), max(smoothstep(.09 * t + .02, 0, wf), smoothstep(.3, 0, f2) * smoothstep(.45, .1, wf) * .55) * ts), t);
+}
+float3 draw(float2 uv, float2 c, float s)
+{
+    float2 k = c + float2(2, 1); float lo = noise(k * 2.3), gr = noise(k * 23);
+    float2 d = c + (float2(noise(k * 3.1), lo) - .5) * .05; // only a slight bend
+    float2 F = lerp(fern(d + float2(1.3, -.75), 6), fern(float2(1.35 - d.x, d.y + .5), 9) * .9, smoothstep(.42, .58, noise(k * 1.6 + 3)));
+    float edge = min(min(uv.x, 1 - uv.x) * wide, min(uv.y, 1 - uv.y)), x1 = saturate(p / .45), x2 = saturate((p - .56) / .44), rim = 1 - smoothstep(0, .5, edge);
+    F.x *= (.45 + .9 * gr) * (.55 + .45 * rim);
+    float g = x1 * (1.12 - .12 * x1) * (1.1 + F.y * .2) - edge - lo * .35;               // frost front, feathers lead
+    float mm = 1.75 * x2 * (.6 + .4 * x2) - length(c) - lo * .45 - gr * .08 - F.y * .18; // thaw front, feathers last
+    float ice = smoothstep(0, .12, g) * smoothstep(.02, -.12, mm), water = smoothstep(-.1, .0, mm) * smoothstep(.14, .02, mm);
+    float2 o = (float2(gr, noise(k * 23 + 9)) - .5) * (.012 * ice + .014 * water) + F.x * ice * .006, e = float2(.006, 0) * ice;
+    float2 q = uv + o; float mixv = smoothstep(.44, .6, p);
+    // haze: dense at the rim, thin in the middle, grainy, and thickest while the pictures change
+    float fog = ice * saturate(.34 + .3 * rim + .22 * F.y + (noise(k * 190) - .5) * .16 + .3 * smoothstep(.3, .45, p) * smoothstep(.72, .6, p));
+    float3 r = lerp(A(q + e) + A(q - e) + A(q + e.yx) + A(q - e.yx), B(q + e) + B(q - e) + B(q + e.yx) + B(q - e.yx), mixv) * .25;
+    r = lerp(r, dot(r, .333) * .3 + float3(.6, .72, .84), fog) + ice * F.x * float3(.7, .87, 1) * .5;
+    r += ice * pow(F.x, 3) * smoothstep(.55, .85, noise(k * 9 + p * 3)) * .6;  // glints
+    return r * (1 - .1 * water) + exp(-abs(mm) * 45) * saturate(x2 * 20) * .06;
+}
+" },
         { "Dust", @"
-            float2 cell = floor(c * 190); float h = hash(cell), t = saturate((p * 1.65 - uv.x - cloud(c * 3) * .3) / .35);
-            float2 q = uv - float2(.16, -.1) * t * t - (float2(noise(c * 7 + p * 3), noise(c * 7 + 40 - p * 3)) - .5) * .22 * t;
-            float keep = step(h + .002, (1 - t) * 1.01) * step(t, .999);
-            return lerp(B(uv), A(q) * (1 - .45 * t) + float3(.9, .62, .32) * t * s * .35, keep);" },
+// Dust: a wavy front runs right to left; behind it the picture breaks into grains (5 rotated cell layers,
+// each looked up backwards along the wind) that fly right and up, shrink and fade over the new picture.
+static const float LIFE = .36, SLOPE = .7;
+float3 draw(float2 uv, float2 c, float s)
+{
+    float T = lerp(p, p * p, .55) * (SLOPE + .21 + LIFE + .62 * SLOPE / wide);
+    // age of a grain that did not move: under 0 = still solid, 1 = gone
+    float a0 = (T - (1 - uv.x) * SLOPE - .14 * noise(c * 1.8 + 5) - .06 * noise(c * 6.1) - .005) / LIFE;
+    float2 tu = float2(noise(c * 2.7 - float2(p * 3, 0)), noise(c * 2.7 + float2(17 - p * 3, 9))) - .5; // turbulence
+    float3 warm = float3(1, .72, .4) * exp(-a0 * a0 * 60) * .22 * s;
+    float3 col = B(uv) * (1 - .3 * saturate(a0 * 4) * saturate(1.15 - a0)); // soft shadow of the cloud
+    for (int i = 0; i < 5; i++)
+    {
+        float k = i / 4.0, L = lerp(.14, .6, k), S = lerp(150, 62, k), an = i * 1.13 + .4;
+        float a = saturate(a0 / (1 + L * SLOPE / LIFE / wide)); // age at the place the grain came from
+        float2 o = c - float2(1, -.28 - .1 * k) * L * a * (.6 + .4 * a) / 1.0 - tu * a * a * (.1 + .14 * k);
+        float2 rx = float2(cos(an), sin(an)), g = float2(dot(o, rx), dot(o, float2(-rx.y, rx.x))) * S + i * 37.7;
+        float2 cell = floor(g), f = g - cell;
+        float h = hash(cell), h2 = hash(cell + 71.3), open = saturate(a * 7);
+        float r0 = .06 + .22 * h * h, r = lerp(.75, r0, open) * saturate((1 - a * lerp(3.6, 1, h2)) * 2.5);
+        float2 d = .5 + (float2(h2, frac(h * 57.3 + h2 * 13.7)) - .5) * (1 - 2 * r0) * open - f; // to the centre of the grain
+        float al = saturate((r - length(d)) / (r * .4 + .001));
+        float2 q = o + (d.x * rx + d.y * float2(-rx.y, rx.x)) / S * open; // grain takes the colour of its centre
+        col = lerp(col, A(q / float2(wide, 1) + .5) * (1 - .25 * open * (1 - k) * h2) + warm, al);
+    }
+    return a0 > 0 ? col : A(uv) + warm;
+}
+" },
         { "Anime", @"
-            float l = length(c), m = p * 1.5 - (uv.x + (1 - uv.y) * .35) / 1.35, t = floor(p * 15);
-            float dots = step(length(frac(c * 42) - .5), .5 * saturate(m * 7));
-            float3 r = m < 0 ? A(uv) : m < .07 ? lerp(A(uv), float3(.05, .04, .1), dots) : m < .1 ? float3(.05, .04, .1) : m < .19 ? float3(1, .22, .5) : m < .22 ? 1 : m < .31 ? float3(1, .82, .15) : m < .36 ? float3(.1, .78, .95) : B(uv);
-            float ray = noise(float2(atan2(c.y, c.x) * 30, t * 5)) * step(.01, s);
-            return lerp(r, 1, smoothstep(.68, .76, ray) * smoothstep(.95 - .5 * s, 1.15 - .4 * s, l) * s);" },
+static const float3 LW = float3(.3, .59, .11);
+float lum(float2 q) { return dot(B(q), LW); }
+float edge(float2 q, float r) // Sobel on the brightness of B, r = reach in pixels of a 1080 line screen
+{
+    float3 d = float3(r / (1080 * wide), r / 1080, 0);
+    float tl = lum(q - d.xy), tr = lum(q + float2(d.x, -d.y)), bl = lum(q + float2(-d.x, d.y)), br = lum(q + d.xy);
+    float gx = tr + br - tl - bl + 2 * (lum(q + d.xz) - lum(q - d.xz)), gy = bl + br - tl - tr + 2 * (lum(q + d.zy) - lum(q - d.zy));
+    return length(float2(gx, gy));
+}
+float3 draw(float2 uv, float2 c, float s)
+{
+    // d = when the hand reaches this place (0..1): from top left, with an organic border
+    float d = cloud(c * 2.2 + 5) * .55 + (uv.x + uv.y) * .22;
+    float streak = noise(float2(c.x + c.y, c.x - c.y) * float2(3, 50)); // strokes come one after another
+    float grain = noise(c * 420);
+    float fPaper = max(smoothstep(0, .05, p - d * .24), .4 * smoothstep(0, .12, p)); // the whole picture bleaches a little first
+    float fSketch = smoothstep(0, .06, p - .08 - d * .24 - streak * .09);
+    float fInk = smoothstep(0, .06, p - .31 - d * .24 - streak * .03);
+    float fFull = smoothstep(0, .08, p - .68 - d * .24);
+    float2 j = (float2(noise(c * 30), noise(c * 30 + 50)) - .5) * .005; // shaky hand
+    float es = edge(uv + j, 2.2), ei = edge(uv, 1.3);
+    float3 o = B(uv);
+    // cel colour: slightly blurred B, brightness in 4 soft steps, more saturation
+    float2 k = 3 / float2(1080 * wide, 1080);
+    float3 m = (o + B(uv + k) + B(uv - k) + B(uv + float2(k.x, -k.y)) + B(uv + float2(-k.x, k.y))) * .2;
+    float l = dot(m, LW), q = l * 4, ql = (floor(q) + smoothstep(.35, .65, frac(q)) + .35) / 4.4;
+    float3 cel = m * (ql / max(l, .03)); cel = lerp(dot(cel, LW), cel, 1.2);
+    float fCol = smoothstep(0, .035, p - .44 - d * .24 - ql * .08); // dark areas are painted first, area by area
+    float3 paper = float3(.96, .94, .89) - grain * .035;
+    float3 r = lerp(A(uv), paper, fPaper);
+    r = lerp(r, float3(.22, .42, .85), smoothstep(.07, .3, es) * fSketch * (1 - fInk * .8) * (.55 + .45 * grain));
+    r = lerp(r, cel * (1 - fCol * (1 - fCol)), fCol); // darker wet border of the paint
+    r = lerp(r, float3(.07, .06, .1), smoothstep(.16, .42, ei) * fInk);
+    return lerp(r, o, fFull);
+}
+" },
         { "Breathe", @"
-            float e = smoothstep(.2, .8, p), l = length(c); float3 u = 0, v = 0;
-            float2 q = (uv - .5) * (1 - .1 * s) + .5 + c * sin(l * 16 - p * 14) * .012 * s;
-            for (int i = 0; i < 12; i++) { float g = i * 2.4; float2 o = float2(cos(g), sin(g)) * sqrt(i / 12.0) * .02 * s * float2(1 / wide, 1); u += A(q + o); v += B(q + o); }
-            return lerp(u, v, e) / 12 * (1 + .18 * s);" },
+// Breathe: the old picture drains to one calm tone under a passing wave of light, melts (blur + slow flow)
+// into the colours of the new one, which then condenses and gets sharp. One slow zoom in and out.
+float3 draw(float2 uv, float2 c, float s)
+{
+    float e = smoothstep(.28, .72, p), R = .05 * s * sqrt(s);
+    float2 fl = (float2(noise(c * 1.7 + p), noise(c * 1.7 + 31 - p)) - .5) * .05 * s * s;
+    float2 q = (uv - .5) * (1 - .04 * s) + .5 + fl * float2(1 / wide, 1);
+    // 20 samples on a golden-angle spiral, turned by a different angle in each pixel: copies become fine dither
+    float an = hash(uv * float2(1913, 1079)) * 6.2832;
+    float2 rx = float2(cos(an), sin(an)) * R, ry = float2(-rx.y, rx.x);
+    float3 u = 0, v = 0;
+    for (int i = 0; i < 20; i++)
+    {
+        float g = i * 2.39996, r = sqrt((i + .5) / 20);
+        float2 o = (rx * (cos(g) * r) + ry * (sin(g) * r)) * float2(1 / wide, 1);
+        u += A(q + o); v += B(q + o);
+    }
+    float3 col = lerp(u, v, e) / 20;
+    float drain = .7 * smoothstep(0, .4, p) * (1 - smoothstep(.45, .85, p));
+    col = lerp(col, dot(col, float3(.3, .59, .11)) * float3(.88, .96, 1.12) * 1.06 + .03, drain);
+    float d = dot(c, float2(.93, .37)) - lerp(-1.3, 1.3, p); // wave of light
+    float w = exp(-d * d * 4) * s;
+    return col * (1 + .06 * s + .2 * w) + float3(1, .96, .88) * w * .1;
+}
+" },
     };
+    static readonly Dictionary<string, int> Lengths = new Dictionary<string, int> { { "Ink", 1700 }, { "Slash", 1300 }, { "Whip", 1500 }, { "Glitch", 1100 }, { "Hyperspace", 1500 }, { "Burn", 2200 }, { "Freeze", 2400 }, { "Dust", 2200 }, { "Anime", 2300 }, { "Breathe", 1600 } }; // ms
     static readonly Dictionary<string, PixelShader> ready = new Dictionary<string, PixelShader>();
 
     static readonly DependencyProperty AProperty = RegisterPixelShaderSamplerProperty("A", typeof(Blend), 0);
@@ -746,6 +1087,8 @@ float3 draw(float2 uv, float2 c, float s) {";
     }
 
     public static bool Has(string kind) { return Code.ContainsKey(kind); }
+    public static int Length(string kind) { return Lengths[kind]; }
+    public static double Done(string kind) { return kind == "Ink" ? .74 : kind == "Dust" ? .87 : kind == "Anime" ? .91 : 1; } // measured share of Length
 
     // null when this computer cannot draw it
     public static PixelShader Shader(string kind)
@@ -756,7 +1099,7 @@ float3 draw(float2 uv, float2 c, float s) {";
         {
             if (RenderCapability.IsPixelShaderVersionSupported(3, 0))
             {
-                var text = Encoding.ASCII.GetBytes(Common + Code[kind] + "}");
+                var text = Encoding.ASCII.GetBytes(Common + Code[kind]);
                 IBlob code, errors;
                 if (D3DCompile(text, new IntPtr(text.Length), null, IntPtr.Zero, IntPtr.Zero, "main", "ps_3_0", 0, 0, out code, out errors) >= 0)
                 {
@@ -791,8 +1134,8 @@ static class Flags
         { "pt", "#009C3B M0,0 30,0 30,20 0,20Z|#FFDF00 M2.4,10 15,2.4 27.6,10 15,17.6Z|#002776 M10,10A5,5 0 1 1 20,10A5,5 0 1 1 10,10Z|#FFFFFF M19.77,11.49 18.79,10.7 17.68,10 16.49,9.43 15.31,9.02 14.08,8.74 12.78,8.59 11.46,8.59 10.22,8.73 10.65,7.59 11.9,7.5 13.15,7.54 14.39,7.7 15.54,7.97 16.73,8.37 17.87,8.89 18.95,9.52 19.96,10.25Z" },
         { "tr", "#E30A17 M0,0 30,0 30,20 0,20Z|#FFFFFF M5,10A5,5 0 1 1 15,10A5,5 0 1 1 5,10Z|#E30A17 M7.25,10A4,4 0 1 1 15.25,10A4,4 0 1 1 7.25,10Z|#FFFFFF M13.9,10 15.63,9.44 15.63,7.62 16.7,9.09 18.42,8.53 17.35,10 18.42,11.47 16.7,10.91 15.63,12.38 15.63,10.56Z" },
         { "cs", "#FFFFFF M0,0 30,0 30,20 0,20Z|#D7141A M0,10 30,10 30,20 0,20Z|#11457E M0,0 15,10 0,20Z" },
-        { "ru", "#FFFFFF M0,0 30,0 30,20 0,20Z|#0039A6 M0,6.67 30,6.67 30,20 0,20Z|#D52B1E M0,13.33 30,13.33 30,20 0,20Z" },
         { "uk", "#0057B7 M0,0 30,0 30,20 0,20Z|#FFD700 M0,10 30,10 30,20 0,20Z" },
+        { "ru", "#FFFFFF M0,0 30,0 30,20 0,20Z|#0039A6 M0,6.67 30,6.67 30,20 0,20Z|#D52B1E M0,13.33 30,13.33 30,20 0,20Z" },
         { "zh-Hans", "#EE1C25 M0,0 30,0 30,20 0,20Z|#FFFF00 M5,2 5.67,4.07 7.85,4.07 6.09,5.35 6.76,7.43 5,6.15 3.24,7.43 3.91,5.35 2.15,4.07 4.33,4.07ZM9.14,2.51 9.62,1.97 9.25,1.34 9.91,1.63 10.39,1.08 10.33,1.8 11,2.09 10.29,2.25 10.22,2.97 9.85,2.35ZM11.01,4.14 11.66,3.82 11.56,3.1 12.07,3.62 12.72,3.3 12.38,3.95 12.88,4.47 12.17,4.34 11.83,4.99 11.73,4.27ZM11.04,6.73 11.76,6.7 11.96,6 12.21,6.68 12.94,6.66 12.37,7.1 12.62,7.79 12.01,7.38 11.44,7.83 11.64,7.13ZM9.22,8.38 9.9,8.63 10.35,8.06 10.32,8.79 11,9.05 10.3,9.24 10.26,9.96 9.87,9.36 9.16,9.55 9.62,8.98Z" },
         { "zh-Hant", "#FE0000 M0,0 30,0 30,20 0,20Z|#000095 M0,0 15,0 15,10 0,10Z|#FFFFFF M7.5,1.25 8.03,3.01 9.38,1.75 8.96,3.54 10.75,3.12 9.49,4.47 11.25,5 9.49,5.53 10.75,6.88 8.96,6.46 9.38,8.25 8.03,6.99 7.5,8.75 6.97,6.99 5.63,8.25 6.04,6.46 4.25,6.88 5.51,5.53 3.75,5 5.51,4.47 4.25,3.12 6.04,3.54 5.62,1.75 6.97,3.01Z|#000095 M5.37,5A2.13,2.13 0 1 1 9.63,5A2.13,2.13 0 1 1 5.37,5Z|#FFFFFF M5.62,5A1.88,1.88 0 1 1 9.38,5A1.88,1.88 0 1 1 5.62,5Z" },
         { "ja", "#FFFFFF M0,0 30,0 30,20 0,20Z|#BC002D M9,10A6,6 0 1 1 21,10A6,6 0 1 1 9,10Z" },
@@ -858,6 +1201,7 @@ class Widget : Window
         UseLayoutRounding = true;
         Width = WidthPx;
         Height = 50;
+        Left = Top = -10000; // off the screen until Sync() finds the bar
 
         text.Children.Add(title);
         text.Children.Add(kind);
@@ -887,6 +1231,10 @@ class Widget : Window
         MouseEnter += (s, e) => { if (preview) hoverDelay.Start(); };
         MouseLeave += (s, e) => HidePreview();
         ApplySettings();
+        // a restart of the widget keeps what it knew about pause and sound
+        var args = Environment.GetCommandLineArgs();
+        muted = args.Contains("--muted");
+        if (args.Contains("--paused")) ShowPaused(true);
 
         MouseRightButtonUp += (s, e) => { e.Handled = true; OpenMenu(); };
 
@@ -894,7 +1242,7 @@ class Widget : Window
         apply.Tick += (s, e) =>
         {
             apply.Stop();
-            Switch(pending);
+            if (pending.Id != loaded) Switch(pending); // back on the one that is loaded: nothing to do
         };
 
         SourceInitialized += (s, e) =>
@@ -904,7 +1252,11 @@ class Widget : Window
             var timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(500) };
             timer.Tick += (s2, e2) => Sync();
             timer.Start();
-            Closed += (s2, e2) => timer.Stop();
+            // The timer alone would follow the bar up to half a second late.
+            // Alt+Tab and the like cover the screen for a moment: only the timer hides the widget for a full-screen window, or it would blink.
+            onEvent = (k, ev, h, obj, child, thread, time) => { if (ev == 3 || h == hooked && obj == 0) Dispatcher.BeginInvoke(new Action(() => { if (IsVisible && (ev != 3 || !FullScreenApp())) Sync(); })); };
+            var front = SetWinEventHook(3, 3, IntPtr.Zero, onEvent, 0, 0, 0);
+            Closed += (s2, e2) => { timer.Stop(); UnhookWinEvent(front); UnhookWinEvent(barHook); };
             Sync();
         };
     }
@@ -971,8 +1323,13 @@ class Widget : Window
         if (paused) TogglePause();
     }
 
+    string loaded; // the wallpaper last asked for here or last seen in the config
+    readonly Stopwatch asked = new Stopwatch(); // runs until the config names it
+
     void Switch(Wallpaper w)
     {
+        loaded = w.Id;
+        asked.Restart();
         if (animation == "none") Open(w);
         else if (animation == "mod" && Engine.ModOpen(w, animation)) { if (paused) TogglePause(); }
         else Cover.Play(animation, () => Open(w), () => Engine.CurrentId() == w.Id);
@@ -1024,6 +1381,7 @@ class Widget : Window
     MenuItem Check(string text, bool on, bool enabled, Action run)
     {
         var item = Add(null, text, enabled, run);
+        item.IsCheckable = true; // tells a screen reader that the item can be ticked
         item.IsChecked = on;
         return item;
     }
@@ -1057,8 +1415,8 @@ class Widget : Window
         Add("\uE72C", T("Reload wallpaper"), current != null, () => Reload(current));
         Check(T("Mute"), muted, true, () => { muted = !muted; Engine.Control(muted ? "mute" : "unmute"); });
         Line();
-        Add("\uE8A7", T("Workshop page"), current != null, () => Process.Start("steam://url/CommunityFilePage/" + current.Id));
-        Add("\uE838", T("Wallpaper folder"), current != null, () => Process.Start(Path.GetDirectoryName(current.Project)));
+        Add("\uE8A7", T("Workshop page"), current != null, () => Engine.Start(new ProcessStartInfo("steam://url/CommunityFilePage/" + current.Id)));
+        Add("\uE838", T("Wallpaper folder"), current != null, () => Engine.Start(new ProcessStartInfo(Path.GetDirectoryName(current.Project))));
         Add("\uE713", T("Open Wallpaper Engine"), true, Engine.OpenApp);
         Line();
         Add("\uE8B2", T("Animation…"), true, OpenAnimations);
@@ -1086,6 +1444,8 @@ class Widget : Window
         var right = b.Right;
         for (var h = FindWindowEx(bar, IntPtr.Zero, null, null); h != IntPtr.Zero; h = FindWindowEx(bar, h, null, null))
             if (IsWindowVisible(h) && GetWindowRect(h, out r) && r.Right > r.Left && r.Left >= programs.Right && r.Left < right) right = r.Left;
+        for (var h = FindWindowEx(IntPtr.Zero, IntPtr.Zero, "ViewBarSpotify", null); h != IntPtr.Zero; h = FindWindowEx(IntPtr.Zero, h, "ViewBarSpotify", null))
+            if (IsWindowVisible(h) && GetWindowRect(h, out r) && r.Top >= b.Top && r.Left >= programs.Right && r.Left < right) right = r.Left; // the neighbour widget is busy space too
         return (int)((right - b.Left) / scale) - WidthPx - 4;
     }
 
@@ -1109,7 +1469,7 @@ class Widget : Window
         Sync();
     }
 
-    void Restart() { Process.Start(Self, "--restart"); Close(); }
+    void Restart() { Process.Start(Self, "--restart" + (paused ? " --paused" : "") + (muted ? " --muted" : "")); Close(); }
 
     void OpenAnimations()
     {
@@ -1130,7 +1490,11 @@ class Widget : Window
         Func<string, string, MenuItem> pick = (text, language) => Check(text, saved == language, true, () => { Settings.Save("Language", language); Restart(); });
         pick(T("Same as Windows"), "");
         Line();
-        foreach (var language in Text.Languages) pick(new CultureInfo(language).NativeName, language).Icon = Flags.Get(language);
+        foreach (var language in Text.Languages)
+        {
+            var name = new CultureInfo(language).NativeName; // Windows writes some of them with a small letter
+            pick(char.ToUpperInvariant(name[0]) + name.Substring(1), language).Icon = Flags.Get(language);
+        }
         PopUp();
     }
 
@@ -1142,7 +1506,7 @@ class Widget : Window
         {
             var count = list.Count(w => Categories.Match(w.Id, name, rating));
             if (name == Categories.None && count == 0) return;
-            Check(text + "  ·  " + count, category == name, count > 0, () => Choose(name, rating));
+            Check(text + "  ·  " + count, category == name, count > 0 || name == "", () => Choose(name, rating));
         };
         pick(T("All"), "");
         foreach (var name in Categories.Names) pick(name, name);
@@ -1151,10 +1515,10 @@ class Widget : Window
         Action<string, string> rate = (text, value) =>
         {
             var count = list.Count(w => Categories.Match(w.Id, category, value));
-            Check(text + "  ·  " + count, rating == value, count > 0, () => Choose(category, value));
+            Check(text + "  ·  " + count, rating == value, count > 0 || value == "", () => Choose(category, value));
         };
         rate(T("Any"), "");
-        foreach (var level in Categories.Ratings) rate(T(level), level);
+        foreach (var level in Categories.Ratings) rate(Categories.Label(level), level);
         PopUp();
     }
 
@@ -1171,6 +1535,7 @@ class Widget : Window
         }
         Add("\uE710", T("New category…"), true, () =>
         {
+            System.Windows.Forms.Application.EnableVisualStyles(); // without it the window looks like Windows 95
             Categories.Add(Microsoft.VisualBasic.Interaction.InputBox(T("Category name"), Title).Trim());
             OpenTags(w);
         });
@@ -1178,7 +1543,7 @@ class Widget : Window
         foreach (var name in Categories.Ratings)
         {
             var level = name;
-            Check(T(name), Categories.RatingOf(w.Id) == name, true, () => Categories.Rate(level, w.Id));
+            Check(Categories.Label(name), Categories.RatingOf(w.Id) == name, true, () => Categories.Rate(level, w.Id));
         }
         PopUp();
     }
@@ -1214,6 +1579,24 @@ class Widget : Window
         </Setter.Value>
       </Setter>
     </Style>
+    <Style TargetType='ScrollBar'>
+      <Setter Property='Width' Value='6'/>
+      <Setter Property='MinWidth' Value='6'/>
+      <Setter Property='Margin' Value='0,4,3,4'/>
+      <Setter Property='Template'>
+        <Setter.Value>
+          <ControlTemplate TargetType='ScrollBar'>
+            <Track x:Name='PART_Track' IsDirectionReversed='True'>
+              <Track.Thumb>
+                <Thumb>
+                  <Thumb.Template><ControlTemplate TargetType='Thumb'><Border Background='#5A5A5E' CornerRadius='3'/></ControlTemplate></Thumb.Template>
+                </Thumb>
+              </Track.Thumb>
+            </Track>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
     <Style x:Key='{x:Static MenuItem.SeparatorStyleKey}' TargetType='Separator'>
       <Setter Property='Template'>
         <Setter.Value>
@@ -1245,12 +1628,12 @@ class Widget : Window
     void ShowPreview()
     {
         var w = list.Find(x => x.Id == shownId);
-        var image = w == null ? null : LoadPreview(w.Preview, 0) as ImageBrush;
+        var image = w == null ? null : LoadPreview(w.Preview, 480) as ImageBrush;
         if (image == null) { hover.IsOpen = false; return; }
         var source = (BitmapSource)image.ImageSource;
         var box = new StackPanel();
         box.Children.Add(new Border { Width = 240, Height = Math.Min(240, 240.0 * source.PixelHeight / source.PixelWidth), CornerRadius = new CornerRadius(6), Background = image });
-        box.Children.Add(new TextBlock { Text = w.Title, Foreground = Brushes.White, FontSize = 12, FontWeight = FontWeights.SemiBold, TextTrimming = TextTrimming.CharacterEllipsis, MaxWidth = 232, HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(4, 7, 4, 0) });
+        box.Children.Add(new TextBlock { Text = w.Title, Foreground = Brushes.White, FontSize = 12, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, MaxWidth = 232, HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(4, 7, 4, 0) });
         box.Children.Add(new TextBlock { Text = w.Type, Foreground = Gray(0x98), FontSize = 11, Margin = new Thickness(4, 0, 4, 2) });
         hover.Child = new Border { Background = Gray(0x1A), BorderBrush = Gray(0x3A), BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(8), Padding = new Thickness(6), Margin = new Thickness(0, 0, 0, 4), Child = box };
         TextElement.SetFontFamily(hover.Child, FontFamily);
@@ -1268,7 +1651,7 @@ class Widget : Window
         if (!Categories.Ratings.Contains(rating)) rating = "";
         filter.Tag = Filtered ? new SolidColorBrush(Color.FromRgb(0x0A, 0x84, 0xFF)) : null;
         filter.Foreground = (Brush)filter.Tag ?? Dim;
-        filter.ToolTip = T("Category") + ": " + (category == "" ? T("All") : category == Categories.None ? T("No category") : category) + (rating == "" ? "" : ", " + T(rating));
+        filter.ToolTip = T("Category") + ": " + (category == "" ? T("All") : category == Categories.None ? T("No category") : category) + (rating == "" ? "" : ", " + Categories.Label(rating));
         open.ToolTip = preview ? null : T("Choose a wallpaper"); // the tooltip would cover the preview
         if (hwnd != IntPtr.Zero) Sync();
     }
@@ -1278,30 +1661,37 @@ class Widget : Window
     {
         try
         {
-            using (var file = System.Drawing.Image.FromFile(path))
-            using (var png = new MemoryStream())
-            {
-                // Animated previews often start with a black frame, so take the middle one.
+            var data = new MemoryStream(File.ReadAllBytes(path));
+            // GDI+ only tells the format here: decoding every picture through it costs 100 ms a click.
+            using (var file = System.Drawing.Image.FromStream(data, false, false))
                 if (file.RawFormat.Equals(ImageFormat.Gif))
+                {
+                    // Animated previews often start with a black frame, so take the middle one.
                     file.SelectActiveFrame(FrameDimension.Time, file.GetFrameCount(FrameDimension.Time) / 2);
-                file.Save(png, ImageFormat.Png);
-                png.Position = 0;
-                var img = new BitmapImage();
-                img.BeginInit();
-                img.CacheOption = BitmapCacheOption.OnLoad;
-                img.DecodePixelHeight = height;
-                img.StreamSource = png;
-                img.EndInit();
-                return new ImageBrush(img) { Stretch = Stretch.UniformToFill };
-            }
+                    data = new MemoryStream();
+                    file.Save(data, ImageFormat.Png);
+                }
+            data.Position = 0;
+            var img = new BitmapImage();
+            img.BeginInit();
+            img.CacheOption = BitmapCacheOption.OnLoad;
+            img.DecodePixelHeight = height;
+            img.StreamSource = data;
+            img.EndInit();
+            return new ImageBrush(img) { Stretch = Stretch.UniformToFill };
         }
         catch (Exception) { return Gray(0x30); }
     }
 
     void TogglePause()
     {
-        paused = !paused;
-        Engine.Control(paused ? "pause" : "play");
+        Engine.Control(paused ? "play" : "pause");
+        ShowPaused(!paused);
+    }
+
+    void ShowPaused(bool now)
+    {
+        paused = now;
         ((TextBlock)pause.Content).Text = paused ? "\uE768" : "\uE769";
         pause.ToolTip = paused ? T("Resume") : T("Pause");
         AutomationProperties.SetName(pause, (string)pause.ToolTip);
@@ -1312,9 +1702,16 @@ class Widget : Window
         // React only to a change, so a click is not undone before the config is rewritten.
         // While a switch is under way the config may still name the wallpaper before it.
         var id = apply.IsEnabled || Cover.Active ? null : Engine.CurrentId();
+        // Wallpaper Engine is still loading what was asked for: the config names the wallpaper before it.
+        if (asked.IsRunning && id != null)
+        {
+            if (id == loaded) asked.Reset();
+            else if (asked.ElapsedMilliseconds > 5000) { asked.Reset(); seenId = null; } // it did not load: show what is really there
+            else id = null;
+        }
         if (id != null && id != seenId)
         {
-            seenId = id;
+            seenId = loaded = id;
             var i = list.FindIndex(w => w.Id == id);
             if (i < 0) { list = Engine.List(); i = list.FindIndex(w => w.Id == id); }
             if (i >= 0) Show(i);
@@ -1329,6 +1726,7 @@ class Widget : Window
             bar = FindWindow("Shell_TrayWnd", null);
             if (bar != IntPtr.Zero) AttachTo(bar);
         }
+        if (bar != hooked) { uint pid; UnhookWinEvent(barHook); hooked = bar; barHook = bar == IntPtr.Zero ? IntPtr.Zero : SetWinEventHook(0x8001, 0x800B, IntPtr.Zero, onEvent, 0, GetWindowThreadProcessId(bar, out pid), 0); }
         RECT r;
         var show = bar != IntPtr.Zero && IsWindowVisible(bar) && GetWindowRect(bar, out r) && r.Right - r.Left > r.Bottom - r.Top && !FullScreenApp();
         if (!show) { HidePreview(); ShowWindow(hwnd, SW_HIDE); return; }
@@ -1387,6 +1785,8 @@ class Widget : Window
         if (h == IntPtr.Zero || ShellWindows.Contains(cls.ToString())) return false;
         RECT r;
         GetWindowRect(h, out r);
+        // A maximized window hangs its frame over the edges, so it reaches all of them when the bar hides itself.
+        if (r.Left < 0 && r.Top < 0 && (GetWindowLong(h, -16) & 0x01040000) == 0x01040000) return false;
         return r.Left <= 0 && r.Top <= 0 && r.Right >= GetSystemMetrics(0) && r.Bottom >= GetSystemMetrics(1);
     }
 
@@ -1398,7 +1798,7 @@ class Widget : Window
         {
             try { if (!one.WaitOne(args.Contains("--restart") ? 5000 : 0)) return 0; }
             catch (AbandonedMutexException) { } // the previous widget was killed; the lock is ours
-            try { new Application().Run(new Widget()); return 0; }
+            try { new Application { ShutdownMode = ShutdownMode.OnMainWindowClose }.Run(new Widget()); return 0; }
             catch (Exception e) { MessageBox.Show(e.GetBaseException().Message, "Wallpaper Engine Taskbar"); return 1; }
         }
     }
@@ -1436,4 +1836,10 @@ class Widget : Window
     [DllImport("user32.dll")] static extern bool SetForegroundWindow(IntPtr h);
     [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int GetClassName(IntPtr h, StringBuilder s, int n);
     [DllImport("user32.dll")] static extern int GetSystemMetrics(int i);
+    delegate void WinEvent(IntPtr hook, uint ev, IntPtr h, int obj, int child, uint thread, uint time);
+    WinEvent onEvent; // kept here, or it is collected while Windows still calls it
+    IntPtr barHook, hooked;
+    [DllImport("user32.dll")] static extern IntPtr SetWinEventHook(uint first, uint last, IntPtr module, WinEvent call, uint process, uint thread, uint flags);
+    [DllImport("user32.dll")] static extern bool UnhookWinEvent(IntPtr hook);
+    [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr h, out uint process);
 }
