@@ -1286,7 +1286,7 @@ class Widget : Window
         plate.Child = root;
         Content = plate;
 
-        hover.PlacementTarget = plate;
+        hover.PlacementTarget = this; // above the room that the cover grows into
         hoverDelay.Tick += (s, e) => { hoverDelay.Stop(); if (preview && CursorInside() && (menu == null || !menu.IsOpen)) ShowPreview(); };
         MouseEnter += (s, e) => { if (preview) hoverDelay.Start(); };
         MouseLeave += (s, e) => HidePreview();
@@ -1531,12 +1531,13 @@ class Widget : Window
     {
         bool now;
         using (var k = Registry.CurrentUser.OpenSubKey(ThemeKey)) now = k != null && (k.GetValue("SystemUsesLightTheme") as int? ?? 0) != 0;
-        var look = now + " " + HasPlate + " " + joined + " " + (room > 0);
+        var look = now + " " + HasPlate + " " + joined + " " + room;
         if (look == looked) return;
         looked = look;
         light = now;
-        Background = room > 0 ? null : Clickable; // the room above a dock lets the mouse through
-        plate.Background = joined ? Clickable : !HasPlate ? null : Shelf.Glass(light);
+        // the room above the plate lets the mouse through
+        Background = room == 0 ? Clickable : new LinearGradientBrush { MappingMode = BrushMappingMode.Absolute, EndPoint = new Point(0, room / scale), GradientStops = { new GradientStop(Colors.Transparent, 0), new GradientStop(Colors.Transparent, 1), new GradientStop(Color.FromArgb(1, 0, 0, 0), 1) } };
+        plate.Background = joined || !HasPlate ? null : Shelf.Glass(light);
         plate.BorderBrush = joined || !HasPlate ? null : Shelf.Edge(light);
         cover.CornerRadius = new CornerRadius(HasPlate ? 9 : 4);
         root.Margin = HasPlate ? new Thickness(12, -1, 8, -1) : new Thickness(7, -1, 5, -1); // clear of the round ends
@@ -1550,7 +1551,8 @@ class Widget : Window
         RECT r;
         if (free) { if (GetWindowRect(hwnd, out r)) MoveTo(r.Left + by, r.Top); }
         else if (!Docked) offset = Fit(shownAt + by);
-        else if (BesideDock(shownAt + by) != shownAt) dockOffset = BesideDock(shownAt + by);
+        else if (Fit(shownAt + by) == shownAt) return; // at the end of the bar
+        else if (BesideDock(Fit(shownAt + by)) != shownAt) dockOffset = BesideDock(Fit(shownAt + by));
         else dockOffset = by > 0 ? (int)Math.Ceiling(dock.Right / scale) + Gap : (int)(dock.Left / scale) - Gap - WidthPx; // over to its other side
         SavePlace();
         Sync();
@@ -1590,11 +1592,11 @@ class Widget : Window
         if (GetWindowRgnBox(bar, out cut) > 1 && cut.Right > cut.Left && cut.Right - cut.Left < width * 9 / 10)
         {
             noDock.Reset();
-            dockHidden = cut.Bottom - cut.Top < 12 * scale && (b.Top < 0 || b.Bottom > GetSystemMetrics(1));
+            dockHidden = cut.Bottom - cut.Top < 12 * scale && (b.Top < screen.Top || b.Bottom > screen.Bottom);
             dock.Left = cut.Left;
             dock.Right = cut.Right;
             // its height can only be seen while the bar is not sliding
-            if (b.Top >= 0 && b.Bottom <= GetSystemMetrics(1) && cut.Bottom - cut.Top >= 24) { dock.Top = cut.Top; dock.Bottom = cut.Bottom; }
+            if (b.Top >= screen.Top && b.Bottom <= screen.Bottom && cut.Bottom - cut.Top >= 24) { dock.Top = cut.Top; dock.Bottom = cut.Bottom; }
             else if (dock.Bottom == 0) dock.Bottom = b.Bottom - b.Top;
             return;
         }
@@ -1934,8 +1936,9 @@ class Widget : Window
         if (!free && !usable || FullScreenApp()) { HidePreview(); ShowWindow(hwnd, SW_HIDE); shelf.Hide(); return; }
         scale = PresentationSource.FromVisual(this).CompositionTarget.TransformToDevice.M11;
         RECT now;
+        if (!free) screen = ScreenOf(r);
         // The bar hides itself, but the widget waits while it is in use: some docks go as soon as the mouse is on it.
-        if (!free && (r.Top < 0 || r.Bottom > GetSystemMetrics(1) + 2) && (MenuOpen || dragging || CursorInside()) && IsWindowVisible(hwnd) && GetWindowRect(hwnd, out now) && now.Top >= 0 && now.Bottom <= GetSystemMetrics(1) + 2)
+        if (!free && (r.Top < screen.Top || r.Bottom > screen.Bottom + 2) && (MenuOpen || dragging || CursorInside()) && IsWindowVisible(hwnd) && GetWindowRect(hwnd, out now) && now.Top + room >= screen.Top && now.Bottom <= screen.Bottom + 2)
         {
             shelf.Join(false);
             return;
@@ -1944,7 +1947,7 @@ class Widget : Window
         if (free) r = Floating();
         else if (Docked) { r.Bottom = r.Top + dock.Bottom; r.Top += dock.Top; }
         // what is left of a hidden bar
-        if (!free && (dockHidden || Math.Min(r.Bottom, GetSystemMetrics(1)) - Math.Max(r.Top, 0) < 12 * scale)) { HidePreview(); ShowWindow(hwnd, SW_HIDE); shelf.Hide(); return; }
+        if (!free && (dockHidden || Math.Min(r.Bottom, screen.Bottom) - Math.Max(r.Top, screen.Top) < 12 * scale)) { HidePreview(); ShowWindow(hwnd, SW_HIDE); shelf.Hide(); return; }
         room = Docked && !free ? (int)(24 * scale) : 0; // for the icons to grow into, as in the dock
         // 48 on Windows 11, 40 on Windows 10, 30 there with small buttons
         var gap = room > 0 ? 3 : 0; // docks leave one to the edge of the screen
@@ -1959,7 +1962,7 @@ class Widget : Window
             shownAt = Docked ? BesideDock(dockOffset) : Fit(offset < 0 ? BesideClock(bar, r, scale) : offset);
             r.Left += (int)(shownAt * scale);
         }
-        int wide = (int)(WidthPx * scale), near = (int)((Gap + 2) * scale);
+        int wide = (int)(WidthPx * scale), near = (int)((Gap + 2) * scale) + 2; // three roundings
         bare.Right = bare.Left + dock.Right;
         bare.Left += dock.Left;
         var before = r.Left + wide <= bare.Left;
@@ -2009,7 +2012,7 @@ class Widget : Window
         if (dt == 0) return;
         frame.Restart();
         POINT p;
-        var over = room > 0 && !dragging && CursorInside() && GetCursorPos(out p);
+        var over = room > 0 && !dragging && IsWindowVisible(hwnd) && CursorInside() && GetCursorPos(out p);
         var mouse = over ? Mouse.GetPosition(root).X : 0;
         var busy = over;
         foreach (var l in lenses)
@@ -2024,11 +2027,23 @@ class Widget : Window
         // three jumps of 0.42 s, each a little lower
         var t = jumping.Elapsed.TotalSeconds / .42;
         if (!jumping.IsRunning || t >= 3) { jumping.Reset(); jump.Y = 0; }
-        else { busy = true; var part = t - Math.Floor(t); jump.Y = -Math.Min(.55 * cover.Height, 24 + (cover.Height * (1.4 - lenses.Last().Now))) * (1 - .18 * Math.Floor(t)) * 4 * part * (1 - part); }
+        else { busy = true; var part = t - Math.Floor(t); var space = room / scale + plate.Margin.Bottom + (plate.ActualHeight - cover.Height) / 2 - cover.Height * (lenses.Last().Now - 1); jump.Y = -Math.Max(0, Math.Min(.55 * cover.Height, space)) * (1 - .18 * Math.Floor(t)) * 4 * part * (1 - part); }
         if (busy) return;
         moving = false;
         CompositionTarget.Rendering -= Step;
     }
+
+    // A hidden bar lies mostly on the screen below it, so its own one is the last that held it whole.
+    System.Drawing.Rectangle ScreenOf(RECT b)
+    {
+        var all = screens();
+        var at = Array.FindIndex(all, s => s.Contains(System.Drawing.Rectangle.FromLTRB(b.Left, b.Top, b.Right, b.Bottom)));
+        if (at >= 0) barOn = at;
+        return barOn >= 0 && barOn < all.Length ? all[barOn] : System.Windows.Forms.Screen.PrimaryScreen.Bounds;
+    }
+    static Func<System.Drawing.Rectangle[]> screens = () => System.Windows.Forms.Screen.AllScreens.Select(s => s.Bounds).ToArray();
+    int barOn = -1;
+    System.Drawing.Rectangle screen;
 
     // On its own, without the taskbar; always whole on one of the screens.
     RECT Floating()
@@ -2050,9 +2065,15 @@ class Widget : Window
         var cls = new StringBuilder(64);
         GetWindowRect(hwnd, out r);
         for (var h = GetWindow(hwnd, GW_HWNDPREV); h != IntPtr.Zero; h = GetWindow(h, GW_HWNDPREV))
-            if (IsWindowVisible(h) && GetWindowThreadProcessId(h, out its) != 0 && its != used && GetClassName(h, cls, 64) > 0 && !ShellWindows.Contains(cls.ToString()) && DwmGetWindowAttribute(h, 14, out cloaked, 4) == 0 && cloaked == 0 && GetWindowRect(h, out o) && o.Left <= r.Left && o.Right >= r.Right && o.Top <= r.Top && o.Bottom >= r.Bottom) return true;
+        {
+            if (!IsWindowVisible(h)) continue;
+            if (GetClassName(h, cls, 64) > 0 && Taskbars.Contains(cls.ToString()) && GetWindowRect(h, out o) && o.Left < r.Right && o.Right > r.Left && o.Top < r.Bottom && o.Bottom > r.Top) return true; // lower than the widget, so never over all of it
+            if (GetWindowThreadProcessId(h, out its) != 0 && its != used && GetClassName(h, cls, 64) > 0 && !ShellWindows.Contains(cls.ToString()) && DwmGetWindowAttribute(h, 14, out cloaked, 4) == 0 && cloaked == 0 && GetWindowRect(h, out o) && o.Left <= r.Left && o.Right >= r.Right && o.Top <= r.Top && o.Bottom >= r.Bottom) return true;
+        }
         return false;
     }
+
+    static readonly string[] Taskbars = { "Shell_TrayWnd", "Shell_SecondaryTrayWnd" };
 
     bool CursorInside()
     {
