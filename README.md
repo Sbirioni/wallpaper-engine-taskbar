@@ -45,7 +45,7 @@ See what is playing, go to the previous or next wallpaper, pause it or filter by
 - **Quick actions**: random wallpaper, reload a stuck one, mute, open its Workshop page or folder
 - **Stays in place**: does not vanish when you click the taskbar or open Start, and hides in full-screen games
 - **Compact mode**: cover and buttons only. The widget can be moved along the taskbar
-- **Fits other taskbars**: stands beside a dock made by a mod, such as Mac Island & Dock, and hides with it. Its icons grow under the mouse like the dock's. Turn off the background in the settings of Mac Island & Dock, and both share one. On a transparent bar it gets its own background. It also works without the taskbar, anywhere on the screen
+- **Fits other taskbars**: stands beside a dock made by a mod, such as Mac Island & Dock, and hides with it. Its icons grow under the mouse like the dock's, and its background with them. Turn off the background in the settings of Mac Island & Dock, and both share one. On a transparent bar it gets its own background. It also works without the taskbar, anywhere on the screen
 - **15 languages**. The widget follows the language of Windows. Choose another one under **Language…**<br>
   <img src="docs/flags/en.svg" alt="" width="21" height="14">&nbsp;English ·
   <img src="docs/flags/de.svg" alt="" width="21" height="14">&nbsp;German ·
