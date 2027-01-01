@@ -1,0 +1,37 @@
+name: Badges
+# Redraws the star and download badges and keeps them on the branch "badges", so the history of main stays clean.
+on:
+  watch:
+    types: [started]
+  release:
+    types: [published]
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: badges
+jobs:
+  draw:
+    if: github.repository == 'Sbirioni/wallpaper-engine-taskbar'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          stars=$(gh api "repos/$GITHUB_REPOSITORY" --jq .stargazers_count)
+          downloads=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases" --jq '.[].assets[].download_count' | awk '{s+=$1} END {print s+0}')
+          mkdir "$RUNNER_TEMP/out"
+          python3 .github/badges.py "$stars" "$downloads" "$RUNNER_TEMP/out"
+          if git fetch -q origin badges && cmp -s <(git show FETCH_HEAD:stars.svg) "$RUNNER_TEMP/out/stars.svg" && cmp -s <(git show FETCH_HEAD:downloads.svg) "$RUNNER_TEMP/out/downloads.svg"; then exit 0; fi
+          git checkout -q --orphan badges
+          git rm -rfq .
+          cp "$RUNNER_TEMP"/out/*.svg .
+          git add stars.svg downloads.svg
+          git -c user.name=Sbirioni -c user.email=99883906+Sbirioni@users.noreply.github.com commit -qm "Stars: $stars, downloads: $downloads"
+          git push -qf origin badges
