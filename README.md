@@ -1,5 +1,5 @@
 <p align="center">
-  <b>English</b> · <a href="README.ru.md">Русский</a> · <a href="README.uk.md">Українська</a>
+  <img src="docs/flags/en.svg" alt="" width="21" height="14">&nbsp;<b>English</b> · <img src="docs/flags/ru.svg" alt="" width="21" height="14">&nbsp;<a href="README.ru.md">Русский</a> · <img src="docs/flags/uk.svg" alt="" width="21" height="14">&nbsp;<a href="README.uk.md">Українська</a>
 </p>
 
 <p align="center">
@@ -28,7 +28,7 @@ See what is playing, go to the previous or next wallpaper, pause it or filter by
 ## Features
 
 <p align="center">
-  <img src="docs/features-en.webp" alt="Feature tiles: mini player, preview on hover, animated switching, your categories, three levels, quick actions, stays in place, compact mode">
+  <img src="docs/features-en.webp" alt="Feature tiles: mini player, preview on hover, animated switching, your categories, three levels, quick actions, stays in place, compact mode, 15 languages">
 </p>
 
 <details>
@@ -42,7 +42,22 @@ See what is playing, go to the previous or next wallpaper, pause it or filter by
 - **Quick actions**: random wallpaper, reload a stuck one, mute, open its Workshop page or folder
 - **Stays in place**: does not vanish when you click the taskbar or open Start, and hides in full-screen games
 - **Compact mode**: cover and buttons only. The widget can be moved along the taskbar
-- **15 languages**: English, German, Spanish, French, Italian, Polish, Portuguese, Turkish, Czech, Russian, Ukrainian, Chinese (simplified and traditional), Japanese and Korean. The widget follows Windows, or choose one under **Language…**
+- **15 languages**. The widget follows the language of Windows. Choose another one under **Language…**<br>
+  <img src="docs/flags/en.svg" alt="" width="21" height="14">&nbsp;English ·
+  <img src="docs/flags/de.svg" alt="" width="21" height="14">&nbsp;German ·
+  <img src="docs/flags/es.svg" alt="" width="21" height="14">&nbsp;Spanish ·
+  <img src="docs/flags/fr.svg" alt="" width="21" height="14">&nbsp;French ·
+  <img src="docs/flags/it.svg" alt="" width="21" height="14">&nbsp;Italian ·
+  <img src="docs/flags/pl.svg" alt="" width="21" height="14">&nbsp;Polish ·
+  <img src="docs/flags/pt.svg" alt="" width="21" height="14">&nbsp;Portuguese ·
+  <img src="docs/flags/tr.svg" alt="" width="21" height="14">&nbsp;Turkish ·
+  <img src="docs/flags/cs.svg" alt="" width="21" height="14">&nbsp;Czech ·
+  <img src="docs/flags/ru.svg" alt="" width="21" height="14">&nbsp;Russian ·
+  <img src="docs/flags/uk.svg" alt="" width="21" height="14">&nbsp;Ukrainian ·
+  <img src="docs/flags/zh-Hans.svg" alt="" width="21" height="14">&nbsp;Chinese&nbsp;(simplified) ·
+  <img src="docs/flags/zh-Hant.svg" alt="" width="21" height="14">&nbsp;Chinese&nbsp;(traditional) ·
+  <img src="docs/flags/ja.svg" alt="" width="21" height="14">&nbsp;Japanese ·
+  <img src="docs/flags/ko.svg" alt="" width="21" height="14">&nbsp;Korean
 
 <p align="center">
   <img src="docs/menus-en.jpg" alt="The main menu, the category filter and the menu for tagging a wallpaper">

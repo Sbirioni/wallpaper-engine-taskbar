@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="README.md">English</a> · <a href="README.ru.md">Русский</a> · <b>Українська</b>
+  <img src="docs/flags/en.svg" alt="" width="21" height="14">&nbsp;<a href="README.md">English</a> · <img src="docs/flags/ru.svg" alt="" width="21" height="14">&nbsp;<a href="README.ru.md">Русский</a> · <img src="docs/flags/uk.svg" alt="" width="21" height="14">&nbsp;<b>Українська</b>
 </p>
 
 <p align="center">
@@ -28,7 +28,7 @@
 ## Можливості
 
 <p align="center">
-  <img src="docs/features-uk.webp" alt="Плитки можливостей: мініплеєр, перегляд при наведенні, анімація зміни, власні категорії, три рівні, швидкі дії, завжди на місці, компактний режим">
+  <img src="docs/features-uk.webp" alt="Плитки можливостей: мініплеєр, перегляд при наведенні, анімація зміни, власні категорії, три рівні, швидкі дії, завжди на місці, компактний режим, 15 мов">
 </p>
 
 <details>
@@ -42,7 +42,22 @@
 - **Швидкі дії**: випадкові шпалери, перезавантаження завислих, звук, сторінка в Майстерні й папка шпалер
 - **Завжди на місці**: не зникає після кліку по панелі та з відкритим «Пуском», ховається в повноекранних іграх
 - **Компактний режим**: лише обкладинка й кнопки. Віджет можна рухати вздовж панелі
-- **15 мов**: англійська, німецька, іспанська, французька, італійська, польська, португальська, турецька, чеська, російська, українська, китайська (спрощена й традиційна), японська та корейська. Віджет бере мову Windows, іншу можна вибрати в меню **Мова…**
+- **15 мов**. Віджет бере мову Windows, іншу можна вибрати в меню **Мова…**<br>
+  <img src="docs/flags/en.svg" alt="" width="21" height="14">&nbsp;англійська ·
+  <img src="docs/flags/de.svg" alt="" width="21" height="14">&nbsp;німецька ·
+  <img src="docs/flags/es.svg" alt="" width="21" height="14">&nbsp;іспанська ·
+  <img src="docs/flags/fr.svg" alt="" width="21" height="14">&nbsp;французька ·
+  <img src="docs/flags/it.svg" alt="" width="21" height="14">&nbsp;італійська ·
+  <img src="docs/flags/pl.svg" alt="" width="21" height="14">&nbsp;польська ·
+  <img src="docs/flags/pt.svg" alt="" width="21" height="14">&nbsp;португальська ·
+  <img src="docs/flags/tr.svg" alt="" width="21" height="14">&nbsp;турецька ·
+  <img src="docs/flags/cs.svg" alt="" width="21" height="14">&nbsp;чеська ·
+  <img src="docs/flags/ru.svg" alt="" width="21" height="14">&nbsp;російська ·
+  <img src="docs/flags/uk.svg" alt="" width="21" height="14">&nbsp;українська ·
+  <img src="docs/flags/zh-Hans.svg" alt="" width="21" height="14">&nbsp;китайська&nbsp;(спрощена) ·
+  <img src="docs/flags/zh-Hant.svg" alt="" width="21" height="14">&nbsp;китайська&nbsp;(традиційна) ·
+  <img src="docs/flags/ja.svg" alt="" width="21" height="14">&nbsp;японська ·
+  <img src="docs/flags/ko.svg" alt="" width="21" height="14">&nbsp;корейська
 
 <p align="center">
   <img src="docs/menus-uk.jpg" alt="Головне меню, фільтр категорій і меню позначення шпалер">

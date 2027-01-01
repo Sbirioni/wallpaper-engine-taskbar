@@ -777,6 +777,43 @@ float3 draw(float2 uv, float2 c, float s) {";
     [DllImport("d3dcompiler_47.dll")] static extern int D3DCompile(byte[] text, IntPtr length, [MarshalAs(UnmanagedType.LPStr)] string name, IntPtr defines, IntPtr include, [MarshalAs(UnmanagedType.LPStr)] string entry, [MarshalAs(UnmanagedType.LPStr)] string target, uint flags, uint flags2, out IBlob code, out IBlob errors);
 }
 
+// Windows has no flag characters, so the flags are drawn: "colour path|colour path" on 30 x 20.
+static class Flags
+{
+    static readonly Dictionary<string, string> All = new Dictionary<string, string>
+    {
+        { "en", "#012169 M0,0 30,0 30,20 0,20Z|#FFFFFF M13.89,11.66 -4.44,-0.55 -2.22,-3.88 16.11,8.34ZM13.89,8.34 32.22,-3.88 34.44,-0.55 16.11,11.66ZM16.11,8.34 34.44,20.55 32.22,23.88 13.89,11.66ZM16.11,11.66 -2.22,23.88 -4.44,20.55 13.89,8.34Z|#C8102E M14.26,11.11 -4.07,-1.11 -3.33,-2.22 15,10ZM14.26,8.89 32.59,-3.33 33.33,-2.22 15,10ZM15.74,8.89 34.07,21.11 33.33,22.22 15,10ZM15.74,11.11 -2.59,23.33 -3.33,22.22 15,10Z|#FFFFFF M11.67,0 18.33,0 18.33,20 11.67,20ZM0,6.67 30,6.67 30,13.33 0,13.33Z|#C8102E M13,0 17,0 17,20 13,20ZM0,8 30,8 30,12 0,12Z" },
+        { "de", "#000000 M0,0 30,0 30,20 0,20Z|#DD0000 M0,6.67 30,6.67 30,20 0,20Z|#FFCE00 M0,13.33 30,13.33 30,20 0,20Z" },
+        { "es", "#AA151B M0,0 30,0 30,20 0,20Z|#F1BF00 M0,5 30,5 30,15 0,15Z" },
+        { "fr", "#0055A4 M0,0 30,0 30,20 0,20Z|#FFFFFF M10,0 30,0 30,20 10,20Z|#EF4135 M20,0 30,0 30,20 20,20Z" },
+        { "it", "#009246 M0,0 30,0 30,20 0,20Z|#FFFFFF M10,0 30,0 30,20 10,20Z|#CE2B37 M20,0 30,0 30,20 20,20Z" },
+        { "pl", "#FFFFFF M0,0 30,0 30,20 0,20Z|#DC143C M0,10 30,10 30,20 0,20Z" },
+        { "pt", "#009C3B M0,0 30,0 30,20 0,20Z|#FFDF00 M2.4,10 15,2.4 27.6,10 15,17.6Z|#002776 M10,10A5,5 0 1 1 20,10A5,5 0 1 1 10,10Z|#FFFFFF M19.77,11.49 18.79,10.7 17.68,10 16.49,9.43 15.31,9.02 14.08,8.74 12.78,8.59 11.46,8.59 10.22,8.73 10.65,7.59 11.9,7.5 13.15,7.54 14.39,7.7 15.54,7.97 16.73,8.37 17.87,8.89 18.95,9.52 19.96,10.25Z" },
+        { "tr", "#E30A17 M0,0 30,0 30,20 0,20Z|#FFFFFF M5,10A5,5 0 1 1 15,10A5,5 0 1 1 5,10Z|#E30A17 M7.25,10A4,4 0 1 1 15.25,10A4,4 0 1 1 7.25,10Z|#FFFFFF M13.9,10 15.63,9.44 15.63,7.62 16.7,9.09 18.42,8.53 17.35,10 18.42,11.47 16.7,10.91 15.63,12.38 15.63,10.56Z" },
+        { "cs", "#FFFFFF M0,0 30,0 30,20 0,20Z|#D7141A M0,10 30,10 30,20 0,20Z|#11457E M0,0 15,10 0,20Z" },
+        { "ru", "#FFFFFF M0,0 30,0 30,20 0,20Z|#0039A6 M0,6.67 30,6.67 30,20 0,20Z|#D52B1E M0,13.33 30,13.33 30,20 0,20Z" },
+        { "uk", "#0057B7 M0,0 30,0 30,20 0,20Z|#FFD700 M0,10 30,10 30,20 0,20Z" },
+        { "zh-Hans", "#EE1C25 M0,0 30,0 30,20 0,20Z|#FFFF00 M5,2 5.67,4.07 7.85,4.07 6.09,5.35 6.76,7.43 5,6.15 3.24,7.43 3.91,5.35 2.15,4.07 4.33,4.07ZM9.14,2.51 9.62,1.97 9.25,1.34 9.91,1.63 10.39,1.08 10.33,1.8 11,2.09 10.29,2.25 10.22,2.97 9.85,2.35ZM11.01,4.14 11.66,3.82 11.56,3.1 12.07,3.62 12.72,3.3 12.38,3.95 12.88,4.47 12.17,4.34 11.83,4.99 11.73,4.27ZM11.04,6.73 11.76,6.7 11.96,6 12.21,6.68 12.94,6.66 12.37,7.1 12.62,7.79 12.01,7.38 11.44,7.83 11.64,7.13ZM9.22,8.38 9.9,8.63 10.35,8.06 10.32,8.79 11,9.05 10.3,9.24 10.26,9.96 9.87,9.36 9.16,9.55 9.62,8.98Z" },
+        { "zh-Hant", "#FE0000 M0,0 30,0 30,20 0,20Z|#000095 M0,0 15,0 15,10 0,10Z|#FFFFFF M7.5,1.25 8.03,3.01 9.38,1.75 8.96,3.54 10.75,3.12 9.49,4.47 11.25,5 9.49,5.53 10.75,6.88 8.96,6.46 9.38,8.25 8.03,6.99 7.5,8.75 6.97,6.99 5.63,8.25 6.04,6.46 4.25,6.88 5.51,5.53 3.75,5 5.51,4.47 4.25,3.12 6.04,3.54 5.62,1.75 6.97,3.01Z|#000095 M5.37,5A2.13,2.13 0 1 1 9.63,5A2.13,2.13 0 1 1 5.37,5Z|#FFFFFF M5.62,5A1.88,1.88 0 1 1 9.38,5A1.88,1.88 0 1 1 5.62,5Z" },
+        { "ja", "#FFFFFF M0,0 30,0 30,20 0,20Z|#BC002D M9,10A6,6 0 1 1 21,10A6,6 0 1 1 9,10Z" },
+        { "ko", "#FFFFFF M0,0 30,0 30,20 0,20Z|#0047A0 M10,10A5,5 0 1 1 20,10A5,5 0 1 1 10,10Z|#CD2E3A M10.84,7.23A5,5 0 0 1 19.16,12.77A2.5,2.5 0 0 0 15,10A2.5,2.5 0 0 1 10.84,7.23Z|#000000 M7.37,7.92 6.67,7.45 9.45,3.29 10.15,3.76ZM6.33,7.23 5.63,6.76 8.41,2.6 9.11,3.07ZM5.29,6.53 4.59,6.07 7.37,1.91 8.07,2.37ZM19.85,3.76 20.55,3.29 21.82,5.2 21.12,5.67ZM21.36,6.01 22.06,5.55 23.33,7.45 22.63,7.92ZM20.89,3.07 21.59,2.6 24.37,6.76 23.67,7.23ZM21.93,2.37 22.63,1.91 23.9,3.81 23.2,4.28ZM23.44,4.63 24.14,4.16 25.41,6.07 24.71,6.53ZM10.15,16.24 9.45,16.71 6.67,12.55 7.37,12.08ZM9.11,16.93 8.41,17.4 7.14,15.49 7.84,15.03ZM7.6,14.68 6.9,15.14 5.63,13.24 6.33,12.77ZM8.07,17.63 7.37,18.09 4.59,13.93 5.29,13.47ZM22.63,12.08 23.33,12.55 22.06,14.45 21.36,13.99ZM21.12,14.33 21.82,14.8 20.55,16.71 19.85,16.24ZM23.67,12.77 24.37,13.24 23.1,15.14 22.4,14.68ZM22.16,15.03 22.86,15.49 21.59,17.4 20.89,16.93ZM24.71,13.47 25.41,13.93 24.14,15.84 23.44,15.37ZM23.2,15.72 23.9,16.19 22.63,18.09 21.93,17.63Z" }
+    };
+
+    // null for a language without a flag
+    public static FrameworkElement Get(string language)
+    {
+        string text;
+        if (!All.TryGetValue(language, out text)) return null;
+        var flag = new DrawingGroup { ClipGeometry = new RectangleGeometry(new Rect(0, 0, 30, 20)) };
+        foreach (var part in text.Split('|'))
+        {
+            var at = part.IndexOf(' ');
+            flag.Children.Add(new GeometryDrawing((Brush)new BrushConverter().ConvertFromInvariantString(part.Substring(0, at)), null, Geometry.Parse("F1 " + part.Substring(at + 1))));
+        }
+        return new Border { Width = 24, Height = 16, CornerRadius = new CornerRadius(2.5), Background = new DrawingBrush(flag), BorderBrush = new SolidColorBrush(Color.FromArgb(0x50, 0x80, 0x80, 0x80)), BorderThickness = new Thickness(1) };
+    }
+}
+
 class Widget : Window
 {
     static string T(string english) { return Text.T(english); }
@@ -984,7 +1021,12 @@ class Widget : Window
         return item;
     }
 
-    void Check(string text, bool on, bool enabled, Action run) { Add(null, text, enabled, run).IsChecked = on; }
+    MenuItem Check(string text, bool on, bool enabled, Action run)
+    {
+        var item = Add(null, text, enabled, run);
+        item.IsChecked = on;
+        return item;
+    }
     void Line() { menu.Items.Add(new Separator()); }
 
     void NewMenu()
@@ -1085,9 +1127,10 @@ class Widget : Window
     {
         NewMenu();
         var saved = Settings.Get("Language", "");
-        Action<string, string> pick = (text, language) => Check(text, saved == language, true, () => { Settings.Save("Language", language); Restart(); });
+        Func<string, string, MenuItem> pick = (text, language) => Check(text, saved == language, true, () => { Settings.Save("Language", language); Restart(); });
         pick(T("Same as Windows"), "");
-        foreach (var language in Text.Languages) pick(new CultureInfo(language).NativeName, language);
+        Line();
+        foreach (var language in Text.Languages) pick(new CultureInfo(language).NativeName, language).Icon = Flags.Get(language);
         PopUp();
     }
 
@@ -1151,13 +1194,15 @@ class Widget : Window
           <ControlTemplate TargetType='MenuItem'>
             <Border x:Name='row' Background='Transparent' CornerRadius='4' Height='29' Margin='4,0'>
               <Grid>
-                <Grid.ColumnDefinitions><ColumnDefinition Width='30'/><ColumnDefinition/></Grid.ColumnDefinitions>
+                <Grid.ColumnDefinitions><ColumnDefinition Width='30'/><ColumnDefinition Width='Auto'/><ColumnDefinition/></Grid.ColumnDefinitions>
                 <TextBlock x:Name='icon' Text='{TemplateBinding Tag}' FontFamily='Segoe MDL2 Assets' FontSize='12' Foreground='#9A9A9A' HorizontalAlignment='Center' VerticalAlignment='Center'/>
                 <Ellipse x:Name='dot' Width='6' Height='6' Fill='#0A84FF' Visibility='Collapsed'/>
-                <ContentPresenter Grid.Column='1' ContentSource='Header' VerticalAlignment='Center' Margin='0,0,18,1'/>
+                <ContentPresenter x:Name='picture' Grid.Column='1' ContentSource='Icon' VerticalAlignment='Center' Margin='0,0,10,0'/>
+                <ContentPresenter Grid.Column='2' ContentSource='Header' VerticalAlignment='Center' Margin='0,0,18,1'/>
               </Grid>
             </Border>
             <ControlTemplate.Triggers>
+              <Trigger Property='Icon' Value='{x:Null}'><Setter TargetName='picture' Property='Visibility' Value='Collapsed'/></Trigger>
               <Trigger Property='IsChecked' Value='True'><Setter TargetName='dot' Property='Visibility' Value='Visible'/></Trigger>
               <Trigger Property='IsHighlighted' Value='True'>
                 <Setter TargetName='row' Property='Background' Value='#2E2E32'/>

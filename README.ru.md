@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="README.md">English</a> · <b>Русский</b> · <a href="README.uk.md">Українська</a>
+  <img src="docs/flags/en.svg" alt="" width="21" height="14">&nbsp;<a href="README.md">English</a> · <img src="docs/flags/ru.svg" alt="" width="21" height="14">&nbsp;<b>Русский</b> · <img src="docs/flags/uk.svg" alt="" width="21" height="14">&nbsp;<a href="README.uk.md">Українська</a>
 </p>
 
 <p align="center">
@@ -28,7 +28,7 @@
 ## Возможности
 
 <p align="center">
-  <img src="docs/features-ru.webp" alt="Плитки возможностей: мини-плеер, превью при наведении, анимация смены, свои категории, три уровня, быстрые действия, всегда на месте, компактный режим">
+  <img src="docs/features-ru.webp" alt="Плитки возможностей: мини-плеер, превью при наведении, анимация смены, свои категории, три уровня, быстрые действия, всегда на месте, компактный режим, 15 языков">
 </p>
 
 <details>
@@ -42,7 +42,22 @@
 - **Быстрые действия**: случайные обои, перезагрузка зависших, звук, страница в Мастерской и папка обоев
 - **Всегда на месте**: не пропадает при клике по панели и при открытом «Пуске», прячется в полноэкранных играх
 - **Компактный режим**: только обложка и кнопки. Виджет можно двигать вдоль панели
-- **15 языков**: английский, немецкий, испанский, французский, итальянский, польский, португальский, турецкий, чешский, русский, украинский, китайский (упрощённый и традиционный), японский и корейский. Виджет берёт язык Windows, другой можно выбрать в меню **Язык…**
+- **15 языков**. Виджет берёт язык Windows, другой можно выбрать в меню **Язык…**<br>
+  <img src="docs/flags/en.svg" alt="" width="21" height="14">&nbsp;английский ·
+  <img src="docs/flags/de.svg" alt="" width="21" height="14">&nbsp;немецкий ·
+  <img src="docs/flags/es.svg" alt="" width="21" height="14">&nbsp;испанский ·
+  <img src="docs/flags/fr.svg" alt="" width="21" height="14">&nbsp;французский ·
+  <img src="docs/flags/it.svg" alt="" width="21" height="14">&nbsp;итальянский ·
+  <img src="docs/flags/pl.svg" alt="" width="21" height="14">&nbsp;польский ·
+  <img src="docs/flags/pt.svg" alt="" width="21" height="14">&nbsp;португальский ·
+  <img src="docs/flags/tr.svg" alt="" width="21" height="14">&nbsp;турецкий ·
+  <img src="docs/flags/cs.svg" alt="" width="21" height="14">&nbsp;чешский ·
+  <img src="docs/flags/ru.svg" alt="" width="21" height="14">&nbsp;русский ·
+  <img src="docs/flags/uk.svg" alt="" width="21" height="14">&nbsp;украинский ·
+  <img src="docs/flags/zh-Hans.svg" alt="" width="21" height="14">&nbsp;китайский&nbsp;(упрощённый) ·
+  <img src="docs/flags/zh-Hant.svg" alt="" width="21" height="14">&nbsp;китайский&nbsp;(традиционный) ·
+  <img src="docs/flags/ja.svg" alt="" width="21" height="14">&nbsp;японский ·
+  <img src="docs/flags/ko.svg" alt="" width="21" height="14">&nbsp;корейский
 
 <p align="center">
   <img src="docs/menus-ru.jpg" alt="Главное меню, фильтр категорий и меню разметки обоев">
