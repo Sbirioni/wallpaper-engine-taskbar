@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/flags/en.svg" alt="" width="21" height="14">&nbsp;<a href="README.md">English</a> · <img src="docs/flags/ru.svg" alt="" width="21" height="14">&nbsp;<a href="README.ru.md">Русский</a> · <img src="docs/flags/uk.svg" alt="" width="21" height="14">&nbsp;<b>Українська</b>
+  <img src="docs/flags/en.svg" alt="" width="21" height="14">&nbsp;<a href="README.md">English</a> · <img src="docs/flags/uk.svg" alt="" width="21" height="14">&nbsp;<b>Українська</b> · <img src="docs/flags/ru.svg" alt="" width="21" height="14">&nbsp;<a href="README.ru.md">Русский</a>
 </p>
 
 <p align="center">
@@ -37,7 +37,7 @@
 - **Мініплеєр**: назва, обкладинка, кнопки назад, пауза й вперед на панелі завдань. Плейлист не потрібен
 - **Анімація зміни**: 14 вбудованих анімацій або випадкова, з будь-якою категорією
 - **Власні категорії**: створюй свої, додавай шпалери одразу до кількох і гортай лише всередині обраної
-- **Три рівні**: звичайні, сексуальні та відверті, щоб частина шпалер не траплялася під час перемикання
+- **Три рівні**: G, PG13 і R, назви як у Wallpaper Engine, щоб частина шпалер не траплялася під час перемикання
 - **Перегляд при наведенні**: велика картинка поточних шпалер
 - **Швидкі дії**: випадкові шпалери, перезавантаження завислих, звук, сторінка в Майстерні й папка шпалер
 - **Завжди на місці**: не зникає після кліку по панелі та з відкритим «Пуском», ховається в повноекранних іграх
@@ -52,8 +52,8 @@
   <img src="docs/flags/pt.svg" alt="" width="21" height="14">&nbsp;португальська ·
   <img src="docs/flags/tr.svg" alt="" width="21" height="14">&nbsp;турецька ·
   <img src="docs/flags/cs.svg" alt="" width="21" height="14">&nbsp;чеська ·
-  <img src="docs/flags/ru.svg" alt="" width="21" height="14">&nbsp;російська<br>
-  <img src="docs/flags/uk.svg" alt="" width="21" height="14">&nbsp;українська ·
+  <img src="docs/flags/uk.svg" alt="" width="21" height="14">&nbsp;українська<br>
+  <img src="docs/flags/ru.svg" alt="" width="21" height="14">&nbsp;російська ·
   <img src="docs/flags/zh-Hans.svg" alt="" width="21" height="14">&nbsp;китайська&nbsp;(спрощена) ·
   <img src="docs/flags/zh-Hant.svg" alt="" width="21" height="14">&nbsp;китайська&nbsp;(традиційна) ·
   <img src="docs/flags/ja.svg" alt="" width="21" height="14">&nbsp;японська ·

@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping! Issues and pull requests are fine in English, Russian or Ukrainian.
+Thanks for helping! Issues and pull requests are fine in English, Ukrainian or Russian.
 
 ## Change the code
 
@@ -15,7 +15,7 @@ For a large change, open an issue first so we can agree on it.
 
 All texts are in the `Text` class at the top of the source file. Copy one language block in `All`, change its code and translate the texts. Keep their order: it is the order of the `English` list. The self-check fails with `7` if a text is missing.
 
-Only the English, Russian and Ukrainian texts are in everyday use so far. If something sounds wrong in your language, please correct it.
+Only the English, Ukrainian and Russian texts are in everyday use so far. If something sounds wrong in your language, please correct it.
 
 ## Good first tasks
 

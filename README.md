@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/flags/en.svg" alt="" width="21" height="14">&nbsp;<b>English</b> · <img src="docs/flags/ru.svg" alt="" width="21" height="14">&nbsp;<a href="README.ru.md">Русский</a> · <img src="docs/flags/uk.svg" alt="" width="21" height="14">&nbsp;<a href="README.uk.md">Українська</a>
+  <img src="docs/flags/en.svg" alt="" width="21" height="14">&nbsp;<b>English</b> · <img src="docs/flags/uk.svg" alt="" width="21" height="14">&nbsp;<a href="README.uk.md">Українська</a> · <img src="docs/flags/ru.svg" alt="" width="21" height="14">&nbsp;<a href="README.ru.md">Русский</a>
 </p>
 
 <p align="center">
@@ -37,7 +37,7 @@ See what is playing, go to the previous or next wallpaper, pause it or filter by
 - **Mini player**: title, cover, previous, pause and next on the taskbar. No playlist needed
 - **Animated switching**: 14 built-in animations or a random one, with any category
 - **Your categories**: make your own, put a wallpaper in several, and switch only within the one you choose
-- **Three levels**: ordinary, suggestive and explicit, to keep some wallpapers out of the rotation
+- **Three levels**: G, PG13 and R, named as in Wallpaper Engine, to keep some wallpapers out of the rotation
 - **Preview on hover**: a large picture of the current wallpaper
 - **Quick actions**: random wallpaper, reload a stuck one, mute, open its Workshop page or folder
 - **Stays in place**: does not vanish when you click the taskbar or open Start, and hides in full-screen games
@@ -52,8 +52,8 @@ See what is playing, go to the previous or next wallpaper, pause it or filter by
   <img src="docs/flags/pt.svg" alt="" width="21" height="14">&nbsp;Portuguese ·
   <img src="docs/flags/tr.svg" alt="" width="21" height="14">&nbsp;Turkish ·
   <img src="docs/flags/cs.svg" alt="" width="21" height="14">&nbsp;Czech ·
-  <img src="docs/flags/ru.svg" alt="" width="21" height="14">&nbsp;Russian<br>
-  <img src="docs/flags/uk.svg" alt="" width="21" height="14">&nbsp;Ukrainian ·
+  <img src="docs/flags/uk.svg" alt="" width="21" height="14">&nbsp;Ukrainian<br>
+  <img src="docs/flags/ru.svg" alt="" width="21" height="14">&nbsp;Russian ·
   <img src="docs/flags/zh-Hans.svg" alt="" width="21" height="14">&nbsp;Chinese&nbsp;(simplified) ·
   <img src="docs/flags/zh-Hant.svg" alt="" width="21" height="14">&nbsp;Chinese&nbsp;(traditional) ·
   <img src="docs/flags/ja.svg" alt="" width="21" height="14">&nbsp;Japanese ·

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/flags/en.svg" alt="" width="21" height="14">&nbsp;<a href="README.md">English</a> · <img src="docs/flags/ru.svg" alt="" width="21" height="14">&nbsp;<b>Русский</b> · <img src="docs/flags/uk.svg" alt="" width="21" height="14">&nbsp;<a href="README.uk.md">Українська</a>
+  <img src="docs/flags/en.svg" alt="" width="21" height="14">&nbsp;<a href="README.md">English</a> · <img src="docs/flags/uk.svg" alt="" width="21" height="14">&nbsp;<a href="README.uk.md">Українська</a> · <img src="docs/flags/ru.svg" alt="" width="21" height="14">&nbsp;<b>Русский</b>
 </p>
 
 <p align="center">
@@ -37,7 +37,7 @@
 - **Мини-плеер**: название, обложка, кнопки назад, пауза и вперёд на панели задач. Плейлист не нужен
 - **Анимация смены**: 14 встроенных анимаций или случайная, с любой категорией
 - **Свои категории**: создавай свои, добавляй обои сразу в несколько и листай только внутри выбранной
-- **Три уровня**: обычные, сексуальные и откровенные, чтобы часть обоев не попадалась при переключении
+- **Три уровня**: 0+, 12+ и 18+, названия как в Wallpaper Engine, чтобы часть обоев не попадалась при переключении
 - **Превью при наведении**: большая картинка текущих обоев
 - **Быстрые действия**: случайные обои, перезагрузка зависших, звук, страница в Мастерской и папка обоев
 - **Всегда на месте**: не пропадает при клике по панели и при открытом «Пуске», прячется в полноэкранных играх
@@ -52,8 +52,8 @@
   <img src="docs/flags/pt.svg" alt="" width="21" height="14">&nbsp;португальский ·
   <img src="docs/flags/tr.svg" alt="" width="21" height="14">&nbsp;турецкий ·
   <img src="docs/flags/cs.svg" alt="" width="21" height="14">&nbsp;чешский ·
-  <img src="docs/flags/ru.svg" alt="" width="21" height="14">&nbsp;русский<br>
-  <img src="docs/flags/uk.svg" alt="" width="21" height="14">&nbsp;украинский ·
+  <img src="docs/flags/uk.svg" alt="" width="21" height="14">&nbsp;украинский<br>
+  <img src="docs/flags/ru.svg" alt="" width="21" height="14">&nbsp;русский ·
   <img src="docs/flags/zh-Hans.svg" alt="" width="21" height="14">&nbsp;китайский&nbsp;(упрощённый) ·
   <img src="docs/flags/zh-Hant.svg" alt="" width="21" height="14">&nbsp;китайский&nbsp;(традиционный) ·
   <img src="docs/flags/ja.svg" alt="" width="21" height="14">&nbsp;японский ·
