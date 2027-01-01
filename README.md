@@ -47,12 +47,12 @@ See what is playing, go to the previous or next wallpaper, pause it or filter by
   <img src="docs/flags/de.svg" alt="" width="21" height="14">&nbsp;German ·
   <img src="docs/flags/es.svg" alt="" width="21" height="14">&nbsp;Spanish ·
   <img src="docs/flags/fr.svg" alt="" width="21" height="14">&nbsp;French ·
-  <img src="docs/flags/it.svg" alt="" width="21" height="14">&nbsp;Italian ·
+  <img src="docs/flags/it.svg" alt="" width="21" height="14">&nbsp;Italian<br>
   <img src="docs/flags/pl.svg" alt="" width="21" height="14">&nbsp;Polish ·
   <img src="docs/flags/pt.svg" alt="" width="21" height="14">&nbsp;Portuguese ·
   <img src="docs/flags/tr.svg" alt="" width="21" height="14">&nbsp;Turkish ·
   <img src="docs/flags/cs.svg" alt="" width="21" height="14">&nbsp;Czech ·
-  <img src="docs/flags/ru.svg" alt="" width="21" height="14">&nbsp;Russian ·
+  <img src="docs/flags/ru.svg" alt="" width="21" height="14">&nbsp;Russian<br>
   <img src="docs/flags/uk.svg" alt="" width="21" height="14">&nbsp;Ukrainian ·
   <img src="docs/flags/zh-Hans.svg" alt="" width="21" height="14">&nbsp;Chinese&nbsp;(simplified) ·
   <img src="docs/flags/zh-Hant.svg" alt="" width="21" height="14">&nbsp;Chinese&nbsp;(traditional) ·

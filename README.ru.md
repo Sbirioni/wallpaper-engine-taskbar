@@ -47,12 +47,12 @@
   <img src="docs/flags/de.svg" alt="" width="21" height="14">&nbsp;немецкий ·
   <img src="docs/flags/es.svg" alt="" width="21" height="14">&nbsp;испанский ·
   <img src="docs/flags/fr.svg" alt="" width="21" height="14">&nbsp;французский ·
-  <img src="docs/flags/it.svg" alt="" width="21" height="14">&nbsp;итальянский ·
+  <img src="docs/flags/it.svg" alt="" width="21" height="14">&nbsp;итальянский<br>
   <img src="docs/flags/pl.svg" alt="" width="21" height="14">&nbsp;польский ·
   <img src="docs/flags/pt.svg" alt="" width="21" height="14">&nbsp;португальский ·
   <img src="docs/flags/tr.svg" alt="" width="21" height="14">&nbsp;турецкий ·
   <img src="docs/flags/cs.svg" alt="" width="21" height="14">&nbsp;чешский ·
-  <img src="docs/flags/ru.svg" alt="" width="21" height="14">&nbsp;русский ·
+  <img src="docs/flags/ru.svg" alt="" width="21" height="14">&nbsp;русский<br>
   <img src="docs/flags/uk.svg" alt="" width="21" height="14">&nbsp;украинский ·
   <img src="docs/flags/zh-Hans.svg" alt="" width="21" height="14">&nbsp;китайский&nbsp;(упрощённый) ·
   <img src="docs/flags/zh-Hant.svg" alt="" width="21" height="14">&nbsp;китайский&nbsp;(традиционный) ·
