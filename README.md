@@ -37,7 +37,7 @@ See what is playing, go to the previous or next wallpaper, pause it or filter by
 - **Mini player**: title, cover, previous, pause and next on the taskbar. No playlist needed
 - **Animated switching**: 14 built-in animations or a random one, with any category
 - **Your categories**: make your own, put a wallpaper in several, and switch only within the one you choose
-- **Three levels**: G, PG13 and R, named as in Wallpaper Engine, to keep some wallpapers out of the rotation
+- **Three levels**: G, PG13 and R. They come from Wallpaper Engine, and you can change any wallpaper's level. Keeps some wallpapers out of the rotation
 - **Preview on hover**: a large picture of the current wallpaper
 - **Quick actions**: random wallpaper, reload a stuck one, mute, open its Workshop page or folder
 - **Stays in place**: does not vanish when you click the taskbar or open Start, and hides in full-screen games
