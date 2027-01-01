@@ -42,6 +42,7 @@ See what is playing, go to the previous or next wallpaper, pause it or filter by
 - **Quick actions**: random wallpaper, reload a stuck one, mute, open its Workshop page or folder
 - **Stays in place**: does not vanish when you click the taskbar or open Start, and hides in full-screen games
 - **Compact mode**: cover and buttons only. The widget can be moved along the taskbar
+- **Fits other taskbars**: stands beside a dock made by a mod, such as Mac Island & Dock, and hides with it. On a transparent bar it gets its own background. It also works without the taskbar, anywhere on the screen
 - **15 languages**. The widget follows the language of Windows. Choose another one under **Language…**<br>
   <img src="docs/flags/en.svg" alt="" width="21" height="14">&nbsp;English ·
   <img src="docs/flags/de.svg" alt="" width="21" height="14">&nbsp;German ·
@@ -77,7 +78,7 @@ You need **Windows 11 or 10** and **Wallpaper Engine from Steam**.
 > The exe is not signed, so Windows may warn about an unknown publisher. You can also [build it yourself](#build): it is one source file.
 
 > [!TIP]
-> The widget starts next to the clock. To move it, use **Move left** and **Move right** in its menu. On a small screen turn on **Compact mode**.
+> The widget starts next to the clock. To move it, drag it with the mouse or use **Move left** and **Move right** in its menu. With a different taskbar or dock, see **Place…** there: automatic, on the taskbar or anywhere on the screen. On a small screen turn on **Compact mode**.
 
 ### Animated switching
 
@@ -99,6 +100,8 @@ Categories are kept in `categories.json` next to the exe. To rename or delete on
 
 - Only the first monitor, and only a taskbar at the bottom or the top
 - Only Workshop wallpapers, not your own projects
+- Docks differ from mod to mod. Only Mac Island & Dock was tried for real. If yours does not fit, set the widget up under **Place…**
+- Some docks that hide themselves go as soon as the mouse moves onto the widget. The widget stays until the mouse leaves it
 - Wallpaper Engine does not report pause and mute, so the widget only knows about the changes it made itself
 - Tested on one computer with Windows 11. Windows 10 and other screen sizes were only simulated. If something is wrong on yours, please [report it](https://github.com/Sbirioni/wallpaper-engine-taskbar/issues/new/choose)
 

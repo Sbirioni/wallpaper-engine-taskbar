@@ -38,7 +38,7 @@ static class Text
         "Open Wallpaper Engine", "Animation…", "No animation", "As in the mod",
         "Fade", "Circle", "Slide", "Zoom", "Ink", "Slash", "Whip",
         "Glitch", "Hyperspace", "Burn", "Freeze", "Dust", "Anime", "Breathe", "Random animation",
-        "Compact mode", "Preview on hover", "Start with Windows", "Move left", "Move right",
+        "Compact mode", "Preview on hover", "Start with Windows", "Move left", "Move right", "Place…", "Automatic", "On the taskbar", "Anywhere: drag it", "Background",
         "Language…", "Same as Windows", "Restart widget", "Close widget",
         "All", "No category", "Any", "G - All ages", "PG13 - Parental guidance", "R - Mature"
     };
@@ -52,7 +52,7 @@ static class Text
             "Wallpaper Engine öffnen", "Animation…", "Keine Animation", "Wie im Mod",
             "Überblenden", "Kreis", "Schieben", "Zoom", "Tinte", "Schnitt", "Wirbel",
             "Glitch", "Hyperraum", "Verbrennen", "Vereisen", "Staub", "Anime", "Atmen", "Zufällige Animation",
-            "Kompakter Modus", "Vorschau beim Daraufzeigen", "Mit Windows starten", "Nach links verschieben", "Nach rechts verschieben",
+            "Kompakter Modus", "Vorschau beim Daraufzeigen", "Mit Windows starten", "Nach links verschieben", "Nach rechts verschieben", "Position…", "Automatisch", "Auf der Taskleiste", "Überall: einfach ziehen", "Hintergrundfläche",
             "Sprache…", "Wie Windows", "Widget neu starten", "Widget schließen",
             "Alle", "Ohne Kategorie", "Beliebig", "Ohne Altersbeschränkung", "12+ / Jugendfrei", "18+ / Nicht jugendfrei" } },
         { "es", new[] {
@@ -62,7 +62,7 @@ static class Text
             "Abrir Wallpaper Engine", "Animación…", "Sin animación", "Como en el mod",
             "Fundido", "Círculo", "Deslizamiento", "Zoom", "Tinta", "Corte", "Giro",
             "Glitch", "Hiperespacio", "Fuego", "Hielo", "Polvo", "Anime", "Respiración", "Animación aleatoria",
-            "Modo compacto", "Vista previa al pasar el cursor", "Iniciar con Windows", "Mover a la izquierda", "Mover a la derecha",
+            "Modo compacto", "Vista previa al pasar el cursor", "Iniciar con Windows", "Mover a la izquierda", "Mover a la derecha", "Posición…", "Automática", "En la barra de tareas", "Donde quieras: arrástralo", "Fondo del widget",
             "Idioma…", "Igual que Windows", "Reiniciar widget", "Cerrar widget",
             "Todos", "Sin categoría", "Cualquiera", "G - Todas las edades", "PG13 - Guía parental", "R - Para adultos" } },
         { "fr", new[] {
@@ -72,7 +72,7 @@ static class Text
             "Ouvrir Wallpaper Engine", "Animation…", "Aucune animation", "Comme dans le mod",
             "Fondu", "Cercle", "Glissement", "Zoom", "Encre", "Entaille", "Tourbillon",
             "Glitch", "Hyperespace", "Combustion", "Givre", "Poussière", "Anime", "Respiration", "Animation aléatoire",
-            "Mode compact", "Aperçu au survol", "Lancer au démarrage de Windows", "Déplacer vers la gauche", "Déplacer vers la droite",
+            "Mode compact", "Aperçu au survol", "Lancer au démarrage de Windows", "Déplacer vers la gauche", "Déplacer vers la droite", "Position…", "Automatique", "Sur la barre des tâches", "N'importe où : fais-le glisser", "Arrière-plan du widget",
             "Langue…", "Comme Windows", "Redémarrer le widget", "Fermer le widget",
             "Tous", "Sans catégorie", "Peu importe", "Pour tout public", "13 ans minimum", "Adulte" } },
         { "it", new[] {
@@ -82,7 +82,7 @@ static class Text
             "Apri Wallpaper Engine", "Animazione…", "Nessuna animazione", "Come nella mod",
             "Dissolvenza", "Cerchio", "Scorrimento", "Zoom", "Inchiostro", "Taglio", "Rotazione",
             "Glitch", "Iperspazio", "Fuoco", "Ghiaccio", "Polvere", "Anime", "Respiro", "Animazione casuale",
-            "Modalità compatta", "Anteprima al passaggio del mouse", "Avvia con Windows", "Sposta a sinistra", "Sposta a destra",
+            "Modalità compatta", "Anteprima al passaggio del mouse", "Avvia con Windows", "Sposta a sinistra", "Sposta a destra", "Posizione…", "Automatica", "Sulla barra delle applicazioni", "Ovunque: trascinalo", "Sfondo del widget",
             "Lingua…", "Come Windows", "Riavvia widget", "Chiudi widget",
             "Tutti", "Senza categoria", "Qualsiasi", "G: tutte le età", "PG13: dai 13 anni", "R: età adulta" } },
         { "pl", new[] {
@@ -92,7 +92,7 @@ static class Text
             "Otwórz Wallpaper Engine", "Animacja…", "Bez animacji", "Jak w modyfikacji",
             "Przenikanie", "Okrąg", "Przesunięcie", "Przybliżenie", "Atrament", "Cięcie", "Wirowanie",
             "Glitch", "Hiperprzestrzeń", "Spalanie", "Zamarzanie", "Pył", "Anime", "Oddech", "Losowa animacja",
-            "Tryb kompaktowy", "Podgląd po najechaniu", "Uruchamiaj z systemem Windows", "Przesuń w lewo", "Przesuń w prawo",
+            "Tryb kompaktowy", "Podgląd po najechaniu", "Uruchamiaj z systemem Windows", "Przesuń w lewo", "Przesuń w prawo", "Położenie…", "Automatyczne", "Na pasku zadań", "Dowolne: przeciągnij", "Tło widżetu",
             "Język…", "Jak w systemie Windows", "Uruchom widżet ponownie", "Zamknij widżet",
             "Wszystkie", "Bez kategorii", "Dowolne", "G – dla każdego", "PG13 – nadzór rodziców", "R – dla dorosłych" } },
         { "pt", new[] {
@@ -102,7 +102,7 @@ static class Text
             "Abrir o Wallpaper Engine", "Animação…", "Sem animação", "Como no mod",
             "Esmaecer", "Círculo", "Deslizar", "Zoom", "Tinta", "Corte", "Giro",
             "Glitch", "Hiperespaço", "Fogo", "Gelo", "Poeira", "Anime", "Respiração", "Animação aleatória",
-            "Modo compacto", "Prévia ao passar o mouse", "Iniciar com o Windows", "Mover para a esquerda", "Mover para a direita",
+            "Modo compacto", "Prévia ao passar o mouse", "Iniciar com o Windows", "Mover para a esquerda", "Mover para a direita", "Posição…", "Automática", "Na barra de tarefas", "Em qualquer lugar: arraste", "Fundo do widget",
             "Idioma…", "Igual ao Windows", "Reiniciar widget", "Fechar widget",
             "Todos", "Sem categoria", "Qualquer um", "Classificação livre", "Recomendado para 13+", "Recomendado para 17+" } },
         { "tr", new[] {
@@ -112,7 +112,7 @@ static class Text
             "Wallpaper Engine'i aç", "Animasyon…", "Animasyon yok", "Moddaki gibi",
             "Solma", "Daire", "Kayma", "Yakınlaştırma", "Mürekkep", "Kesik", "Dönüş",
             "Glitch", "Hiperuzay", "Yanma", "Donma", "Toz", "Anime", "Nefes", "Rastgele animasyon",
-            "Kompakt mod", "Üzerine gelince önizleme", "Windows ile başlat", "Sola taşı", "Sağa taşı",
+            "Kompakt mod", "Üzerine gelince önizleme", "Windows ile başlat", "Sola taşı", "Sağa taşı", "Konum…", "Otomatik", "Görev çubuğunda", "Herhangi bir yer: sürükle", "Widget arka planı",
             "Dil…", "Windows ile aynı", "Widget'ı yeniden başlat", "Widget'ı kapat",
             "Tümü", "Kategorisiz", "Herhangi biri", "G - Tüm yaşlar", "PG13 - Ebeveynle", "R - Yetişkin" } },
         { "cs", new[] {
@@ -122,7 +122,7 @@ static class Text
             "Otevřít Wallpaper Engine", "Animace…", "Bez animace", "Jako v modu",
             "Prolnutí", "Kruh", "Posunutí", "Přiblížení", "Inkoust", "Seknutí", "Roztočení",
             "Glitch", "Hyperprostor", "Spálení", "Zamrznutí", "Prach", "Anime", "Dýchání", "Náhodná animace",
-            "Kompaktní režim", "Náhled při najetí myší", "Spouštět s Windows", "Posunout doleva", "Posunout doprava",
+            "Kompaktní režim", "Náhled při najetí myší", "Spouštět s Windows", "Posunout doleva", "Posunout doprava", "Umístění…", "Automaticky", "Na hlavním panelu", "Kdekoli: přetáhni ho", "Podklad widgetu",
             "Jazyk…", "Podle Windows", "Restartovat widget", "Zavřít widget",
             "Všechna", "Bez kategorie", "Libovolná", "G - Vhodné pro všechny", "PG13 - Od 13 let", "R - Pro dospělé" } },
         { "uk", new[] {
@@ -132,7 +132,7 @@ static class Text
             "Відкрити Wallpaper Engine", "Анімація…", "Без анімації", "Як у моді",
             "Розчинення", "Коло", "Зсув", "Наближення", "Чорнило", "Розріз", "Обертання",
             "Глітч", "Гіперпростір", "Вогонь", "Мороз", "Пил", "Аніме", "Дихання", "Випадкова анімація",
-            "Компактний режим", "Перегляд при наведенні", "Запускати з Windows", "Посунути ліворуч", "Посунути праворуч",
+            "Компактний режим", "Перегляд при наведенні", "Запускати з Windows", "Посунути ліворуч", "Посунути праворуч", "Розташування…", "Автоматично", "На панелі завдань", "Будь-де: перетягни мишкою", "Підкладка",
             "Мова…", "Як у Windows", "Перезапустити віджет", "Закрити віджет",
             "Усі", "Без категорії", "Будь-які", "G — будь-який вік", "PG13 — нагляд батьків", "R — для дорослих" } },
         { "ru", new[] {
@@ -142,7 +142,7 @@ static class Text
             "Открыть Wallpaper Engine", "Анимация…", "Без анимации", "Как в моде",
             "Растворение", "Круг", "Сдвиг", "Приближение", "Чернила", "Разрез", "Вращение",
             "Глитч", "Гиперпространство", "Огонь", "Мороз", "Пыль", "Аниме", "Дыхание", "Случайная анимация",
-            "Компактный режим", "Предпросмотр при наведении", "Запускать с Windows", "Сдвинуть влево", "Сдвинуть вправо",
+            "Компактный режим", "Предпросмотр при наведении", "Запускать с Windows", "Сдвинуть влево", "Сдвинуть вправо", "Расположение…", "Автоматически", "На панели задач", "Где угодно: перетащи мышью", "Подложка",
             "Язык…", "Как в Windows", "Перезапустить виджет", "Закрыть виджет",
             "Все", "Без категории", "Любые", "0+ (для всех возрастов)", "12+ (с ограничениями)", "18+ (для взрослых)" } },
         { "zh-Hans", new[] {
@@ -152,7 +152,7 @@ static class Text
             "打开 Wallpaper Engine", "动画…", "无动画", "与模组一致",
             "淡入淡出", "圆形", "滑动", "缩放", "水墨", "斩击", "旋转",
             "故障", "超空间", "燃烧", "冰冻", "尘埃", "动漫", "呼吸", "随机动画",
-            "紧凑模式", "悬停时预览", "开机时启动", "左移", "右移",
+            "紧凑模式", "悬停时预览", "开机时启动", "左移", "右移", "位置…", "自动", "在任务栏上", "任意位置：拖动即可", "小组件背景",
             "语言…", "与 Windows 相同", "重启小组件", "关闭小组件",
             "全部", "无类别", "不限", "大众级（G）", "家长指导级（PG-13）", "限制级/成人级（R-18）" } },
         { "zh-Hant", new[] {
@@ -162,7 +162,7 @@ static class Text
             "開啟 Wallpaper Engine", "動畫…", "無動畫", "與模組相同",
             "淡入淡出", "圓形", "滑動", "縮放", "水墨", "斬擊", "旋轉",
             "故障", "超空間", "燃燒", "冰凍", "塵埃", "動漫", "呼吸", "隨機動畫",
-            "精簡模式", "滑鼠停留時預覽", "開機時啟動", "向左移", "向右移",
+            "精簡模式", "滑鼠停留時預覽", "開機時啟動", "向左移", "向右移", "位置…", "自動", "在工作列上", "任意位置：拖曳即可", "小工具背景",
             "語言…", "與 Windows 相同", "重新啟動小工具", "關閉小工具",
             "全部", "無類別", "不限", "G - 適合所有年齡層", "PG13 - 家長指導級", "R - 成人分級" } },
         { "ja", new[] {
@@ -172,7 +172,7 @@ static class Text
             "Wallpaper Engine を開く", "アニメーション…", "アニメーションなし", "MOD の設定に従う",
             "フェード", "サークル", "スライド", "ズーム", "インク", "斬撃", "スピン",
             "グリッチ", "ハイパースペース", "燃焼", "凍結", "ダスト", "アニメ", "呼吸", "ランダムなアニメーション",
-            "コンパクトモード", "ホバー時にプレビュー", "Windows と同時に起動", "左へ移動", "右へ移動",
+            "コンパクトモード", "ホバー時にプレビュー", "Windows と同時に起動", "左へ移動", "右へ移動", "位置…", "自動", "タスクバー上", "自由な位置: ドラッグで移動", "ウィジェットの背景",
             "言語…", "Windows と同じ", "ウィジェットを再起動", "ウィジェットを閉じる",
             "すべて", "カテゴリなし", "指定なし", "G - 全年齢対象", "PG13 - 保護者の指導が必要", "R - 成人向け" } },
         { "ko", new[] {
@@ -182,7 +182,7 @@ static class Text
             "Wallpaper Engine 열기", "애니메이션…", "애니메이션 없음", "모드 설정과 동일",
             "페이드", "원", "슬라이드", "확대", "잉크", "베기", "회전",
             "글리치", "하이퍼스페이스", "불태우기", "얼리기", "먼지", "아니메", "숨쉬기", "무작위 애니메이션",
-            "컴팩트 모드", "마우스를 올리면 미리 보기", "Windows 시작 시 실행", "왼쪽으로 이동", "오른쪽으로 이동",
+            "컴팩트 모드", "마우스를 올리면 미리 보기", "Windows 시작 시 실행", "왼쪽으로 이동", "오른쪽으로 이동", "위치…", "자동", "작업 표시줄 위", "원하는 위치: 끌어서 이동", "위젯 배경",
             "언어…", "Windows와 동일", "위젯 다시 시작", "위젯 닫기",
             "모두", "카테고리 없음", "상관없음", "전체 이용가 - 전 연령", "12세 이용가 - 보호자 동반", "청소년 이용불가 - 성인" } }
     };
@@ -1162,6 +1162,14 @@ class Widget : Window
     static string T(string english) { return Text.T(english); }
 
     int offset = Settings.Get("Offset", -1); // from the left edge of the bar; -1: not moved yet, so next to the clock
+    int dockOffset = Settings.Get("DockOffset", -1); // the same while the bar is a dock; -1: right beside it
+    string place = Settings.Get("Place", ""); // "" automatic, "bar" or "free"
+    string plateChoice = Settings.Get("Plate", ""); // "" automatic, "on" or "off"
+    int freeX = Settings.Get("FreeX", int.MinValue), freeY = Settings.Get("FreeY", 0); // in pixels of the screen
+    bool free, unreadable, dockHidden;
+    RECT dock; // the part of the bar that is left when a mod cuts it down to a dock, from the corner of the bar
+    bool Docked { get { return dock.Right > 0; } }
+    readonly Stopwatch noBar = new Stopwatch(), noDock = new Stopwatch();
     double barWidth = SystemParameters.PrimaryScreenWidth;
     static bool light; // the taskbar is light
     int WidthPx { get { return compact ? 140 : 258; } }
@@ -1169,6 +1177,8 @@ class Widget : Window
     readonly TextBlock title = new TextBlock { Foreground = Brushes.White, FontSize = 12, FontWeight = FontWeights.SemiBold, TextTrimming = TextTrimming.CharacterEllipsis };
     readonly TextBlock kind = new TextBlock { Foreground = Gray(0x98), FontSize = 11, TextTrimming = TextTrimming.CharacterEllipsis };
     readonly Border cover = new Border { Width = 38, Height = 38, CornerRadius = new CornerRadius(4), Background = Gray(0x30) };
+    readonly Border plate = new Border { CornerRadius = new CornerRadius(16), BorderThickness = new Thickness(1) };
+    readonly DockPanel root = new DockPanel { Margin = new Thickness(7, -1, 5, -1) };
     readonly Button pause, open, filter;
     string category = Settings.Get("Category", ""), rating = Settings.Get("Rating", "");
     bool Filtered { get { return category != "" || rating != ""; } }
@@ -1212,7 +1222,6 @@ class Widget : Window
         info.Children.Add(text);
         open = MakeButton(info, T("Choose a wallpaper"), (s, e) => Engine.OpenPicker());
 
-        var root = new DockPanel { Margin = new Thickness(5, 0, 2, 0) };
         var next = MakeButton(Glyph("\uE893"), T("Next wallpaper"), (s, e) => Move(1));
         pause = MakeButton(Glyph("\uE769"), T("Pause"), (s, e) => TogglePause());
         var prev = MakeButton(Glyph("\uE892"), T("Previous wallpaper"), (s, e) => Move(-1));
@@ -1224,7 +1233,8 @@ class Widget : Window
             root.Children.Add(b);
         }
         root.Children.Add(open);
-        Content = root;
+        plate.Child = root;
+        Content = plate;
 
         hover.PlacementTarget = this;
         hoverDelay.Tick += (s, e) => { hoverDelay.Stop(); if (preview && CursorInside() && (menu == null || !menu.IsOpen)) ShowPreview(); };
@@ -1237,6 +1247,18 @@ class Widget : Window
         if (args.Contains("--paused")) ShowPaused(true);
 
         MouseRightButtonUp += (s, e) => { e.Handled = true; OpenMenu(); };
+        PreviewMouseLeftButtonDown += (s, e) => { pressed = !MenuOpen; GetCursorPos(out grip); GetWindowRect(hwnd, out gripped); };
+        PreviewMouseMove += (s, e) =>
+        {
+            POINT p;
+            if (e.LeftButton != MouseButtonState.Pressed || MenuOpen) pressed = false;
+            if (!pressed || !GetCursorPos(out p)) return;
+            if (!dragging && Math.Abs(p.X - grip.X) < 8 && (!free || Math.Abs(p.Y - grip.Y) < 8)) return;
+            if (!dragging) { dragging = true; HidePreview(); CaptureMouse(); } // takes the mouse from the button, so letting go is not a click
+            MoveTo(gripped.Left + p.X - grip.X, gripped.Top + p.Y - grip.Y);
+        };
+        LostMouseCapture += (s, e) => { if (dragging && !IsMouseCaptured) { dragging = pressed = false; SavePlace(); } };
+        PreviewMouseLeftButtonUp += (s, e) => { if (dragging) { e.Handled = true; ReleaseMouseCapture(); } };
 
         // Fast clicking only loads the wallpaper you stop on.
         apply.Tick += (s, e) =>
@@ -1250,7 +1272,8 @@ class Widget : Window
             hwnd = new WindowInteropHelper(this).Handle;
             SetWindowLong(hwnd, GWL_EXSTYLE, GetWindowLong(hwnd, GWL_EXSTYLE) | WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW);
             var timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(500) };
-            timer.Tick += (s2, e2) => Sync();
+            var tick = 0;
+            timer.Tick += (s2, e2) => { Sync(); if (++tick % 3 == 0) CheckReadable(); };
             timer.Start();
             // The timer alone would follow the bar up to half a second late.
             // Alt+Tab and the like cover the screen for a moment: only the timer hides the widget for a full-screen window, or it would blink.
@@ -1423,6 +1446,7 @@ class Widget : Window
         Check(T("Compact mode"), compact, true, () => { compact = !compact; Settings.Save("Compact", compact); ApplySettings(); });
         Check(T("Preview on hover"), preview, true, () => { preview = !preview; Settings.Save("Preview", preview); ApplySettings(); });
         Check(T("Start with Windows"), AutoStart, true, () => AutoStart = !AutoStart);
+        Add("\uE7C2", T("Place…"), true, OpenPlace);
         Add("\uE76B", T("Move left"), true, () => Shift(-20)).StaysOpenOnClick = true;
         Add("\uE76C", T("Move right"), true, () => Shift(20)).StaysOpenOnClick = true;
         Add("\uE774", T("Language…"), true, OpenLanguages);
@@ -1455,19 +1479,105 @@ class Widget : Window
     {
         bool now;
         using (var k = Registry.CurrentUser.OpenSubKey(ThemeKey)) now = k != null && (k.GetValue("SystemUsesLightTheme") as int? ?? 0) != 0;
-        if (now == light) return;
+        if (now == light && HasPlate == (plate.Background != null)) return;
         light = now;
+        plate.Background = !HasPlate ? null : new SolidColorBrush(light ? Color.FromArgb(0xF2, 0xF3, 0xF3, 0xF3) : Color.FromArgb(0xF2, 0x20, 0x20, 0x20));
+        plate.BorderBrush = !HasPlate ? null : new SolidColorBrush(light ? Color.FromArgb(0x30, 0, 0, 0) : Color.FromArgb(0x30, 0xFF, 0xFF, 0xFF));
         title.Foreground = Ink;
-        kind.Foreground = Gray(light ? (byte)0x58 : (byte)0x98);
-        foreach (var b in ((DockPanel)Content).Children.OfType<Button>()) b.Foreground = (Brush)b.Tag ?? Dim;
+        kind.Foreground = HasPlate ? Dim : Gray(light ? (byte)0x58 : (byte)0x98);
+        foreach (var b in root.Children.OfType<Button>()) b.Foreground = (Brush)b.Tag ?? Dim;
     }
 
     void Shift(int by)
     {
-        offset = Fit((offset < 0 ? shownAt : Fit(offset)) + by);
-        Settings.Save("Offset", offset);
+        RECT r;
+        if (free) { if (GetWindowRect(hwnd, out r)) MoveTo(r.Left + by, r.Top); }
+        else if (!Docked) offset = Fit(shownAt + by);
+        else if (BesideDock(shownAt + by) != shownAt) dockOffset = BesideDock(shownAt + by);
+        else dockOffset = by > 0 ? (int)Math.Ceiling(dock.Right / scale) + Gap : (int)(dock.Left / scale) - Gap - WidthPx; // over to its other side
+        SavePlace();
         Sync();
     }
+
+    const int Gap = 4;
+    double scale = 1;
+    POINT grip;
+    RECT gripped, barAt;
+    bool dragging, pressed; // pressed: on the widget, not in its menu
+    bool MenuOpen { get { return menu != null && menu.IsOpen; } }
+
+    void MoveTo(int x, int y)
+    {
+        var at = Fit((int)Math.Round((x - barAt.Left) / scale));
+        if (free) { freeX = x; freeY = y; }
+        else if (Docked) dockOffset = at;
+        else offset = at;
+        Sync();
+    }
+
+    // Keeps a place next to the dock; one on it goes to the nearest side with room.
+    int BesideDock(int x)
+    {
+        int from = (int)(dock.Left / scale), to = (int)Math.Ceiling(dock.Right / scale);
+        if (x >= 0 && (x + WidthPx <= from || x >= to && x + WidthPx <= barWidth)) return Fit(x);
+        var left = x < 0 || x + WidthPx / 2 < (from + to) / 2;
+        if (left ? from - Gap < WidthPx : to + Gap + WidthPx > barWidth) left = !left;
+        return Fit(left ? from - Gap - WidthPx : to + Gap);
+    }
+
+    // Mods that turn the bar into a dock cut its window down to the icons and leave the rest transparent.
+    void FindDock(IntPtr bar, RECT b)
+    {
+        RECT cut;
+        var width = b.Right - b.Left;
+        if (GetWindowRgnBox(bar, out cut) > 1 && cut.Right > cut.Left && cut.Right - cut.Left < width * 9 / 10)
+        {
+            noDock.Reset();
+            dockHidden = cut.Bottom - cut.Top < 12 * scale && (b.Top < 0 || b.Bottom > GetSystemMetrics(1));
+            dock.Left = cut.Left;
+            dock.Right = cut.Right;
+            // its height can only be seen while the bar is not sliding
+            if (b.Top >= 0 && b.Bottom <= GetSystemMetrics(1) && cut.Bottom - cut.Top >= 24) { dock.Top = cut.Top; dock.Bottom = cut.Bottom; }
+            else if (dock.Bottom == 0) dock.Bottom = b.Bottom - b.Top;
+            return;
+        }
+        dockHidden = false;
+        // The cut is gone for a moment while the dock slides and as long as the mouse is on it.
+        POINT p;
+        if (!GetCursorPos(out p) || p.X >= b.Left && p.X < b.Right && p.Y >= b.Top && p.Y < b.Bottom) { noDock.Reset(); return; }
+        noDock.Start();
+        if (noDock.ElapsedMilliseconds > 5000) dock = new RECT();
+    }
+
+    bool HasPlate { get { return plateChoice == "" ? free || Docked || unreadable : plateChoice == "on"; } }
+
+    // A mod can make the bar transparent, and then white text may stand on a white window.
+    void CheckReadable()
+    {
+        RECT r;
+        if (free || Docked || plateChoice != "" || !IsWindowVisible(hwnd) || !GetWindowRect(hwnd, out r)) return;
+        try
+        {
+            double sum = 0;
+            var n = 0;
+            using (var strip = new System.Drawing.Bitmap(2, r.Bottom - r.Top))
+            using (var g = System.Drawing.Graphics.FromImage(strip))
+                foreach (var x in new[] { r.Left - 4, r.Right + 2 }) // right beside the widget, where only the bar is
+                {
+                    if (x < barAt.Left || x + 2 > barAt.Right) continue;
+                    g.CopyFromScreen(x, r.Top, 0, 0, strip.Size);
+                    for (var y = 0; y < strip.Height; y++) { var c = strip.GetPixel(0, y); sum += .2126 * Math.Pow(c.R / 255.0, 2.2) + .7152 * Math.Pow(c.G / 255.0, 2.2) + .0722 * Math.Pow(c.B / 255.0, 2.2); n++; }
+                }
+            if (n == 0) return;
+            var bad = light ? sum / n < .1 : sum / n > .35; // contrast under 3
+            if (bad == unreadable) { doubts = 0; return; }
+            if (++doubts < (bad ? 2 : 6)) return; // not for something that only passes by
+            unreadable = bad;
+            doubts = 0;
+        }
+        catch (Exception) { } // the screen is locked
+    }
+    int doubts;
 
     void Restart() { Process.Start(Self, "--restart" + (paused ? " --paused" : "") + (muted ? " --muted" : "")); Close(); }
 
@@ -1481,6 +1591,39 @@ class Widget : Window
         foreach (var name in Cover.Kinds) pick(name, name, true);
         pick("Random animation", "Random animation", true);
         PopUp();
+    }
+
+    void OpenPlace()
+    {
+        NewMenu();
+        Check(T("Automatic"), place == "", true, () => { offset = dockOffset = -1; plateChoice = ""; SetPlace(""); });
+        Check(T("On the taskbar"), place == "bar", !noBar.IsRunning, // without one the widget would be gone, and this menu with it
+            () => SetPlace("bar"));
+        Check(T("Anywhere: drag it"), place == "free", true, () =>
+        {
+            RECT r;
+            if (GetWindowRect(hwnd, out r)) { freeX = r.Left; freeY = r.Top; } // from where it stands now
+            SetPlace("free");
+        });
+        Line();
+        Check(T("Background"), HasPlate, true, () => { plateChoice = HasPlate ? "off" : "on"; SetPlace(place); });
+        PopUp();
+    }
+
+    void SetPlace(string now)
+    {
+        place = now;
+        SavePlace();
+        Sync();
+    }
+
+    void SavePlace()
+    {
+        Settings.Save("Place", place);
+        Settings.Save("Plate", plateChoice);
+        Settings.Save("Offset", offset);
+        Settings.Save("DockOffset", dockOffset);
+        if (freeX != int.MinValue) { Settings.Save("FreeX", freeX); Settings.Save("FreeY", freeY); }
     }
 
     void OpenLanguages()
@@ -1721,27 +1864,64 @@ class Widget : Window
         if (hover.IsOpen && !CursorInside()) HidePreview(); // a fast move can skip MouseLeave
 
         var bar = FindWindow("topbar", null);
-        if (bar == IntPtr.Zero)
-        {
-            bar = FindWindow("Shell_TrayWnd", null);
-            if (bar != IntPtr.Zero) AttachTo(bar);
-        }
+        var windows = bar == IntPtr.Zero;
+        if (windows) bar = FindWindow("Shell_TrayWnd", null);
         if (bar != hooked) { uint pid; UnhookWinEvent(barHook); hooked = bar; barHook = bar == IntPtr.Zero ? IntPtr.Zero : SetWinEventHook(0x8001, 0x800B, IntPtr.Zero, onEvent, 0, GetWindowThreadProcessId(bar, out pid), 0); }
-        RECT r;
-        var show = bar != IntPtr.Zero && IsWindowVisible(bar) && GetWindowRect(bar, out r) && r.Right - r.Left > r.Bottom - r.Top && !FullScreenApp();
-        if (!show) { HidePreview(); ShowWindow(hwnd, SW_HIDE); return; }
-        GetWindowRect(bar, out r);
-        var scale = PresentationSource.FromVisual(this).CompositionTarget.TransformToDevice.M11;
+        var r = new RECT();
+        var usable = bar != IntPtr.Zero && IsWindowVisible(bar) && GetWindowRect(bar, out r) && r.Right - r.Left > r.Bottom - r.Top;
+        if (usable) noBar.Reset(); else noBar.Start();
+        // Another dock that hides the taskbar for good would take the widget and its menu with it.
+        free = place == "free" || place == "" && noBar.ElapsedMilliseconds > 5000;
+        if (free) Own(hwnd, IntPtr.Zero); else if (windows && bar != IntPtr.Zero) AttachTo(bar);
+        if (!free && !usable || FullScreenApp()) { HidePreview(); ShowWindow(hwnd, SW_HIDE); return; }
+        scale = PresentationSource.FromVisual(this).CompositionTarget.TransformToDevice.M11;
+        RECT now;
+        // The bar hides itself, but the widget waits while it is in use: some docks go as soon as the mouse is on it.
+        if (!free && (r.Top < 0 || r.Bottom > GetSystemMetrics(1) + 2) && (MenuOpen || dragging || CursorInside()) && IsWindowVisible(hwnd) && GetWindowRect(hwnd, out now) && now.Top >= 0 && now.Bottom <= GetSystemMetrics(1) + 2) return;
+        if (!free) { barAt = r; FindDock(bar, r); }
+        if (free) r = Floating();
+        else if (Docked) { r.Bottom = r.Top + dock.Bottom; r.Top += dock.Top; }
+        // what is left of a hidden bar
+        if (!free && (dockHidden || Math.Min(r.Bottom, GetSystemMetrics(1)) - Math.Max(r.Top, 0) < 12 * scale)) { HidePreview(); ShowWindow(hwnd, SW_HIDE); return; }
         FollowTheme();
         // 48 on Windows 11, 40 on Windows 10, 30 there with small buttons
-        var height = (r.Bottom - r.Top) / scale;
+        plate.Margin = new Thickness(0, Docked && !free ? 3 : 0, 0, Docked && !free ? 3 : 0); // docks leave a gap to the edge of the screen
+        var height = (r.Bottom - r.Top) / scale - plate.Margin.Top * 2;
         cover.Width = cover.Height = Math.Max(16, Math.Min(38, height - 6));
         kind.Visibility = height < 36 ? Visibility.Collapsed : Visibility.Visible;
-        barWidth = (r.Right - r.Left) / scale;
-        shownAt = Fit(offset < 0 ? BesideClock(bar, r, scale) : offset);
+        if (!free)
+        {
+            barWidth = (r.Right - r.Left) / scale;
+            shownAt = Docked ? BesideDock(dockOffset) : Fit(offset < 0 ? BesideClock(bar, r, scale) : offset);
+            r.Left += (int)(shownAt * scale);
+        }
         uint flags = SWP_NOACTIVATE | SWP_SHOWWINDOW;
-        if (!IsAbove(bar)) flags |= SWP_NOZORDER;
-        SetWindowPos(hwnd, HWND_TOPMOST, r.Left + (int)(shownAt * scale), r.Top, (int)(WidthPx * scale), r.Bottom - r.Top, flags);
+        if (!(free ? Covered() : IsAbove(bar))) flags |= SWP_NOZORDER;
+        SetWindowPos(hwnd, HWND_TOPMOST, r.Left, r.Top, (int)(WidthPx * scale), r.Bottom - r.Top, flags);
+    }
+
+    // On its own, without the taskbar; always whole on one of the screens.
+    RECT Floating()
+    {
+        int w = (int)(WidthPx * scale), h = (int)(50 * scale), edge = (int)(8 * scale);
+        if (freeX == int.MinValue) { var a = System.Windows.Forms.Screen.PrimaryScreen.WorkingArea; freeX = a.Left + edge; freeY = a.Bottom - edge - h; }
+        var s = System.Windows.Forms.Screen.FromRectangle(new System.Drawing.Rectangle(freeX, freeY, w, h)).Bounds;
+        int x = Math.Max(s.Left, Math.Min(s.Right - w, freeX)), y = Math.Max(s.Top, Math.Min(s.Bottom - h, freeY));
+        return new RECT { Left = x, Top = y, Right = x + w, Bottom = y + h };
+    }
+
+    // A dock of another program rises over the widget when it is clicked. The program in use, its menus and notifications may cover it.
+    bool Covered()
+    {
+        RECT r, o;
+        int cloaked; // Windows keeps some full-screen windows that are never drawn
+        uint used, its;
+        GetWindowThreadProcessId(GetForegroundWindow(), out used);
+        var cls = new StringBuilder(64);
+        GetWindowRect(hwnd, out r);
+        for (var h = GetWindow(hwnd, GW_HWNDPREV); h != IntPtr.Zero; h = GetWindow(h, GW_HWNDPREV))
+            if (IsWindowVisible(h) && GetWindowThreadProcessId(h, out its) != 0 && its != used && GetClassName(h, cls, 64) > 0 && !ShellWindows.Contains(cls.ToString()) && DwmGetWindowAttribute(h, 14, out cloaked, 4) == 0 && cloaked == 0 && GetWindowRect(h, out o) && o.Left <= r.Left && o.Right >= r.Right && o.Top <= r.Top && o.Bottom >= r.Bottom) return true;
+        return false;
     }
 
     bool CursorInside()
@@ -1840,6 +2020,8 @@ class Widget : Window
     WinEvent onEvent; // kept here, or it is collected while Windows still calls it
     IntPtr barHook, hooked;
     [DllImport("user32.dll")] static extern IntPtr SetWinEventHook(uint first, uint last, IntPtr module, WinEvent call, uint process, uint thread, uint flags);
+    [DllImport("dwmapi.dll")] static extern int DwmGetWindowAttribute(IntPtr h, int what, out int value, int size);
+    [DllImport("user32.dll")] static extern int GetWindowRgnBox(IntPtr h, out RECT r);
     [DllImport("user32.dll")] static extern bool UnhookWinEvent(IntPtr hook);
     [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr h, out uint process);
 }
