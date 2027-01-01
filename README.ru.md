@@ -3,11 +3,11 @@
 </p>
 
 <p align="center">
-  <img src="docs/banner-ru.jpg" alt="Wallpaper Engine Taskbar: мини-плеер для обоев прямо на панели задач Windows 11">
+  <img src="docs/banner-ru.jpg" alt="Wallpaper Engine Taskbar: мини-плеер для обоев прямо на панели задач Windows">
 </p>
 
 <p align="center">
-  <img src="docs/badges/windows.svg" alt="Windows 11">
+  <img src="docs/badges/windows.svg" alt="Windows 10 и 11">
   <a href="https://store.steampowered.com/app/431960/"><img src="docs/badges/steam.svg" alt="Wallpaper Engine, Steam"></a>
   <img src="docs/badges/csharp.svg" alt="C#, WPF">
   <img src="docs/badges/languages.svg" alt="English, Russian, Ukrainian">
@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Sbirioni/wallpaper-engine-taskbar/releases/latest/download/WallpaperEngineTaskbar.exe"><img src="docs/badges/download-ru.svg" alt="Скачать для Windows 11"></a>
+  <a href="https://github.com/Sbirioni/wallpaper-engine-taskbar/releases/latest/download/WallpaperEngineTaskbar.exe"><img src="docs/badges/download-ru.svg" alt="Скачать для Windows"></a>
 </p>
 
 <p align="center">
@@ -28,13 +28,14 @@
 ## Возможности
 
 <p align="center">
-  <img src="docs/features-ru.webp" alt="Плитки возможностей: мини-плеер, превью при наведении, свои категории, три уровня, быстрые действия, всегда на месте, компактный режим">
+  <img src="docs/features-ru.webp" alt="Плитки возможностей: мини-плеер, превью при наведении, анимация смены, свои категории, три уровня, быстрые действия, всегда на месте, компактный режим">
 </p>
 
 <details>
 <summary>Все возможности текстом и меню целиком</summary>
 
 - **Мини-плеер**: название, обложка, кнопки назад, пауза и вперёд на панели задач. Плейлист не нужен
+- **Анимация смены**: 14 встроенных анимаций или случайная, с любой категорией
 - **Свои категории**: создавай свои, добавляй обои сразу в несколько и листай только внутри выбранной
 - **Три уровня**: обычные, сексуальные и откровенные, чтобы часть обоев не попадалась при переключении
 - **Превью при наведении**: большая картинка текущих обоев
@@ -50,7 +51,7 @@
 
 ## Установка
 
-Нужны **Windows 11** и **Wallpaper Engine из Steam**.
+Нужны **Windows 11 или 10** и **Wallpaper Engine из Steam**.
 
 1. **[Скачай WallpaperEngineTaskbar.exe](https://github.com/Sbirioni/wallpaper-engine-taskbar/releases/latest/download/WallpaperEngineTaskbar.exe)** и положи в папку, куда можно записывать файлы, не в Program Files.
 2. Запусти Wallpaper Engine, затем виджет.
@@ -60,11 +61,13 @@
 > Файл не подписан, поэтому Windows может предупредить о неизвестном издателе. Можно [собрать самому](#сборка): весь код в одном файле.
 
 > [!TIP]
-> Если виджет что-то закрывает, подвинь его пунктами меню **Сдвинуть влево** и **Сдвинуть вправо**.
+> Сначала виджет стоит рядом с часами. Подвинуть его можно пунктами меню **Сдвинуть влево** и **Сдвинуть вправо**. На небольшом экране включи **Компактный режим**.
 
-### Анимация при смене (по желанию)
+### Анимация смены
 
-Если стоит мод Windhawk [Fast Wallpaper Switcher](https://windhawk.net/mods/fast-wallpaper-switcher) в режиме Wallpaper Engine, клик по обложке открывает его карусель, а обои меняются с его анимацией. Включить или выключить её можно в меню виджета, пункт **Анимация…**.
+Обои сменяются растворением. Другую анимацию можно выбрать в меню виджета, пункт **Анимация…**, там же её можно выключить.
+
+Если стоит мод Windhawk [Fast Wallpaper Switcher](https://windhawk.net/mods/fast-wallpaper-switcher) в режиме Wallpaper Engine, клик по обложке открывает его карусель. Чтобы обои менялись с его анимацией, выбери **Как в моде**.
 
 ## Категории
 
@@ -72,16 +75,16 @@
 2. Отметь категории для текущих обоев.
 3. Кнопкой-воронкой выбери, между какими обоями переключаться.
 
-С фильтром обои меняются без анимации мода.
+С фильтром работают анимации самого виджета, а не мода.
 
 Категории хранятся в `categories.json` рядом с программой. Чтобы переименовать или удалить категорию, закрой виджет и поправь этот файл.
 
 ## Ограничения
 
-- Только первый монитор
+- Только первый монитор, и только панель внизу или вверху экрана
 - Только обои из Мастерской, без собственных проектов
 - Wallpaper Engine не сообщает о паузе и отключении звука, поэтому виджет знает только о том, что включил сам
-- Пока проверено на одном компьютере. Если у тебя что-то не так, [сообщи](https://github.com/Sbirioni/wallpaper-engine-taskbar/issues/new/choose)
+- Проверено на одном компьютере с Windows 11. Windows 10 и другие экраны проверены только на имитации. Если у тебя что-то не так, [сообщи](https://github.com/Sbirioni/wallpaper-engine-taskbar/issues/new/choose)
 
 <details>
 <summary><b>Что он трогает и как его удалить</b></summary>

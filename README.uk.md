@@ -3,11 +3,11 @@
 </p>
 
 <p align="center">
-  <img src="docs/banner-uk.jpg" alt="Wallpaper Engine Taskbar: мініплеєр для шпалер просто на панелі завдань Windows 11">
+  <img src="docs/banner-uk.jpg" alt="Wallpaper Engine Taskbar: мініплеєр для шпалер просто на панелі завдань Windows">
 </p>
 
 <p align="center">
-  <img src="docs/badges/windows.svg" alt="Windows 11">
+  <img src="docs/badges/windows.svg" alt="Windows 10 і 11">
   <a href="https://store.steampowered.com/app/431960/"><img src="docs/badges/steam.svg" alt="Wallpaper Engine, Steam"></a>
   <img src="docs/badges/csharp.svg" alt="C#, WPF">
   <img src="docs/badges/languages.svg" alt="English, Russian, Ukrainian">
@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Sbirioni/wallpaper-engine-taskbar/releases/latest/download/WallpaperEngineTaskbar.exe"><img src="docs/badges/download-uk.svg" alt="Завантажити для Windows 11"></a>
+  <a href="https://github.com/Sbirioni/wallpaper-engine-taskbar/releases/latest/download/WallpaperEngineTaskbar.exe"><img src="docs/badges/download-uk.svg" alt="Завантажити для Windows"></a>
 </p>
 
 <p align="center">
@@ -28,13 +28,14 @@
 ## Можливості
 
 <p align="center">
-  <img src="docs/features-uk.webp" alt="Плитки можливостей: мініплеєр, перегляд при наведенні, власні категорії, три рівні, швидкі дії, завжди на місці, компактний режим">
+  <img src="docs/features-uk.webp" alt="Плитки можливостей: мініплеєр, перегляд при наведенні, анімація зміни, власні категорії, три рівні, швидкі дії, завжди на місці, компактний режим">
 </p>
 
 <details>
 <summary>Усі можливості текстом і меню повністю</summary>
 
 - **Мініплеєр**: назва, обкладинка, кнопки назад, пауза й вперед на панелі завдань. Плейлист не потрібен
+- **Анімація зміни**: 14 вбудованих анімацій або випадкова, з будь-якою категорією
 - **Власні категорії**: створюй свої, додавай шпалери одразу до кількох і гортай лише всередині обраної
 - **Три рівні**: звичайні, сексуальні та відверті, щоб частина шпалер не траплялася під час перемикання
 - **Перегляд при наведенні**: велика картинка поточних шпалер
@@ -50,7 +51,7 @@
 
 ## Встановлення
 
-Потрібні **Windows 11** і **Wallpaper Engine зі Steam**.
+Потрібні **Windows 11 або 10** і **Wallpaper Engine зі Steam**.
 
 1. **[Завантаж WallpaperEngineTaskbar.exe](https://github.com/Sbirioni/wallpaper-engine-taskbar/releases/latest/download/WallpaperEngineTaskbar.exe)** і поклади в папку, куди можна записувати файли, не в Program Files.
 2. Запусти Wallpaper Engine, потім віджет.
@@ -60,11 +61,13 @@
 > Файл не підписаний, тому Windows може попередити про невідомого видавця. Можна [зібрати самому](#збірка): увесь код в одному файлі.
 
 > [!TIP]
-> Якщо віджет щось закриває, посунь його пунктами меню **Посунути ліворуч** і **Посунути праворуч**.
+> Спочатку віджет стоїть біля годинника. Посунути його можна пунктами меню **Посунути ліворуч** і **Посунути праворуч**. На невеликому екрані ввімкни **Компактний режим**.
 
-### Анімація під час зміни (за бажанням)
+### Анімація зміни
 
-Якщо встановлено мод Windhawk [Fast Wallpaper Switcher](https://windhawk.net/mods/fast-wallpaper-switcher) у режимі Wallpaper Engine, клік по обкладинці відкриває його карусель, а шпалери змінюються з його анімацією. Увімкнути чи вимкнути її можна в меню віджета, пункт **Анімація…**.
+Шпалери змінюються розчиненням. Іншу анімацію можна вибрати в меню віджета, пункт **Анімація…**, там само її можна вимкнути.
+
+Якщо встановлено мод Windhawk [Fast Wallpaper Switcher](https://windhawk.net/mods/fast-wallpaper-switcher) у режимі Wallpaper Engine, клік по обкладинці відкриває його карусель. Щоб шпалери змінювалися з його анімацією, вибери **Як у моді**.
 
 ## Категорії
 
@@ -72,16 +75,16 @@
 2. Познач категорії для поточних шпалер.
 3. Кнопкою-лійкою обери, між якими шпалерами перемикатися.
 
-З фільтром шпалери змінюються без анімації мода.
+З фільтром працюють анімації самого віджета, а не мода.
 
 Категорії зберігаються в `categories.json` поруч із програмою. Щоб перейменувати чи видалити категорію, закрий віджет і виправ цей файл.
 
 ## Обмеження
 
-- Лише перший монітор
+- Лише перший монітор, і лише панель унизу або вгорі екрана
 - Лише шпалери з Майстерні, без власних проєктів
 - Wallpaper Engine не повідомляє про паузу та вимкнення звуку, тому віджет знає лише про те, що ввімкнув сам
-- Поки перевірено на одному комп’ютері. Якщо в тебе щось не так, [повідом](https://github.com/Sbirioni/wallpaper-engine-taskbar/issues/new/choose)
+- Перевірено на одному комп’ютері з Windows 11. Windows 10 та інші екрани перевірено лише на імітації. Якщо в тебе щось не так, [повідом](https://github.com/Sbirioni/wallpaper-engine-taskbar/issues/new/choose)
 
 <details>
 <summary><b>Що він чіпає і як його видалити</b></summary>

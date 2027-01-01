@@ -21,6 +21,8 @@ using System.Windows.Documents;
 using System.Windows.Interop;
 using System.Windows.Markup;
 using System.Windows.Media;
+using System.Windows.Media.Animation;
+using System.Windows.Media.Effects;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using Microsoft.Win32;
@@ -312,11 +314,366 @@ static class Categories
     }
 }
 
+// The built-in animations. A picture of the desktop covers it while the wallpaper changes underneath,
+// then turns into a picture of the new one and goes away. It lies under all other windows.
+class Cover : Window
+{
+    public static readonly string[] Kinds = { "Fade", "Circle", "Slide", "Zoom", "Ink", "Slash", "Whip", "Glitch", "Hyperspace", "Burn", "Freeze", "Dust", "Anime", "Breathe" };
+    static readonly Random random = new Random();
+    static Cover current;
+    public static bool Active { get { return current != null; } }
+
+    readonly Image before = new Image { Stretch = Stretch.Fill }, after = new Image { Stretch = Stretch.Fill };
+    readonly DispatcherTimer poll = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(40) };
+
+    // Any other kind means a random one, except "mod": the mod cannot open a given wallpaper, so it gets a fade.
+    public static void Play(string kind, Action open, Func<bool> changed)
+    {
+        if (current != null) current.Close();
+        var desktop = Desktop();
+        var old = desktop == IntPtr.Zero ? null : Shot(desktop);
+        if (old == null) { open(); return; }
+        if (!Kinds.Contains(kind)) kind = kind == "mod" ? "Fade" : Kinds[random.Next(Kinds.Length)];
+        current = new Cover(kind, desktop, old, open, changed);
+        current.Show();
+    }
+
+    Cover(string kind, IntPtr desktop, BitmapSource old, Action open, Func<bool> changed)
+    {
+        WindowStyle = WindowStyle.None;
+        ResizeMode = ResizeMode.NoResize;
+        ShowInTaskbar = false;
+        ShowActivated = false;
+        Focusable = false;
+        Background = Brushes.Black;
+        Left = Top = -32000; // off the screen until the picture is drawn
+        before.Source = old;
+        var grid = new Grid { ClipToBounds = true };
+        grid.Children.Add(before);
+        Content = grid;
+
+        var area = Area(desktop);
+        SourceInitialized += (s, e) =>
+        {
+            var h = new WindowInteropHelper(this).Handle;
+            SetWindowLong(h, -20, GetWindowLong(h, -20) | 0x08000080); // no focus, not in Alt+Tab
+            SetProp(h, "NonRudeHWND", new IntPtr(1)); // the taskbar must not take it for a full-screen program
+            SetWindowPos(h, new IntPtr(1), -32000, -32000, area.Width, area.Height, 0x10);
+        };
+        Closed += (s, e) => { poll.Stop(); if (current == this) current = null; };
+
+        var clock = new Stopwatch();
+        var last = Sample(old);
+        long changedAt = -1;
+        ContentRendered += (s, e) =>
+        {
+            // Right above the desktop: "Show desktop" lifts it over other windows, so the bottom is not enough.
+            SetWindowPos(new WindowInteropHelper(this).Handle, GetWindow(desktop, 3), area.X, area.Y, area.Width, area.Height, 0x10);
+            open();
+            if (Blend.Has(kind) && Blend.Shader(kind) == null) kind = "Fade";
+            clock.Start();
+            poll.Start();
+        };
+        poll.Tick += (s, e) =>
+        {
+            // The new wallpaper shows as a jump in the picture. If both look alike, trust the config and wait a little.
+            var now = Shot(desktop);
+            if (now == null) // one colour for a moment while the new one loads
+            {
+                if (clock.ElapsedMilliseconds >= 3000) Close();
+                return;
+            }
+            var sample = Sample(now);
+            var jump = Difference(last, sample) > 10;
+            last = sample;
+            if (changedAt < 0 && changed()) changedAt = clock.ElapsedMilliseconds;
+            if (!jump && (changedAt < 0 || clock.ElapsedMilliseconds - changedAt < 700) && clock.ElapsedMilliseconds < 3000) return;
+            poll.Stop();
+            after.Source = now;
+            Animate(kind, grid);
+        };
+    }
+
+    void Animate(string kind, Grid grid)
+    {
+        var w = grid.ActualWidth;
+        var h = grid.ActualHeight;
+        Func<double, double, DoubleAnimation> move = (from, to) => new DoubleAnimation(from, to, TimeSpan.FromMilliseconds(700)) { EasingFunction = new CubicEase { EasingMode = EasingMode.EaseInOut } };
+        var main = move(1, 0);
+        main.Completed += (s, e) => Close();
+        grid.Children.Insert(kind == "Circle" ? 1 : 0, after);
+        if (kind == "Circle")
+        {
+            var circle = new EllipseGeometry(new Point(w / 2, h / 2), 0, 0);
+            after.Clip = circle;
+            main.From = 0;
+            main.To = Math.Sqrt(w * w + h * h) / 2;
+            circle.BeginAnimation(EllipseGeometry.RadiusXProperty, main);
+            circle.BeginAnimation(EllipseGeometry.RadiusYProperty, move(0, main.To.Value));
+        }
+        else if (kind == "Slide")
+        {
+            var left = new TranslateTransform();
+            var right = new TranslateTransform(w, 0);
+            before.RenderTransform = left;
+            after.RenderTransform = right;
+            left.BeginAnimation(TranslateTransform.XProperty, move(0, -w));
+            main.From = w;
+            right.BeginAnimation(TranslateTransform.XProperty, main);
+        }
+        else if (Blend.Has(kind))
+        {
+            var blend = new Blend(kind, after.Source, w / h);
+            before.Effect = blend;
+            main.From = 0;
+            main.To = 1;
+            main.Duration = TimeSpan.FromMilliseconds(1200);
+            main.EasingFunction = null;
+            blend.BeginAnimation(Blend.ProgressProperty, main);
+        }
+        else
+        {
+            if (kind == "Zoom")
+            {
+                var zoom = new ScaleTransform(1, 1, w / 2, h / 2);
+                before.RenderTransform = zoom;
+                zoom.BeginAnimation(ScaleTransform.ScaleXProperty, move(1, 1.3));
+                zoom.BeginAnimation(ScaleTransform.ScaleYProperty, move(1, 1.3));
+            }
+            before.BeginAnimation(OpacityProperty, main);
+        }
+    }
+
+    // The desktop window that holds the wallpaper: some child of it belongs to another program, not to Explorer.
+    static IntPtr Desktop()
+    {
+        foreach (var cls in new[] { "Progman", "WorkerW" })
+            for (var h = FindWindowEx(IntPtr.Zero, IntPtr.Zero, cls, null); h != IntPtr.Zero; h = FindWindowEx(IntPtr.Zero, h, cls, null))
+            {
+                uint own, other;
+                GetWindowThreadProcessId(h, out own);
+                var found = false;
+                EnumChildWindows(h, (c, l) => { GetWindowThreadProcessId(c, out other); found = other != own; return !found; }, IntPtr.Zero);
+                if (found) return h;
+            }
+        return IntPtr.Zero;
+    }
+
+    // The first monitor; the desktop window spans all of them.
+    static System.Drawing.Rectangle Area(IntPtr desktop)
+    {
+        RECT r;
+        GetWindowRect(desktop, out r);
+        var all = System.Drawing.Rectangle.FromLTRB(r.Left, r.Top, r.Right, r.Bottom);
+        var first = new System.Drawing.Rectangle(0, 0, GetSystemMetrics(0), GetSystemMetrics(1));
+        return all.Contains(first) ? first : all;
+    }
+
+    // null when there is nothing but one colour, which also means that Windows gave no picture
+    static BitmapSource Shot(IntPtr desktop)
+    {
+        RECT r;
+        if (!GetWindowRect(desktop, out r) || r.Right <= r.Left || r.Bottom <= r.Top) return null;
+        var area = Area(desktop);
+        using (var all = new System.Drawing.Bitmap(r.Right - r.Left, r.Bottom - r.Top, System.Drawing.Imaging.PixelFormat.Format32bppRgb))
+        {
+            using (var g = System.Drawing.Graphics.FromImage(all))
+            {
+                var dc = g.GetHdc();
+                var ok = PrintWindow(desktop, dc, 2); // 2: with what the graphics card draws
+                g.ReleaseHdc(dc);
+                if (!ok) return null;
+            }
+            area.Offset(-r.Left, -r.Top);
+            var bits = all.LockBits(area, ImageLockMode.ReadOnly, all.PixelFormat);
+            try
+            {
+                var shot = BitmapSource.Create(area.Width, area.Height, 96, 96, PixelFormats.Bgr32, null, bits.Scan0, bits.Stride * area.Height, bits.Stride);
+                var sample = Sample(shot);
+                return sample.Where((v, i) => v != sample[i % 3]).Any() ? shot : null;
+            }
+            finally { all.UnlockBits(bits); }
+        }
+    }
+
+    // 32 x 18 points spread over the picture
+    static byte[] Sample(BitmapSource shot)
+    {
+        var values = new byte[32 * 18 * 3];
+        var row = new byte[shot.PixelWidth * 4];
+        for (var y = 0; y < 18; y++)
+        {
+            shot.CopyPixels(new Int32Rect(0, (2 * y + 1) * shot.PixelHeight / 36, shot.PixelWidth, 1), row, row.Length, 0);
+            for (var x = 0; x < 32; x++) Array.Copy(row, (2 * x + 1) * shot.PixelWidth / 64 * 4, values, (y * 32 + x) * 3, 3);
+        }
+        return values;
+    }
+
+    static double Difference(byte[] a, byte[] b) { return a.Select((v, i) => Math.Abs(v - b[i])).Average(); }
+
+    delegate bool EnumProc(IntPtr h, IntPtr l);
+    [StructLayout(LayoutKind.Sequential)] struct RECT { public int Left, Top, Right, Bottom; }
+    [DllImport("user32.dll")] static extern bool EnumChildWindows(IntPtr h, EnumProc e, IntPtr l);
+    [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr h, out uint process);
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern IntPtr FindWindowEx(IntPtr parent, IntPtr after, string cls, string name);
+    [DllImport("user32.dll")] static extern bool GetWindowRect(IntPtr h, out RECT r);
+    [DllImport("user32.dll")] static extern bool PrintWindow(IntPtr h, IntPtr dc, uint flags);
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern bool SetProp(IntPtr h, string name, IntPtr value);
+    [DllImport("user32.dll")] static extern bool SetWindowPos(IntPtr h, IntPtr after, int x, int y, int w, int t, uint flags);
+    [DllImport("user32.dll")] static extern int GetWindowLong(IntPtr h, int i);
+    [DllImport("user32.dll")] static extern int SetWindowLong(IntPtr h, int i, int v);
+    [DllImport("user32.dll")] static extern int GetSystemMetrics(int i);
+    [DllImport("user32.dll")] static extern IntPtr GetWindow(IntPtr h, uint which);
+}
+
+// Animations drawn by the graphics card: each is a few lines of HLSL that turn picture A into picture B while p goes from 0 to 1.
+class Blend : ShaderEffect
+{
+    const string Common = @"
+sampler2D a : register(s0); sampler2D b : register(s1); float p : register(c0); float wide : register(c1);
+float3 A(float2 q) { return tex2Dlod(a, float4(1 - abs(1 - abs(q)), 0, 0)).rgb; } // mirrored past the edges
+float3 B(float2 q) { return tex2Dlod(b, float4(1 - abs(1 - abs(q)), 0, 0)).rgb; }
+float hash(float2 q) { float3 h = frac(q.xyx * .1031); h += dot(h, h.yzx + 33.33); return frac((h.x + h.y) * h.z); } // no sin(): its rounding shows as stripes
+float noise(float2 q)
+{
+    float2 i = floor(q), f = frac(q); f = f * f * (3 - 2 * f);
+    return lerp(lerp(hash(i), hash(i + float2(1, 0)), f.x), lerp(hash(i + float2(0, 1)), hash(i + 1), f.x), f.y);
+}
+float cloud(float2 q) { return noise(q) * .5 + noise(q * 2.1 + 7) * .27 + noise(q * 4.3 + 3) * .15 + noise(q * 8.7) * .08; }
+float3 draw(float2 uv, float2 c, float s);
+float4 main(float2 uv : TEXCOORD) : COLOR { return float4(saturate(draw(uv, (uv - .5) * float2(wide, 1), sin(p * 3.14159))), 1); }
+float3 draw(float2 uv, float2 c, float s) {";
+
+    static readonly Dictionary<string, string> Code = new Dictionary<string, string>
+    {
+        { "Ink", @"
+            float m = p * 1.75 - cloud(c * 3.5 + 20) * .95 - length(c) * .5;
+            float3 wet = A(uv) * (1 - .9 * smoothstep(-.14, 0, m) * s);
+            return lerp(wet, B(uv) * lerp(1, smoothstep(0, .2, m), s), smoothstep(0, .025, m));" },
+        { "Slash", @"
+            float2 n = normalize(float2(.45, 1)), t = float2(n.y, -n.x);
+            float d = dot(c, n), o = 1.15 * pow(saturate((p - .3) / .7), 2.2), side = d < 0 ? -1 : 1;
+            float2 q = (c - n * o * side + t * o * .35 * side) / float2(wide, 1) + .5;
+            float3 r = abs(d) >= o ? A(q) : B(uv) * lerp(.45, 1, smoothstep(.3, .9, p));
+            float cut = step(dot(c, t), p / .22 * 2.4 - 1.2) * (1 - smoothstep(.3, .95, p)) * step(.001, p);
+            return r + float3(1, .97, .9) * cut * (exp(-abs(abs(d) - o) * 260) * 1.6 + exp(-abs(abs(d) - o) * 35) * .45);" },
+        { "Whip", @"
+            float e = p * p * p * (p * (p * 6 - 15) + 10), turn = (e - step(.5, p)) * 3.14159, z = 1 - .35 * s;
+            float3 r = 0;
+            for (int i = 0; i < 16; i++)
+            {
+                float g = turn + (i / 15.0 - .5) * .7 * s * s, x = sin(g), y = cos(g);
+                float2 q = float2(c.x * y - c.y * x, c.x * x + c.y * y) * z / float2(wide, 1) + .5;
+                r += p < .5 ? A(q) : B(q);
+            }
+            return r / 16;" },
+        { "Glitch", @"
+            float t = floor(p * 16), row = floor(uv.y * 22 + hash(t) * 5);
+            float2 cell = floor(uv * float2(14, 22) + hash(t + 5) * 3);
+            float x = (hash(float2(row, t)) - .5) * .3 * step(.55, hash(float2(t, row + 9))) * s, k = .018 * s;
+            float2 q = uv + float2(x, 0);
+            float3 u = float3(A(q + float2(k, 0)).r, A(q).g, A(q - float2(k, 0)).b), v = float3(B(q + float2(k, 0)).r, B(q).g, B(q - float2(k, 0)).b);
+            float3 r = lerp(u, v, step(hash(cell + t * 3.7), smoothstep(.15, .85, p) * 1.01 - .005));
+            return r * (1 - .18 * s * step(.5, frac(uv.y * 180))) + .25 * s * step(.985, hash(cell + t)) * float3(.2, 1, .9);" },
+        { "Hyperspace", @"
+            float l = length(c), v = s * s, turn = atan2(c.y, c.x) * 28.648; // 180 rays
+            float z = p < .5 ? 1 - .75 * p * p * 4 : 1 + 1.2 * (1 - p) * (1 - p) * 4;
+            float3 r = 0;
+            for (int i = 0; i < 14; i++) { float2 q = .5 + (uv - .5) * z * (1 - .55 * v * i / 14.0); r += p < .5 ? A(q) : B(q); }
+            float ray = hash(float2(floor(turn), 3)), far = frac(ray * 7 + p * 2.2 - l * .35);
+            float star = step(.45, ray) * smoothstep(.55, 1, far) * smoothstep(.5, .1, abs(frac(turn) - .5)) * smoothstep(.03, .5, l);
+            return r / 14 * (1 - .55 * v) + star * v * float3(.75, .88, 1) * 1.3 + exp(-l * 5) * v * v * float3(.7, .85, 1.1) + smoothstep(.1, 0, abs(p - .5)) * .5;" },
+        { "Burn", @"
+            float f = cloud(c * 4 + 3) * .75 + (1 - uv.y) * .7, m = p * 1.6 - f, on = saturate(p * 8) * saturate((1 - p) * 8);
+            float flick = .75 + .5 * noise(float2(c.x * 14, uv.y * 10 + p * 22));
+            float3 r = m > 0 ? B(uv) * (1 - .55 * on * exp(-m * 9)) : A(uv) * (1 - .93 * on * smoothstep(-.13, -.01, m));
+            return r + on * flick * (float3(1, .36, .05) * exp(-abs(m) * 30) * 1.3 + float3(1, .85, .4) * exp(-abs(m) * 130) + float3(.8, .16, .02) * exp(-abs(m) * 9) * .35);" },
+        { "Freeze", @"
+            float2 g = c * 9, i = floor(g), f = frac(g), best = 9, id = 0;
+            for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++)
+            {
+                float2 o = float2(x, y), h = float2(hash(i + o), hash(i + o + 31)); float d = length(o + h - f);
+                if (d < best.x) { best = float2(d, best.x); id = h; } else best.y = min(best.y, d);
+            }
+            float edge = min(min(uv.x, 1 - uv.x) * wide, min(uv.y, 1 - uv.y)), k = smoothstep(0, .42, p) * smoothstep(1, .58, p);
+            float ice = smoothstep(0, .18, k * .95 - edge - (id.x - .5) * .25 - .05) * saturate(k * 6);
+            float2 q = uv + (id - .5) * .07 * ice;
+            float3 r = lerp(A(q), B(q), smoothstep(.42, .58, p)); float crack = smoothstep(.09, 0, best.y - best.x);
+            return lerp(r, dot(r, .333) * .55 + float3(.3, .44, .56) + id.y * .12, ice * .62) + ice * (crack * .5 + pow(noise(c * 70), 6) * .5) * float3(.8, .93, 1);" },
+        { "Dust", @"
+            float2 cell = floor(c * 190); float h = hash(cell), t = saturate((p * 1.65 - uv.x - cloud(c * 3) * .3) / .35);
+            float2 q = uv - float2(.16, -.1) * t * t - (float2(noise(c * 7 + p * 3), noise(c * 7 + 40 - p * 3)) - .5) * .22 * t;
+            float keep = step(h + .002, (1 - t) * 1.01) * step(t, .999);
+            return lerp(B(uv), A(q) * (1 - .45 * t) + float3(.9, .62, .32) * t * s * .35, keep);" },
+        { "Anime", @"
+            float l = length(c), m = p * 1.5 - (uv.x + (1 - uv.y) * .35) / 1.35, t = floor(p * 15);
+            float dots = step(length(frac(c * 42) - .5), .5 * saturate(m * 7));
+            float3 r = m < 0 ? A(uv) : m < .07 ? lerp(A(uv), float3(.05, .04, .1), dots) : m < .1 ? float3(.05, .04, .1) : m < .19 ? float3(1, .22, .5) : m < .22 ? 1 : m < .31 ? float3(1, .82, .15) : m < .36 ? float3(.1, .78, .95) : B(uv);
+            float ray = noise(float2(atan2(c.y, c.x) * 30, t * 5)) * step(.01, s);
+            return lerp(r, 1, smoothstep(.68, .76, ray) * smoothstep(.95 - .5 * s, 1.15 - .4 * s, l) * s);" },
+        { "Breathe", @"
+            float e = smoothstep(.2, .8, p), l = length(c); float3 u = 0, v = 0;
+            float2 q = (uv - .5) * (1 - .1 * s) + .5 + c * sin(l * 16 - p * 14) * .012 * s;
+            for (int i = 0; i < 12; i++) { float g = i * 2.4; float2 o = float2(cos(g), sin(g)) * sqrt(i / 12.0) * .02 * s * float2(1 / wide, 1); u += A(q + o); v += B(q + o); }
+            return lerp(u, v, e) / 12 * (1 + .18 * s);" },
+    };
+    static readonly Dictionary<string, PixelShader> ready = new Dictionary<string, PixelShader>();
+
+    static readonly DependencyProperty AProperty = RegisterPixelShaderSamplerProperty("A", typeof(Blend), 0);
+    static readonly DependencyProperty BProperty = RegisterPixelShaderSamplerProperty("B", typeof(Blend), 1);
+    static readonly DependencyProperty WideProperty = DependencyProperty.Register("Wide", typeof(double), typeof(Blend), new UIPropertyMetadata(1.0, PixelShaderConstantCallback(1)));
+    public static readonly DependencyProperty ProgressProperty = DependencyProperty.Register("Progress", typeof(double), typeof(Blend), new UIPropertyMetadata(0.0, PixelShaderConstantCallback(0)));
+
+    public Blend(string kind, ImageSource to, double wide)
+    {
+        PixelShader = Shader(kind);
+        SetValue(BProperty, new ImageBrush(to) { Stretch = Stretch.Fill });
+        SetValue(WideProperty, wide);
+        UpdateShaderValue(AProperty);
+        UpdateShaderValue(BProperty);
+        UpdateShaderValue(WideProperty);
+        UpdateShaderValue(ProgressProperty);
+    }
+
+    public static bool Has(string kind) { return Code.ContainsKey(kind); }
+
+    // null when this computer cannot draw it
+    public static PixelShader Shader(string kind)
+    {
+        PixelShader shader;
+        if (ready.TryGetValue(kind, out shader)) return shader;
+        try
+        {
+            if (RenderCapability.IsPixelShaderVersionSupported(3, 0))
+            {
+                var text = Encoding.ASCII.GetBytes(Common + Code[kind] + "}");
+                IBlob code, errors;
+                if (D3DCompile(text, new IntPtr(text.Length), null, IntPtr.Zero, IntPtr.Zero, "main", "ps_3_0", 0, 0, out code, out errors) >= 0)
+                {
+                    var bytes = new byte[code.Size().ToInt32()];
+                    Marshal.Copy(code.Pointer(), bytes, 0, bytes.Length);
+                    shader = new PixelShader { ShaderRenderMode = ShaderRenderMode.HardwareOnly };
+                    shader.SetStreamSource(new MemoryStream(bytes));
+                }
+                else if (errors != null) Trace.WriteLine(kind + ": " + Marshal.PtrToStringAnsi(errors.Pointer()));
+            }
+        }
+        catch (DllNotFoundException) { }
+        return ready[kind] = shader;
+    }
+
+    [ComImport, Guid("8BA5FB08-5195-40e2-AC58-0D989C3A0102"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+    interface IBlob { [PreserveSig] IntPtr Pointer(); [PreserveSig] IntPtr Size(); }
+    [DllImport("d3dcompiler_47.dll")] static extern int D3DCompile(byte[] text, IntPtr length, [MarshalAs(UnmanagedType.LPStr)] string name, IntPtr defines, IntPtr include, [MarshalAs(UnmanagedType.LPStr)] string entry, [MarshalAs(UnmanagedType.LPStr)] string target, uint flags, uint flags2, out IBlob code, out IBlob errors);
+}
+
 class Widget : Window
 {
     static string T(string english) { return Text.T(english); }
 
-    int offset = Settings.Get("Offset", 57); // from the left edge of the bar
+    int offset = Settings.Get("Offset", -1); // from the left edge of the bar; -1: not moved yet, so next to the clock
+    double barWidth = SystemParameters.PrimaryScreenWidth;
+    static bool light; // the taskbar is light
     int WidthPx { get { return compact ? 140 : 258; } }
 
     readonly TextBlock title = new TextBlock { Foreground = Brushes.White, FontSize = 12, FontWeight = FontWeights.SemiBold, TextTrimming = TextTrimming.CharacterEllipsis };
@@ -328,7 +685,7 @@ class Widget : Window
     readonly StackPanel text = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(9, 0, 4, 0) };
     readonly Popup hover = new Popup { Placement = PlacementMode.Top, AllowsTransparency = true, PopupAnimation = PopupAnimation.Fade, IsHitTestVisible = false };
     readonly DispatcherTimer hoverDelay = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(350) };
-    string animation = Settings.Get("Animation", "mod"); // "none", "mod" or a name from Engine.Animations
+    string animation = Settings.Get("Animation", "Fade"); // "none", "mod" or a name from Engine.Animations
     bool compact = Settings.Get("Compact", false), preview = Settings.Get("Preview", true);
     readonly DispatcherTimer apply = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(250) };
     List<Wallpaper> list = Engine.List();
@@ -389,8 +746,7 @@ class Widget : Window
         apply.Tick += (s, e) =>
         {
             apply.Stop();
-            if (animation == "none" || !Engine.ModOpen(list[index], animation)) Open(list[index]);
-            else if (paused) TogglePause();
+            Switch(pending);
         };
 
         SourceInitialized += (s, e) =>
@@ -406,6 +762,8 @@ class Widget : Window
     }
 
     static SolidColorBrush Gray(byte v) { return new SolidColorBrush(Color.FromRgb(v, v, v)); }
+    static Brush Ink { get { return light ? Brushes.Black : Brushes.White; } }
+    static Brush Dim { get { return Gray(light ? (byte)0x40 : (byte)0xC8); } }
 
     static TextBlock Glyph(string g)
     {
@@ -417,10 +775,10 @@ class Widget : Window
         var frame = new FrameworkElementFactory(typeof(Border));
         frame.SetValue(Border.BackgroundProperty, Brushes.Transparent);
         frame.AppendChild(new FrameworkElementFactory(typeof(ContentPresenter)));
-        var b = new Button { Content = content, ToolTip = name, Focusable = false, Cursor = Cursors.Hand, Foreground = Gray(0xC8), Template = new ControlTemplate(typeof(Button)) { VisualTree = frame } };
+        var b = new Button { Content = content, ToolTip = name, Focusable = false, Cursor = Cursors.Hand, Foreground = Dim, Template = new ControlTemplate(typeof(Button)) { VisualTree = frame } };
         AutomationProperties.SetName(b, name);
-        b.MouseEnter += (s, e) => b.Foreground = Brushes.White;
-        b.MouseLeave += (s, e) => b.Foreground = (Brush)b.Tag ?? Gray(0xC8);
+        b.MouseEnter += (s, e) => b.Foreground = Ink;
+        b.MouseLeave += (s, e) => b.Foreground = (Brush)b.Tag ?? Dim;
         b.Click += click;
         return b;
     }
@@ -438,12 +796,14 @@ class Widget : Window
         var pool = Pool();
         if (pool.Count == 0) return;
         var at = pool.FindIndex(w => w.Id == shownId);
-        Show(list.IndexOf(pool[at < 0 ? 0 : Engine.Step(at, delta, pool.Count)]));
+        pending = pool[at < 0 ? 0 : Engine.Step(at, delta, pool.Count)];
+        Show(list.IndexOf(pending));
         apply.Stop();
         apply.Start();
     }
 
     string shownId;
+    Wallpaper pending; // chosen here, not loaded yet
 
     List<Wallpaper> Pool() { return list.Where(w => Categories.Match(w.Id, category, rating)).ToList(); }
 
@@ -463,6 +823,13 @@ class Widget : Window
         if (paused) TogglePause();
     }
 
+    void Switch(Wallpaper w)
+    {
+        if (animation == "none") Open(w);
+        else if (animation == "mod" && Engine.ModOpen(w, animation)) { if (paused) TogglePause(); }
+        else Cover.Play(animation, () => Open(w), () => Engine.CurrentId() == w.Id);
+    }
+
     void PickRandom()
     {
         if (!Filtered && animation == "mod" && Engine.Mod("Random")) { if (paused) TogglePause(); return; }
@@ -470,7 +837,8 @@ class Widget : Window
         var pool = Pool();
         pool.RemoveAll(w => w.Id == shownId);
         if (pool.Count == 0) return;
-        Show(list.IndexOf(pool[new Random().Next(pool.Count)]));
+        pending = pool[new Random().Next(pool.Count)];
+        Show(list.IndexOf(pending));
         apply.Stop();
         apply.Start();
     }
@@ -551,11 +919,38 @@ class Widget : Window
         PopUp();
     }
 
-    int Fit(int x) { return Math.Max(0, Math.Min((int)SystemParameters.PrimaryScreenWidth - WidthPx, x)); }
+    int Fit(int x) { return Math.Max(0, Math.Min((int)barWidth - WidthPx, x)); }
+
+    int shownAt;
+
+    // The left side holds Start or the weather on many computers, and programs fill the bar from there.
+    // Whatever Windows keeps to the right of the program buttons (news, hidden icons, the clock) starts the busy part.
+    int BesideClock(IntPtr bar, RECT b, double scale)
+    {
+        RECT programs, r;
+        if (!GetWindowRect(FindWindowEx(bar, IntPtr.Zero, "ReBarWindow32", null), out programs)) return 57;
+        var right = b.Right;
+        for (var h = FindWindowEx(bar, IntPtr.Zero, null, null); h != IntPtr.Zero; h = FindWindowEx(bar, h, null, null))
+            if (IsWindowVisible(h) && GetWindowRect(h, out r) && r.Right > r.Left && r.Left >= programs.Right && r.Left < right) right = r.Left;
+        return (int)((right - b.Left) / scale) - WidthPx - 4;
+    }
+
+    const string ThemeKey = @"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize";
+
+    void FollowTheme()
+    {
+        bool now;
+        using (var k = Registry.CurrentUser.OpenSubKey(ThemeKey)) now = k != null && (k.GetValue("SystemUsesLightTheme") as int? ?? 0) != 0;
+        if (now == light) return;
+        light = now;
+        title.Foreground = Ink;
+        kind.Foreground = Gray(light ? (byte)0x58 : (byte)0x98);
+        foreach (var b in ((DockPanel)Content).Children.OfType<Button>()) b.Foreground = (Brush)b.Tag ?? Dim;
+    }
 
     void Shift(int by)
     {
-        offset = Fit(Fit(offset) + by);
+        offset = Fit((offset < 0 ? shownAt : Fit(offset)) + by);
         Settings.Save("Offset", offset);
         Sync();
     }
@@ -568,11 +963,9 @@ class Widget : Window
         Action<string, string, bool> pick = (text, name, enabled) => Check(T(text), animation == name, enabled, () => { animation = name; Settings.Save("Animation", name); });
         pick("No animation", "none", true);
         pick("As in the mod", "mod", Engine.ModHas("Next"));
-        if (Engine.ModHas("Open"))
-        {
-            Line();
-            foreach (var name in Engine.Animations) if (name != null) pick(name, name, true);
-        }
+        Line();
+        foreach (var name in Cover.Kinds) pick(name, name, true);
+        pick("Random animation", "Random animation", true);
         PopUp();
     }
 
@@ -675,7 +1068,7 @@ class Widget : Window
   <ContextMenu.Template>
     <ControlTemplate TargetType='ContextMenu'>
       <Border Background='#1A1A1C' BorderBrush='#3A3A3E' BorderThickness='1' CornerRadius='8' Padding='0,5' MinWidth='222'>
-        <ItemsPresenter KeyboardNavigation.DirectionalNavigation='Cycle'/>
+        <ScrollViewer VerticalScrollBarVisibility='Auto'><ItemsPresenter KeyboardNavigation.DirectionalNavigation='Cycle'/></ScrollViewer>
       </Border>
     </ControlTemplate>
   </ContextMenu.Template>
@@ -716,7 +1109,8 @@ class Widget : Window
         HidePreview();
         if (category != "" && category != Categories.None && !Categories.Names.Contains(category)) category = "";
         if (!Categories.Ratings.Contains(rating)) rating = "";
-        filter.Tag = filter.Foreground = Filtered ? new SolidColorBrush(Color.FromRgb(0x0A, 0x84, 0xFF)) : Gray(0xC8);
+        filter.Tag = Filtered ? new SolidColorBrush(Color.FromRgb(0x0A, 0x84, 0xFF)) : null;
+        filter.Foreground = (Brush)filter.Tag ?? Dim;
         filter.ToolTip = T("Category") + ": " + (category == "" ? T("All") : category == Categories.None ? T("No category") : category) + (rating == "" ? "" : ", " + T(rating));
         open.ToolTip = preview ? null : T("Choose a wallpaper"); // the tooltip would cover the preview
         if (hwnd != IntPtr.Zero) Sync();
@@ -759,7 +1153,8 @@ class Widget : Window
     void Sync()
     {
         // React only to a change, so a click is not undone before the config is rewritten.
-        var id = Engine.CurrentId();
+        // While a switch is under way the config may still name the wallpaper before it.
+        var id = apply.IsEnabled || Cover.Active ? null : Engine.CurrentId();
         if (id != null && id != seenId)
         {
             seenId = id;
@@ -778,13 +1173,20 @@ class Widget : Window
             if (bar != IntPtr.Zero) AttachTo(bar);
         }
         RECT r;
-        var show = bar != IntPtr.Zero && IsWindowVisible(bar) && GetWindowRect(bar, out r) && !FullScreenApp();
+        var show = bar != IntPtr.Zero && IsWindowVisible(bar) && GetWindowRect(bar, out r) && r.Right - r.Left > r.Bottom - r.Top && !FullScreenApp();
         if (!show) { HidePreview(); ShowWindow(hwnd, SW_HIDE); return; }
         GetWindowRect(bar, out r);
         var scale = PresentationSource.FromVisual(this).CompositionTarget.TransformToDevice.M11;
+        FollowTheme();
+        // 48 on Windows 11, 40 on Windows 10, 30 there with small buttons
+        var height = (r.Bottom - r.Top) / scale;
+        cover.Width = cover.Height = Math.Max(16, Math.Min(38, height - 6));
+        kind.Visibility = height < 36 ? Visibility.Collapsed : Visibility.Visible;
+        barWidth = (r.Right - r.Left) / scale;
+        shownAt = Fit(offset < 0 ? BesideClock(bar, r, scale) : offset);
         uint flags = SWP_NOACTIVATE | SWP_SHOWWINDOW;
         if (!IsAbove(bar)) flags |= SWP_NOZORDER;
-        SetWindowPos(hwnd, HWND_TOPMOST, r.Left + (int)(Fit(offset) * scale), r.Top, (int)(WidthPx * scale), r.Bottom - r.Top, flags);
+        SetWindowPos(hwnd, HWND_TOPMOST, r.Left + (int)(shownAt * scale), r.Top, (int)(WidthPx * scale), r.Bottom - r.Top, flags);
     }
 
     bool CursorInside()
@@ -818,7 +1220,7 @@ class Widget : Window
     }
 
     // The desktop, Start, search and task view can cover the whole screen, but the bar stays visible with them.
-    static readonly string[] ShellWindows = { "Progman", "WorkerW", "Windows.UI.Core.CoreWindow", "XamlExplorerHostIslandWindow" };
+    static readonly string[] ShellWindows = { "Progman", "WorkerW", "Windows.UI.Core.CoreWindow", "XamlExplorerHostIslandWindow", "MultitaskingViewFrame" };
 
     static bool FullScreenApp()
     {

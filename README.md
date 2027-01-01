@@ -3,11 +3,11 @@
 </p>
 
 <p align="center">
-  <img src="docs/banner-en.jpg" alt="Wallpaper Engine Taskbar: a mini player for your wallpapers, right on the Windows 11 taskbar">
+  <img src="docs/banner-en.jpg" alt="Wallpaper Engine Taskbar: a mini player for your wallpapers, right on the Windows taskbar">
 </p>
 
 <p align="center">
-  <img src="docs/badges/windows.svg" alt="Windows 11">
+  <img src="docs/badges/windows.svg" alt="Windows 10 and 11">
   <a href="https://store.steampowered.com/app/431960/"><img src="docs/badges/steam.svg" alt="Wallpaper Engine, Steam"></a>
   <img src="docs/badges/csharp.svg" alt="C#, WPF">
   <img src="docs/badges/languages.svg" alt="English, Russian, Ukrainian">
@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Sbirioni/wallpaper-engine-taskbar/releases/latest/download/WallpaperEngineTaskbar.exe"><img src="docs/badges/download-en.svg" alt="Download for Windows 11"></a>
+  <a href="https://github.com/Sbirioni/wallpaper-engine-taskbar/releases/latest/download/WallpaperEngineTaskbar.exe"><img src="docs/badges/download-en.svg" alt="Download for Windows"></a>
 </p>
 
 <p align="center">
@@ -28,13 +28,14 @@ See what is playing, go to the previous or next wallpaper, pause it or filter by
 ## Features
 
 <p align="center">
-  <img src="docs/features-en.webp" alt="Feature tiles: mini player, preview on hover, your categories, three levels, quick actions, stays in place, compact mode">
+  <img src="docs/features-en.webp" alt="Feature tiles: mini player, preview on hover, animated switching, your categories, three levels, quick actions, stays in place, compact mode">
 </p>
 
 <details>
 <summary>All features as text, and the menus</summary>
 
 - **Mini player**: title, cover, previous, pause and next on the taskbar. No playlist needed
+- **Animated switching**: 14 built-in animations or a random one, with any category
 - **Your categories**: make your own, put a wallpaper in several, and switch only within the one you choose
 - **Three levels**: ordinary, suggestive and explicit, to keep some wallpapers out of the rotation
 - **Preview on hover**: a large picture of the current wallpaper
@@ -50,7 +51,7 @@ See what is playing, go to the previous or next wallpaper, pause it or filter by
 
 ## Install
 
-You need **Windows 11** and **Wallpaper Engine from Steam**.
+You need **Windows 11 or 10** and **Wallpaper Engine from Steam**.
 
 1. **[Download WallpaperEngineTaskbar.exe](https://github.com/Sbirioni/wallpaper-engine-taskbar/releases/latest/download/WallpaperEngineTaskbar.exe)** and put it in a folder you can write to, not in Program Files.
 2. Start Wallpaper Engine, then the widget.
@@ -60,11 +61,13 @@ You need **Windows 11** and **Wallpaper Engine from Steam**.
 > The exe is not signed, so Windows may warn about an unknown publisher. You can also [build it yourself](#build): it is one source file.
 
 > [!TIP]
-> If the widget covers something, use **Move left** and **Move right** in its menu.
+> The widget starts next to the clock. To move it, use **Move left** and **Move right** in its menu. On a small screen turn on **Compact mode**.
 
-### Animated switching (optional)
+### Animated switching
 
-With the Windhawk mod [Fast Wallpaper Switcher](https://windhawk.net/mods/fast-wallpaper-switcher), set to its Wallpaper Engine mode, a click on the cover opens the mod's picker, and wallpapers change with its animations. Turn this on or off under **Animation…** in the widget menu.
+Wallpapers change with a fade. Choose another animation, or none, under **Animation…** in the widget menu.
+
+With the Windhawk mod [Fast Wallpaper Switcher](https://windhawk.net/mods/fast-wallpaper-switcher), set to its Wallpaper Engine mode, a click on the cover opens the mod's picker. Choose **As in the mod** to use its animation.
 
 ## Categories
 
@@ -72,16 +75,16 @@ With the Windhawk mod [Fast Wallpaper Switcher](https://windhawk.net/mods/fast-w
 2. Tick the categories for the current wallpaper.
 3. Use the funnel button to choose what the widget switches between.
 
-While a filter is on, wallpapers change without the mod's animations.
+While a filter is on, the widget uses its own animations, not the mod's.
 
 Categories are kept in `categories.json` next to the exe. To rename or delete one, close the widget and edit that file.
 
 ## Limitations
 
-- Only the first monitor
+- Only the first monitor, and only a taskbar at the bottom or the top
 - Only Workshop wallpapers, not your own projects
 - Wallpaper Engine does not report pause and mute, so the widget only knows about the changes it made itself
-- Tested on one computer so far. If something is wrong on yours, please [report it](https://github.com/Sbirioni/wallpaper-engine-taskbar/issues/new/choose)
+- Tested on one computer with Windows 11. Windows 10 and other screen sizes were only simulated. If something is wrong on yours, please [report it](https://github.com/Sbirioni/wallpaper-engine-taskbar/issues/new/choose)
 
 <details>
 <summary><b>What it touches, and how to remove it</b></summary>
